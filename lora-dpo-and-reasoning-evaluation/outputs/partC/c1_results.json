@@ -1,0 +1,65 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "direct": {
+    "standard": {
+      "n": 15,
+      "accuracy": 0.067
+    },
+    "modified": {
+      "n": 5,
+      "accuracy": 0.0
+    },
+    "all": {
+      "n": 20,
+      "accuracy": 0.05
+    },
+    "mean_generated_tokens": 44.0
+  },
+  "zero_shot_cot": {
+    "standard": {
+      "n": 15,
+      "accuracy": 0.2
+    },
+    "modified": {
+      "n": 5,
+      "accuracy": 0.0
+    },
+    "all": {
+      "n": 20,
+      "accuracy": 0.15
+    },
+    "mean_generated_tokens": 449.4
+  },
+  "self_consistency_5": {
+    "standard": {
+      "n": 15,
+      "accuracy": 0.2
+    },
+    "modified": {
+      "n": 5,
+      "accuracy": 0.2
+    },
+    "all": {
+      "n": 20,
+      "accuracy": 0.2
+    },
+    "mean_generated_tokens": 1901.8,
+    "mean_tokens_per_sample": 380.4
+  },
+  "sc_individual_samples_accuracy": 0.13,
+  "modified_template_fallback": {
+    "direct": 1,
+    "cot": 2,
+    "sc5": 1
+  },
+  "unparseable": {
+    "direct": 4,
+    "cot": 0,
+    "sc_samples": 4
+  },
+  "hit_token_limit": {
+    "direct_64": 12,
+    "cot_768": 6,
+    "sc_768": 15
+  }
+}

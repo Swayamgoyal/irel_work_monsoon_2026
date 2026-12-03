@@ -1,0 +1,114 @@
+==========================================
+SLURM_JOB_ID = 2694908
+SLURM_NODELIST = gnode068
+SLURM_JOB_GPUS = 2
+==========================================
+train.jsonl not present - regenerating from language_spec.yaml
+2026-09-12 14:47:13,110 [INFO] [sindhi] name pools: 31 train / 14 held-out; attributes: ['age', 'weight', 'wealth'] train, ['strength'] held out
+2026-09-12 14:47:16,820 [INFO] [sindhi] train: 30,000 examples
+2026-09-12 14:47:17,189 [INFO] [sindhi] val: 3,000 examples
+2026-09-12 14:47:17,550 [INFO] [sindhi] test_iid: 3,000 examples
+2026-09-12 14:47:17,929 [INFO] [sindhi] test_ood: 3,000 examples
+2026-09-12 14:47:20,456 [INFO] [sindhi] wrote sindhi/reasoning/data/ and dataset_metadata.json
+{
+  "train": {
+    "n": 30000,
+    "by_task": {
+      "t1_pair_comparison": 6000,
+      "t2_chain3_superlative": 6000,
+      "t3_transitive_verify": 6000,
+      "t4_numeric_comparison": 6000,
+      "t5_threeway_relation": 6000
+    },
+    "by_attribute": {
+      "age": 11973,
+      "wealth": 6036,
+      "weight": 11991
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 45,
+      "p95": 55,
+      "max": 69,
+      "mean": 42.2
+    }
+  },
+  "val": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 600,
+      "t2_chain3_superlative": 600,
+      "t3_transitive_verify": 600,
+      "t4_numeric_comparison": 600,
+      "t5_threeway_relation": 600
+    },
+    "by_attribute": {
+      "age": 1194,
+      "wealth": 591,
+      "weight": 1215
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 45,
+      "p95": 53,
+      "max": 69,
+      "mean": 42.3
+    }
+  },
+  "test_iid": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 600,
+      "t2_chain3_superlative": 600,
+      "t3_transitive_verify": 600,
+      "t4_numeric_comparison": 600,
+      "t5_threeway_relation": 600
+    },
+    "by_attribute": {
+      "age": 1209,
+      "wealth": 601,
+      "weight": 1190
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 45,
+      "p95": 55,
+      "max": 67,
+      "mean": 42.3
+    }
+  },
+  "test_ood": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 500,
+      "t2_chain3_superlative": 500,
+      "t3_transitive_verify": 500,
+      "t4_numeric_comparison": 500,
+      "t5_threeway_relation": 500,
+      "t6_chain4_superlative": 500
+    },
+    "by_attribute": {
+      "age": 994,
+      "strength": 486,
+      "wealth": 541,
+      "weight": 979
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 46,
+      "p95": 65,
+      "max": 75,
+      "mean": 45.4
+    }
+  }
+}
+2026-09-12 14:47:33,893 [INFO] Loaded config from sindhi/configs/phase3_config.yaml (fresh=False)
+2026-09-12 14:47:36,392 [WARNING] No CUDA device found — training in fp32 on CPU. This will be very slow.
+2026-09-12 14:47:36,392 [INFO] [sindhi] device=cpu, precision=fp32 (CPU)
+2026-09-12 14:47:39,083 [INFO] encoded 30,000 examples -> (30000, 127); 13.3% of target positions supervised
+2026-09-12 14:47:39,286 [INFO] encoded 3,000 examples -> (3000, 127); 13.3% of target positions supervised
+2026-09-12 14:47:39,291 [INFO] [sindhi] starting from pretrained checkpoint /home2/swayam.goyal/lma_data/sindhi/checkpoints/best.pt
+2026-09-12 14:47:48,474 [INFO] [sindhi] loaded 25,118,080 parameters (pretraining step 60000, tokens_seen 491,528,192)
+2026-09-12 14:47:54,608 [INFO] [sindhi] 30,000 train examples, 3 epochs, 937 steps/epoch, 2,811 total steps
+2026-09-12 14:47:58,721 [INFO] [sindhi] step 0/2,811 (epoch 0) | loss=4.1742 | lr=3.57e-07
+2026-09-12 14:50:47,733 [INFO] [sindhi] step 50/2,811 (epoch 0) | loss=1.9607 | lr=1.82e-05

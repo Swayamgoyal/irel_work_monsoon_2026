@@ -1,0 +1,138 @@
+# =============================================================================
+# Phase 1 Configuration — Punjabi (Model H)
+# Language: Punjabi | Script: Gurmukhi (ਪੰਜਾਬੀ)
+# =============================================================================
+
+language: punjabi
+script: gurmukhi
+model_designation: H  # Higher-resource
+
+# ---------------------
+# Data Directories
+# ---------------------
+data:
+  raw_dir: "punjabi/data/raw/"
+  processed_dir: "punjabi/data/processed/"
+  final_dir: "punjabi/data/final/"
+
+  downloaded_sources:
+    - name: "AI4Bharat_Sangraha"
+      dataset_id: "ai4bharat/sangraha"
+      language_code: "pan"
+      raw_lines: 1992476
+      raw_chars: 1514242504
+      est_tokens: 352149420
+
+  manual_sources:
+    - name: "Punjabi_Wikipedia"
+      type: "xml_dump"
+      documents: 70858
+      raw_chars: 275733787
+      est_tokens: 64183842
+    - name: "Punjabi_Wikisource"
+      type: "xml_dump"
+      documents: 68475
+      raw_chars: 157082851
+      est_tokens: 36564909
+    - name: "Punjabi_Kavita"
+      type: "web_scrape"
+      documents: 118356
+      raw_chars: 13496242
+      est_tokens: 3141583
+    - name: "Punjabi_Kahani"
+      type: "web_scrape"
+      documents: 22619
+      raw_chars: 9423438
+      est_tokens: 2193537
+    - name: "MediaWiki_API_Live"
+      type: "api_scrape"
+      documents: 500
+      raw_chars: 3332337
+      est_tokens: 775683
+    - name: "Punjabi_News"
+      type: "news_scrape"
+      documents: 1417
+      raw_chars: 1849279
+      est_tokens: 430465
+
+# ---------------------
+# Preprocessing Config
+# ---------------------
+preprocessing:
+  min_length: 10
+  max_length: 10000
+  min_script_ratio: 0.50
+  unicode_normalization: "NFC"
+  deduplication: "MD5_64bit_hash"
+
+# ---------------------
+# Final Corpus Metrics
+# ---------------------
+corpus_summary:
+  total_clean_lines: 6894564
+  total_clean_chars: 1961056809
+  estimated_tokens: 456478327
+  manual_token_ratio: 0.2010
+  manual_token_requirement_met: true
+
+# ---------------------
+# Dataset Splits (80/10/10)
+# ---------------------
+splits:
+  seed: 42
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  train:
+    lines: 5515651
+    chars: 1568845447
+    est_tokens: 365188662
+    file: "punjabi/data/final/train.txt"
+  val:
+    lines: 689456
+    chars: 196105681
+    est_tokens: 45647832
+    file: "punjabi/data/final/val.txt"
+  test:
+    lines: 689457
+    chars: 196105681
+    est_tokens: 45647833
+    file: "punjabi/data/final/test.txt"
+
+# ---------------------
+# Tokenizer Config & Benchmarks
+# ---------------------
+tokenizer:
+  model_type: "unigram"
+  character_coverage: 0.9995
+  max_sentence_length: 8192
+  split_digits: true
+  byte_fallback: true
+  special_tokens:
+    pad_piece: "<pad>"
+    unk_piece: "<unk>"
+    bos_piece: "<bos>"
+    eos_piece: "<eos>"
+  user_defined_symbols:
+    - "<sep>"
+    - "<mask>"
+    - "<ans>"
+  evaluations:
+    punjabi_sp_16000:
+      vocab_size: 16000
+      fertility: 1.2592
+      unk_rate: 0.0000
+      avg_chars_per_token: 4.114
+    punjabi_sp_32000:
+      vocab_size: 32000
+      fertility: 1.2107
+      unk_rate: 0.0000
+      avg_chars_per_token: 4.279
+      selected_for_phase2: true
+    punjabi_sp_48000:
+      vocab_size: 48000
+      fertility: 1.1918
+      unk_rate: 0.0000
+      avg_chars_per_token: 4.347
+  selected_vocab_size: 32000
+  selected_model_path: "punjabi/tokenizer/vocab/punjabi_sp_32000.model"

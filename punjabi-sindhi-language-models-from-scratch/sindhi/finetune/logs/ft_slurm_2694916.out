@@ -1,0 +1,121 @@
+==========================================
+SLURM_JOB_ID = 2694916
+SLURM_NODELIST = gnode089
+SLURM_JOB_GPUS = 0
+==========================================
+PREFLIGHT OK: NVIDIA GeForce RTX 2080 Ti
+2026-09-12 09:23:44,246 [INFO] Loaded config from sindhi/configs/phase3_config.yaml (fresh=False)
+2026-09-12 09:23:44,460 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:23:44,461 [INFO] [sindhi] device=cuda, precision=fp16+GradScaler (Turing/Volta)
+2026-09-12 09:23:46,899 [INFO] encoded 30,000 examples -> (30000, 127); 13.3% of target positions supervised
+2026-09-12 09:23:47,079 [INFO] encoded 3,000 examples -> (3000, 127); 13.3% of target positions supervised
+2026-09-12 09:23:47,082 [INFO] [sindhi] starting from pretrained checkpoint /home2/swayam.goyal/lma_data/sindhi/checkpoints/best.pt
+2026-09-12 09:23:51,368 [INFO] [sindhi] loaded 25,118,080 parameters (pretraining step 60000, tokens_seen 491,528,192)
+2026-09-12 09:23:55,668 [INFO] [sindhi] 30,000 train examples, 3 epochs, 937 steps/epoch, 2,811 total steps
+2026-09-12 09:23:58,820 [INFO] [sindhi] step 0/2,811 (epoch 0) | loss=4.2175 | lr=3.57e-07
+2026-09-12 09:24:02,418 [INFO] [sindhi] step 50/2,811 (epoch 0) | loss=1.9799 | lr=1.82e-05
+2026-09-12 09:24:05,610 [INFO] [sindhi] step 100/2,811 (epoch 0) | loss=0.7344 | lr=3.00e-05
+2026-09-12 09:24:08,750 [INFO] [sindhi] step 150/2,811 (epoch 0) | loss=0.3914 | lr=3.00e-05
+2026-09-12 09:24:11,852 [INFO] [sindhi] step 200/2,811 (epoch 0) | loss=0.2803 | lr=2.99e-05
+2026-09-12 09:24:15,995 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:24:19,172 [INFO] [sindhi] step 250: new best val accuracy 0.3900 -> saved best.pt
+2026-09-12 09:24:19,174 [INFO] [sindhi] step 250/2,811 (epoch 0) | loss=0.2381 | lr=2.98e-05 | val_acc=0.3900
+2026-09-12 09:24:22,397 [INFO] [sindhi] step 300/2,811 (epoch 0) | loss=0.2126 | lr=2.96e-05
+2026-09-12 09:24:25,590 [INFO] [sindhi] step 350/2,811 (epoch 0) | loss=0.1683 | lr=2.94e-05
+2026-09-12 09:24:28,790 [INFO] [sindhi] step 400/2,811 (epoch 0) | loss=0.1541 | lr=2.91e-05
+2026-09-12 09:24:32,009 [INFO] [sindhi] step 450/2,811 (epoch 0) | loss=0.1450 | lr=2.88e-05
+2026-09-12 09:24:36,193 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:24:39,737 [INFO] [sindhi] step 500: new best val accuracy 0.3920 -> saved best.pt
+2026-09-12 09:24:39,739 [INFO] [sindhi] step 500/2,811 (epoch 0) | loss=0.1089 | lr=2.85e-05 | val_acc=0.3920
+2026-09-12 09:24:45,950 [INFO] [sindhi] step 550/2,811 (epoch 0) | loss=0.1063 | lr=2.81e-05
+2026-09-12 09:24:48,907 [INFO] [sindhi] step 600/2,811 (epoch 0) | loss=0.0915 | lr=2.77e-05
+2026-09-12 09:24:51,816 [INFO] [sindhi] step 650/2,811 (epoch 0) | loss=0.0886 | lr=2.72e-05
+2026-09-12 09:24:54,634 [INFO] [sindhi] step 700/2,811 (epoch 0) | loss=0.1003 | lr=2.67e-05
+2026-09-12 09:24:58,325 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:25:02,067 [INFO] [sindhi] step 750: new best val accuracy 0.3940 -> saved best.pt
+2026-09-12 09:25:02,069 [INFO] [sindhi] step 750/2,811 (epoch 0) | loss=0.0844 | lr=2.62e-05 | val_acc=0.3940
+2026-09-12 09:25:05,315 [INFO] [sindhi] step 800/2,811 (epoch 0) | loss=0.0745 | lr=2.57e-05
+2026-09-12 09:25:08,535 [INFO] [sindhi] step 850/2,811 (epoch 0) | loss=0.0765 | lr=2.51e-05
+2026-09-12 09:25:11,688 [INFO] [sindhi] step 900/2,811 (epoch 0) | loss=0.0598 | lr=2.45e-05
+2026-09-12 09:25:14,845 [INFO] [sindhi] step 950/2,811 (epoch 1) | loss=0.0920 | lr=2.38e-05
+2026-09-12 09:25:18,917 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:25:22,482 [INFO] [sindhi] step 1,000: new best val accuracy 0.4220 -> saved best.pt
+2026-09-12 09:25:22,485 [INFO] [sindhi] step 1,000/2,811 (epoch 1) | loss=0.0609 | lr=2.32e-05 | val_acc=0.4220
+2026-09-12 09:25:28,865 [INFO] [sindhi] step 1,050/2,811 (epoch 1) | loss=0.0819 | lr=2.25e-05
+2026-09-12 09:25:31,966 [INFO] [sindhi] step 1,100/2,811 (epoch 1) | loss=0.0454 | lr=2.18e-05
+2026-09-12 09:25:35,086 [INFO] [sindhi] step 1,150/2,811 (epoch 1) | loss=0.0642 | lr=2.10e-05
+2026-09-12 09:25:38,188 [INFO] [sindhi] step 1,200/2,811 (epoch 1) | loss=0.0643 | lr=2.03e-05
+2026-09-12 09:25:42,327 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:25:45,919 [INFO] [sindhi] step 1,250: new best val accuracy 0.4340 -> saved best.pt
+2026-09-12 09:25:45,921 [INFO] [sindhi] step 1,250/2,811 (epoch 1) | loss=0.0473 | lr=1.95e-05 | val_acc=0.4340
+2026-09-12 09:25:49,153 [INFO] [sindhi] step 1,300/2,811 (epoch 1) | loss=0.0389 | lr=1.88e-05
+2026-09-12 09:25:52,328 [INFO] [sindhi] step 1,350/2,811 (epoch 1) | loss=0.0372 | lr=1.80e-05
+2026-09-12 09:25:55,552 [INFO] [sindhi] step 1,400/2,811 (epoch 1) | loss=0.0579 | lr=1.72e-05
+2026-09-12 09:25:58,736 [INFO] [sindhi] step 1,450/2,811 (epoch 1) | loss=0.0274 | lr=1.65e-05
+2026-09-12 09:26:02,897 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:26:06,485 [INFO] [sindhi] step 1,500: new best val accuracy 0.4500 -> saved best.pt
+2026-09-12 09:26:06,487 [INFO] [sindhi] step 1,500/2,811 (epoch 1) | loss=0.0267 | lr=1.57e-05 | val_acc=0.4500
+2026-09-12 09:26:12,975 [INFO] [sindhi] step 1,550/2,811 (epoch 1) | loss=0.0536 | lr=1.49e-05
+2026-09-12 09:26:16,089 [INFO] [sindhi] step 1,600/2,811 (epoch 1) | loss=0.0187 | lr=1.41e-05
+2026-09-12 09:26:19,245 [INFO] [sindhi] step 1,650/2,811 (epoch 1) | loss=0.0376 | lr=1.34e-05
+2026-09-12 09:26:22,295 [INFO] [sindhi] step 1,700/2,811 (epoch 1) | loss=0.0212 | lr=1.26e-05
+2026-09-12 09:26:26,367 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:26:26,747 [INFO] [sindhi] step 1,750/2,811 (epoch 1) | loss=0.0464 | lr=1.19e-05 | val_acc=0.4480
+2026-09-12 09:26:29,509 [INFO] [sindhi] step 1,800/2,811 (epoch 1) | loss=0.0292 | lr=1.12e-05
+2026-09-12 09:26:32,233 [INFO] [sindhi] step 1,850/2,811 (epoch 1) | loss=0.0259 | lr=1.05e-05
+2026-09-12 09:26:34,960 [INFO] [sindhi] step 1,900/2,811 (epoch 2) | loss=0.0290 | lr=9.78e-06
+2026-09-12 09:26:37,687 [INFO] [sindhi] step 1,950/2,811 (epoch 2) | loss=0.0198 | lr=9.11e-06
+2026-09-12 09:26:41,247 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:26:44,816 [INFO] [sindhi] step 2,000: new best val accuracy 0.4580 -> saved best.pt
+2026-09-12 09:26:44,817 [INFO] [sindhi] step 2,000/2,811 (epoch 2) | loss=0.0152 | lr=8.48e-06 | val_acc=0.4580
+2026-09-12 09:26:51,156 [INFO] [sindhi] step 2,050/2,811 (epoch 2) | loss=0.0367 | lr=7.86e-06
+2026-09-12 09:26:54,345 [INFO] [sindhi] step 2,100/2,811 (epoch 2) | loss=0.0215 | lr=7.28e-06
+2026-09-12 09:26:57,528 [INFO] [sindhi] step 2,150/2,811 (epoch 2) | loss=0.0251 | lr=6.73e-06
+2026-09-12 09:27:00,704 [INFO] [sindhi] step 2,200/2,811 (epoch 2) | loss=0.0298 | lr=6.21e-06
+2026-09-12 09:27:04,778 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:27:05,161 [INFO] [sindhi] step 2,250/2,811 (epoch 2) | loss=0.0180 | lr=5.72e-06 | val_acc=0.4480
+2026-09-12 09:27:07,915 [INFO] [sindhi] step 2,300/2,811 (epoch 2) | loss=0.0334 | lr=5.27e-06
+2026-09-12 09:27:10,673 [INFO] [sindhi] step 2,350/2,811 (epoch 2) | loss=0.0298 | lr=4.86e-06
+2026-09-12 09:27:13,443 [INFO] [sindhi] step 2,400/2,811 (epoch 2) | loss=0.0269 | lr=4.49e-06
+2026-09-12 09:27:16,205 [INFO] [sindhi] step 2,450/2,811 (epoch 2) | loss=0.0347 | lr=4.15e-06
+2026-09-12 09:27:19,816 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:27:20,212 [INFO] [sindhi] step 2,500/2,811 (epoch 2) | loss=0.0195 | lr=3.86e-06 | val_acc=0.4580
+2026-09-12 09:27:26,610 [INFO] [sindhi] step 2,550/2,811 (epoch 2) | loss=0.0394 | lr=3.61e-06
+2026-09-12 09:27:29,780 [INFO] [sindhi] step 2,600/2,811 (epoch 2) | loss=0.0290 | lr=3.40e-06
+2026-09-12 09:27:32,991 [INFO] [sindhi] step 2,650/2,811 (epoch 2) | loss=0.0286 | lr=3.23e-06
+2026-09-12 09:27:36,167 [INFO] [sindhi] step 2,700/2,811 (epoch 2) | loss=0.0171 | lr=3.11e-06
+2026-09-12 09:27:40,337 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:27:43,928 [INFO] [sindhi] step 2,750: new best val accuracy 0.4600 -> saved best.pt
+2026-09-12 09:27:43,930 [INFO] [sindhi] step 2,750/2,811 (epoch 2) | loss=0.0320 | lr=3.03e-06 | val_acc=0.4600
+2026-09-12 09:27:47,108 [INFO] [sindhi] step 2,800/2,811 (epoch 2) | loss=0.0136 | lr=3.00e-06
+2026-09-12 09:27:48,726 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:27:52,247 [INFO] [sindhi] finetuning complete. final val loss=0.0155, val accuracy=0.4600 (best 0.4600)
+2026-09-12 09:27:55,058 [INFO] Finetuning curve saved to /home2/swayam.goyal/lma_data/sindhi/finetune_logs/finetune_curve.png
+=== finetuning done, running Phase 3 evaluation ===
+2026-09-12 09:28:00,543 [INFO] [sindhi] loaded pretrained from /home2/swayam.goyal/lma_data/sindhi/checkpoints/best.pt (step 60000)
+2026-09-12 09:28:00,543 [INFO] [sindhi] pretrained / test_iid: ranking...
+2026-09-12 09:28:00,543 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:28:03,218 [INFO] [sindhi] pretrained / test_iid: rank acc = 0.393
+2026-09-12 09:28:03,218 [INFO] [sindhi] pretrained / test_iid: generating...
+2026-09-12 09:28:03,218 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:28:25,911 [INFO] [sindhi] pretrained / test_iid: gen EM = 0.0 (parseable 0.0)
+2026-09-12 09:28:25,911 [INFO] [sindhi] pretrained / test_ood: ranking...
+2026-09-12 09:28:25,911 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:28:28,648 [INFO] [sindhi] pretrained / test_ood: rank acc = 0.3633
+2026-09-12 09:28:28,648 [INFO] [sindhi] pretrained / test_ood: generating...
+2026-09-12 09:28:28,648 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:28:51,702 [INFO] [sindhi] pretrained / test_ood: gen EM = 0.0 (parseable 0.0)
+2026-09-12 09:28:52,731 [INFO] [sindhi] loaded finetuned from /home2/swayam.goyal/lma_data/sindhi/finetuned/best.pt (step 2750)
+2026-09-12 09:28:52,731 [INFO] [sindhi] finetuned / test_iid: ranking...
+2026-09-12 09:28:52,731 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:28:55,083 [INFO] [sindhi] finetuned / test_iid: rank acc = 0.465
+2026-09-12 09:28:55,083 [INFO] [sindhi] finetuned / test_iid: generating...
+2026-09-12 09:28:55,084 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:29:03,165 [INFO] [sindhi] finetuned / test_iid: gen EM = 0.874 (parseable 1.0)
+2026-09-12 09:29:03,165 [INFO] [sindhi] finetuned / test_ood: ranking...
+2026-09-12 09:29:03,165 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:29:05,782 [INFO] [sindhi] finetuned / test_ood: rank acc = 0.383
+2026-09-12 09:29:05,782 [INFO] [sindhi] finetuned / test_ood: generating...
+2026-09-12 09:29:05,782 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 09:29:22,919 [INFO] [sindhi] finetuned / test_ood: gen EM = 0.122 (parseable 0.85)
+2026-09-12 09:29:23,004 [INFO] [sindhi] wrote sindhi/eval/results/reasoning_metrics.json

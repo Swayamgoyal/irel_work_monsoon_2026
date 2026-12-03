@@ -1,0 +1,252 @@
+{
+  "timestamp": "2026-08-19T15:15:51.326988",
+  "language": "sindhi",
+  "script": "arabic (perso-arabic)",
+  "model_designation": "L (Lower-resource)",
+  "preprocessing_config": {
+    "min_length": 10,
+    "max_length": 7000,
+    "min_script_ratio": 0.6,
+    "unicode_normalization": "NFC",
+    "sentence_chunking": "enabled (splits long paragraphs >1500 chars)"
+  },
+  "summary": {
+    "total_raw_lines": 5081085,
+    "removed_empty": 475535,
+    "removed_too_short": 577436,
+    "removed_too_long": 983,
+    "removed_low_script": 543256,
+    "removed_duplicates": 824267,
+    "total_unique_lines": 3382201,
+    "total_characters": 1654416180,
+    "estimated_tokens": 398846716
+  },
+  "source_breakdown": {
+    "downloaded": 2404637,
+    "manual": 977564
+  },
+  "manual_fraction": 0.289,
+  "per_file_stats": {
+    "downloaded\\sindhi_cc100.txt": {
+      "input_lines": 66529,
+      "empty_after_clean": 3339,
+      "too_short": 31,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 9254,
+      "kept": 54034,
+      "chars_kept": 9574302
+    },
+    "downloaded\\sindhi_corpus_505m.txt": {
+      "input_lines": 742379,
+      "empty_after_clean": 1,
+      "too_short": 1216,
+      "too_long": 872,
+      "low_script_ratio": 85786,
+      "duplicates": 6535,
+      "kept": 954778,
+      "chars_kept": 587498611
+    },
+    "downloaded\\sindhi_fineweb2.txt": {
+      "input_lines": 260662,
+      "empty_after_clean": 0,
+      "too_short": 95,
+      "too_long": 99,
+      "low_script_ratio": 139,
+      "duplicates": 28836,
+      "kept": 598592,
+      "chars_kept": 677102946
+    },
+    "downloaded\\sindhi_llm_corpus.txt": {
+      "input_lines": 1237961,
+      "empty_after_clean": 155426,
+      "too_short": 139198,
+      "too_long": 4,
+      "low_script_ratio": 35556,
+      "duplicates": 121503,
+      "kept": 797233,
+      "chars_kept": 131102179
+    },
+    "manual\\awami_awaz.txt": {
+      "input_lines": 0,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "manual\\awamiawaz_news_full.txt": {
+      "input_lines": 385249,
+      "empty_after_clean": 75089,
+      "too_short": 1330,
+      "too_long": 3,
+      "low_script_ratio": 27,
+      "duplicates": 8436,
+      "kept": 307482,
+      "chars_kept": 82108863
+    },
+    "manual\\awamiawaz_news_part2.txt": {
+      "input_lines": 142751,
+      "empty_after_clean": 24563,
+      "too_short": 310,
+      "too_long": 0,
+      "low_script_ratio": 3,
+      "duplicates": 121422,
+      "kept": 75,
+      "chars_kept": 38410
+    },
+    "manual\\awamiawaz_news_part3.txt": {
+      "input_lines": 210328,
+      "empty_after_clean": 48603,
+      "too_short": 1319,
+      "too_long": 3,
+      "low_script_ratio": 1152,
+      "duplicates": 57717,
+      "kept": 103658,
+      "chars_kept": 22973127
+    },
+    "manual\\kawish.txt": {
+      "input_lines": 0,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "manual\\pahenjiakhbar_news_full.txt": {
+      "input_lines": 73480,
+      "empty_after_clean": 15164,
+      "too_short": 1158,
+      "too_long": 0,
+      "low_script_ratio": 867,
+      "duplicates": 11849,
+      "kept": 46725,
+      "chars_kept": 19831769
+    },
+    "manual\\pahenjiakhbar_part2.txt": {
+      "input_lines": 73480,
+      "empty_after_clean": 15164,
+      "too_short": 1158,
+      "too_long": 0,
+      "low_script_ratio": 867,
+      "duplicates": 58574,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "manual\\sindh_express_news_full.txt": {
+      "input_lines": 89013,
+      "empty_after_clean": 27888,
+      "too_short": 86,
+      "too_long": 0,
+      "low_script_ratio": 4,
+      "duplicates": 4267,
+      "kept": 68116,
+      "chars_kept": 32729608
+    },
+    "manual\\sindh_express_part2.txt": {
+      "input_lines": 0,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "manual\\sindhi_adabi.txt": {
+      "input_lines": 45,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 179,
+      "kept": 323,
+      "chars_kept": 436203
+    },
+    "manual\\sindhi_adabi_full.txt": {
+      "input_lines": 18,
+      "empty_after_clean": 8,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 6,
+      "duplicates": 2,
+      "kept": 2,
+      "chars_kept": 214
+    },
+    "manual\\sindhsalamat_literature_full.txt": {
+      "input_lines": 152228,
+      "empty_after_clean": 9000,
+      "too_short": 59,
+      "too_long": 1,
+      "low_script_ratio": 7,
+      "duplicates": 37498,
+      "kept": 107902,
+      "chars_kept": 20831093
+    },
+    "manual\\sindhsalamat_literature_part2.txt": {
+      "input_lines": 181165,
+      "empty_after_clean": 7728,
+      "too_short": 86,
+      "too_long": 1,
+      "low_script_ratio": 3,
+      "duplicates": 55873,
+      "kept": 119434,
+      "chars_kept": 21776458
+    },
+    "manual\\wikimedia_full_articles.txt": {
+      "input_lines": 660812,
+      "empty_after_clean": 38578,
+      "too_short": 187411,
+      "too_long": 0,
+      "low_script_ratio": 200144,
+      "duplicates": 47804,
+      "kept": 188207,
+      "chars_kept": 41652403
+    },
+    "manual\\wikimedia_meta_current_full.txt": {
+      "input_lines": 718356,
+      "empty_after_clean": 50601,
+      "too_short": 199951,
+      "too_long": 0,
+      "low_script_ratio": 207374,
+      "duplicates": 247628,
+      "kept": 14198,
+      "chars_kept": 1682970
+    },
+    "manual\\wikipedia_manual.txt": {
+      "input_lines": 470,
+      "empty_after_clean": 70,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 153,
+      "kept": 1565,
+      "chars_kept": 1953775
+    },
+    "manual\\wikipedia_manual_large.txt": {
+      "input_lines": 29235,
+      "empty_after_clean": 1600,
+      "too_short": 742,
+      "too_long": 0,
+      "low_script_ratio": 3645,
+      "duplicates": 6265,
+      "kept": 17100,
+      "chars_kept": 2944591
+    },
+    "manual\\wiktionary_sindhi_dictionary.txt": {
+      "input_lines": 56924,
+      "empty_after_clean": 2713,
+      "too_short": 43286,
+      "too_long": 0,
+      "low_script_ratio": 7676,
+      "duplicates": 472,
+      "kept": 2777,
+      "chars_kept": 178658
+    }
+  },
+  "output_file": "sindhi/data/processed\\corpus_cleaned.txt"
+}

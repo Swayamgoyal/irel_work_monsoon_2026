@@ -1,0 +1,155 @@
+# =============================================================================
+# Phase 1 Configuration — Sindhi (Model L)
+# Language: Sindhi | Script: Arabic / Perso-Arabic (سنڌي)
+# =============================================================================
+
+language: sindhi
+script: arabic_perso_arabic
+model_designation: L  # Lower-resource
+
+# ---------------------
+# Data Directories
+# ---------------------
+data:
+  raw_dir: "sindhi/data/raw/"
+  processed_dir: "sindhi/data/processed/"
+  final_dir: "sindhi/data/final/"
+
+  downloaded_sources:
+    - name: "AI4Bharat_Sangraha"
+      dataset_id: "ai4bharat/sangraha"
+      subset: "verified/snd"
+      raw_lines: 536495
+      raw_chars: 1609398790
+      est_tokens: 387993922
+    - name: "FineWeb2_Sindhi"
+      dataset_id: "arnizamani/Sindhi-texts-big-dataset"
+      subset: "fineweb2"
+      raw_lines: 260662
+      raw_chars: 734640302
+      est_tokens: 177107353
+    - name: "Sindhi_505M"
+      dataset_id: "aakashMeghwar01/sindhi-corpus-505m"
+      raw_lines: 742379
+      raw_chars: 1304377977
+      est_tokens: 314460000
+    - name: "Sindhi_LLM"
+      dataset_id: "shaikhsalman/sindhi-llm-corpus"
+      raw_lines: 1237961
+      raw_chars: 316199250
+      est_tokens: 76229327
+    - name: "CC100_Sindhi"
+      subset: "CC100-Sindhi"
+      raw_lines: 66529
+      raw_chars: 18325903
+      est_tokens: 4418010
+
+  manual_sources:
+    - name: "Sindhi_Wikipedia"
+      documents: 7234
+      raw_chars: 3693143
+      est_tokens: 890601
+    - name: "Sindhi_Adabi_Board"
+      documents: 61
+      raw_chars: 1240000
+      est_tokens: 299036
+    - name: "SindhSalamat_Literature"
+      documents: 48119
+      raw_chars: 92620000
+      est_tokens: 22330120
+    - name: "News_Portals"
+      newspapers: ["Awami Awaz", "Pahenji Akhbar", "Sindh Express"]
+      raw_chars: 406560000
+      est_tokens: 98000603
+    - name: "Wiktionary_Dict"
+      raw_chars: 55190000
+      est_tokens: 13310843
+    - name: "Wikiquote_Sindhi"
+      raw_chars: 9860000
+      est_tokens: 2377108
+    - name: "Sindhi_Wiki_XML"
+      raw_chars: 241567557
+      est_tokens: 58242785
+
+# ---------------------
+# Preprocessing Config
+# ---------------------
+preprocessing:
+  min_length: 8
+  max_length: 4000
+  min_script_ratio: 0.55
+  unicode_normalization: "NFC"
+  sindhi_character_mapping: "k->ڪ, y->ي, tatweel_stripped"
+  deduplication: "MD5_64bit_hash"
+
+# ---------------------
+# Final Corpus Metrics
+# ---------------------
+corpus_summary:
+  total_clean_lines: 3769528
+  total_clean_chars: 2415587233
+  estimated_tokens: 582349863
+  manual_token_ratio: 0.2511
+  manual_token_requirement_met: true
+
+# ---------------------
+# Dataset Splits (80/10/10)
+# ---------------------
+splits:
+  seed: 42
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  train:
+    lines: 3015520
+    chars: 1931426148
+    est_tokens: 465628290
+    file: "sindhi/data/final/train.txt"
+  val:
+    lines: 377496
+    chars: 242902561
+    est_tokens: 58558958
+    file: "sindhi/data/final/val.txt"
+  test:
+    lines: 376512
+    chars: 241258524
+    est_tokens: 58162614
+    file: "sindhi/data/final/test.txt"
+
+# ---------------------
+# Tokenizer Config & Benchmarks
+# ---------------------
+tokenizer:
+  model_type: "unigram"
+  character_coverage: 0.9995
+  max_sentence_length: 8192
+  split_digits: true
+  byte_fallback: true
+  special_tokens:
+    pad_piece: "<pad>"
+    unk_piece: "<unk>"
+    bos_piece: "<bos>"
+    eos_piece: "<eos>"
+  user_defined_symbols:
+    - "<sep>"
+    - "<mask>"
+    - "<ans>"
+  evaluations:
+    sindhi_sp_16000:
+      vocab_size: 16000
+      fertility: 1.1647
+      unk_rate: 0.0000
+      avg_chars_per_token: 3.967
+    sindhi_sp_32000:
+      vocab_size: 32000
+      fertility: 1.1174
+      unk_rate: 0.0000
+      avg_chars_per_token: 4.134
+      selected_for_phase2: true
+    sindhi_sp_48000:
+      vocab_size: 48000
+      fertility: 1.1017
+      unk_rate: 0.0000
+      avg_chars_per_token: 4.193
+  selected_vocab_size: 32000
+  selected_model_path: "sindhi/tokenizer/vocab/sindhi_sp_32000.model"

@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-08-19T18:11:21.177387",
+  "language": "sindhi",
+  "script": "arabic (perso-arabic)",
+  "model_designation": "L (Lower-resource)",
+  "pipeline_config": {
+    "min_length": 8,
+    "max_length": 4000,
+    "min_script_ratio": 0.55,
+    "unicode_normalization": "NFC",
+    "sindhi_character_mapping": "k->ڪ, y->ي, tatweel_stripped",
+    "sentence_chunking": "enabled (splits >1500 chars at sentence end)"
+  },
+  "execution_performance": {
+    "elapsed_seconds": 5798.81,
+    "throughput_lines_per_sec": 968.7,
+    "throughput_mb_per_sec": 0.4
+  },
+  "summary": {
+    "total_raw_lines_input": 5617580,
+    "valid_lines_kept": 3769528,
+    "quarantined_lines": 82236,
+    "removed_lines": 2105722,
+    "duplicate_lines_removed": 1196817,
+    "total_characters_clean": 2415587233,
+    "estimated_tokens_clean": 582349863
+  },
+  "rule_transformations_count": {
+    "sindhi_char_mapping": 2741952,
+    "strip_harakat": 1831855,
+    "strip_invisible": 65176,
+    "nfc_normalize": 17448
+  },
+  "source_breakdown_lines": {
+    "downloaded": 2823124,
+    "manual": 946404
+  },
+  "manual_fraction": 0.2511,
+  "output_files": {
+    "clean_corpus": "sindhi/data/processed\\corpus_cleaned.txt",
+    "quarantine": "sindhi/data/processed\\quarantine.txt",
+    "removed": "sindhi/data/processed\\removed.txt",
+    "log": "sindhi/data/processed\\normalization_log.txt"
+  },
+  "per_file_stats": {
+    "downloaded\\sindhi_cc100.txt": {
+      "input_lines": 66529,
+      "kept_valid": 54012,
+      "quarantined": 86,
+      "removed": 3361,
+      "duplicates": 9203,
+      "chars_kept": 9658036
+    },
+    "downloaded\\sindhi_corpus_505m.txt": {
+      "input_lines": 742379,
+      "kept_valid": 624508,
+      "quarantined": 39396,
+      "removed": 565099,
+      "duplicates": 2541,
+      "chars_kept": 307871933
+    },
+    "downloaded\\sindhi_fineweb2.txt": {
+      "input_lines": 260662,
+      "kept_valid": 602664,
+      "quarantined": 2866,
+      "removed": 5554,
+      "duplicates": 28760,
+      "chars_kept": 685803670
+    },
+    "downloaded\\sindhi_llm_corpus.txt": {
+      "input_lines": 1237961,
+      "kept_valid": 802954,
+      "quarantined": 6225,
+      "removed": 309779,
+      "duplicates": 130131,
+      "chars_kept": 132963661
+    },
+    "downloaded\\sindhi_sangraha.txt": {
+      "input_lines": 536495,
+      "kept_valid": 738986,
+      "quarantined": 754,
+      "removed": 2895,
+      "duplicates": 412205,
+      "chars_kept": 1028852147
+    },
+    "manual\\awami_awaz.txt": {
+      "input_lines": 0,
+      "kept_valid": 0,
+      "quarantined": 0,
+      "removed": 0,
+      "duplicates": 0,
+      "chars_kept": 0
+    },
+    "manual\\awamiawaz_news_full.txt": {
+      "input_lines": 385249,
+      "kept_valid": 307725,
+      "quarantined": 47,
+      "removed": 76130,
+      "duplicates": 8522,
+      "chars_kept": 82242327
+    },
+    "manual\\awamiawaz_news_part2.txt": {
+      "input_lines": 142751,
+      "kept_valid": 75,
+      "quarantined": 25,
+      "removed": 24772,
+      "duplicates": 121538,
+      "chars_kept": 38555
+    },
+    "manual\\awamiawaz_news_part3.txt": {
+      "input_lines": 210328,
+      "kept_valid": 103686,
+      "quarantined": 40,
+      "removed": 50936,
+      "duplicates": 57798,
+      "chars_kept": 23002913
+    },
+    "manual\\kawish.txt": {
+      "input_lines": 0,
+      "kept_valid": 0,
+      "quarantined": 0,
+      "removed": 0,
+      "duplicates": 0,
+      "chars_kept": 0
+    },
+    "manual\\pahenjiakhbar_news_full.txt": {
+      "input_lines": 73480,
+      "kept_valid": 46750,
+      "quarantined": 21,
+      "removed": 17138,
+      "duplicates": 11860,
+      "chars_kept": 19859860
+    },
+    "manual\\pahenjiakhbar_part2.txt": {
+      "input_lines": 73480,
+      "kept_valid": 0,
+      "quarantined": 21,
+      "removed": 17138,
+      "duplicates": 58610,
+      "chars_kept": 0
+    },
+    "manual\\sindh_express_news_full.txt": {
+      "input_lines": 89013,
+      "kept_valid": 68258,
+      "quarantined": 6,
+      "removed": 27933,
+      "duplicates": 4192,
+      "chars_kept": 32767788
+    },
+    "manual\\sindh_express_part2.txt": {
+      "input_lines": 0,
+      "kept_valid": 0,
+      "quarantined": 0,
+      "removed": 0,
+      "duplicates": 0,
+      "chars_kept": 0
+    },
+    "manual\\sindhi_adabi.txt": {
+      "input_lines": 45,
+      "kept_valid": 332,
+      "quarantined": 1,
+      "removed": 12,
+      "duplicates": 170,
+      "chars_kept": 449627
+    },
+    "manual\\sindhi_adabi_full.txt": {
+      "input_lines": 18,
+      "kept_valid": 2,
+      "quarantined": 0,
+      "removed": 14,
+      "duplicates": 2,
+      "chars_kept": 223
+    },
+    "manual\\sindhsalamat_literature_full.txt": {
+      "input_lines": 152228,
+      "kept_valid": 107696,
+      "quarantined": 79,
+      "removed": 9083,
+      "duplicates": 37637,
+      "chars_kept": 20786014
+    },
+    "manual\\sindhsalamat_literature_part2.txt": {
+      "input_lines": 181165,
+      "kept_valid": 119289,
+      "quarantined": 34,
+      "removed": 7892,
+      "duplicates": 55933,
+      "chars_kept": 21770339
+    },
+    "manual\\wikimedia_full_articles.txt": {
+      "input_lines": 660812,
+      "kept_valid": 164976,
+      "quarantined": 14892,
+      "removed": 441212,
+      "duplicates": 41517,
+      "chars_kept": 43132253
+    },
+    "manual\\wikimedia_meta_current_full.txt": {
+      "input_lines": 718356,
+      "kept_valid": 12048,
+      "quarantined": 15930,
+      "removed": 481912,
+      "duplicates": 210326,
+      "chars_kept": 1589231
+    },
+    "manual\\wikipedia_manual.txt": {
+      "input_lines": 470,
+      "kept_valid": 1557,
+      "quarantined": 14,
+      "removed": 99,
+      "duplicates": 160,
+      "chars_kept": 1957844
+    },
+    "manual\\wikipedia_manual_large.txt": {
+      "input_lines": 29235,
+      "kept_valid": 12249,
+      "quarantined": 1267,
+      "removed": 10537,
+      "duplicates": 5307,
+      "chars_kept": 2684605
+    },
+    "manual\\wiktionary_sindhi_dictionary.txt": {
+      "input_lines": 56924,
+      "kept_valid": 1761,
+      "quarantined": 532,
+      "removed": 54226,
+      "duplicates": 405,
+      "chars_kept": 156207
+    }
+  }
+}

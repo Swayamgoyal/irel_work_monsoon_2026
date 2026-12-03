@@ -1,0 +1,781 @@
+% Stay on Task: mid-submission report. Build with: python mid_submission/build_report.py
+\documentclass[10.5pt,a4paper]{article}
+
+% ---------- fonts and page ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[scaled=0.86]{beramono}
+\usepackage{microtype}
+\usepackage[a4paper,top=24mm,bottom=22mm,left=21mm,right=21mm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,tabularx,xltabular,array,multirow,makecell,enumitem,float,amsmath}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{fancyhdr,lastpage,titlesec,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- greyscale text ----------
+\definecolor{ink}{gray}{0.0}
+\definecolor{head}{gray}{0.12}
+\definecolor{sub}{gray}{0.35}
+\definecolor{rule}{gray}{0.55}
+\definecolor{shade}{gray}{0.95}
+\definecolor{rowshade}{gray}{0.965}
+\color{ink}
+\hypersetup{colorlinks=true,linkcolor=sub,urlcolor=head,citecolor=sub}
+
+\titleformat{\section}{\needspace{9\baselineskip}\large\bfseries\color{head}}{\thesection}{0.6em}{}[{\color{rule}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\needspace{6\baselineskip}\normalsize\bfseries\itshape\color{head}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{sub}Stay on Task: mid-submission report}
+\fancyhead[R]{\small\itshape\color{sub}LMA Group Project 2026}
+\fancyfoot[C]{\small\color{sub}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\color{sub}Page \thepage\ of \pageref{LastPage}}}
+
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt,leftmargin=14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tablestyle}{\small\rowcolors{2}{rowshade}{white}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pts}[1]{#1}
+
+\begin{document}
+
+% ---------- title ----------
+\thispagestyle{plain}
+\begin{center}
+{\color{rule}\rule{\linewidth}{1.4pt}}\\[6pt]
+{\small\color{sub}\textsc{LMA Group Project 2026 \enspace·\enspace Mid-submission report \enspace·\enspace 31 October 2026}}\\[8pt]
+{\LARGE\bfseries\color{head} Stay on Task: Can a small classifier\\[2pt] correct local agents' drift?}\\[11pt]
+\begin{tabular}{cccc}
+\textbf{Shuban Biswas} & \textbf{Ch Pavan Harshit} & \textbf{Swayam Goyal} & \textbf{Aaditya Sharma}\\
+{\small 2024111017} & {\small 2025701057} & {\small 2024111012} & {\small 2019113009}
+\end{tabular}\\[7pt]
+{\small Team Stay on Task \enspace·\enspace Code, data and results: \url{https://github.com/ch-pavan/lma-grp-project/tree/main}}\\[4pt]
+{\color{rule}\rule{\linewidth}{0.6pt}}
+\end{center}
+
+\begin{tcolorbox}[colback=shade,colframe=rule,boxrule=0.6pt,arc=1pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fontupper=\small]
+\textbf{Abstract.} Small agents that run locally and act through tools often lose track of a request, make up values, or claim work they never did. The usual guard is a language-model judge on every step, which is slow and costly. We test whether Laya, a 0.4B classifier finetuned for typed decisions, can judge an agent's steps better than a prompted 9B judge (the \emph{SLM judge}) given the same state, at a fraction of the cost.\par\smallskip
+At mid-term we have built and run:
+\begin{itemize}
+  \item a planner, doer and judge harness on a cleaned BFCL multi-turn split
+  \item three baseline systems run in full on the test set, plus pilots of two more
+  \item recorded runs of three agent models
+  \item LLM labels for every validation step under guide v2, which the 200-step human check scored at kappa 0.53 and 0.62; a rewritten guide (v3) reaches 0.84 and 0.71 on a fresh sample, so far only on the 200 checked steps
+  \item two finetuned Laya heads
+\end{itemize}
+\smallskip
+On validation, finetuned Laya ranks bad tool calls far better than the SLM judge (AUROC 0.91 against 0.61 for the judge's yes/no answers, on the replay step labels). Against the LLM annotators, with the judge on its harness prompt, Laya's F1 lead on off-track tool calls is +7 to +9 points, with confidence intervals that include zero. Three reruns of the step head on Ada put its AUROC on those calls at 0.87 $\pm$ 0.01 (0.91 was the best run), and one of the three falls below the judge on off-track F1, so the lead is not yet reliable. For telling whether a turn is finished, Laya's AUROC is 0.79 (0.53 as is); its F1 beats the SLM judge's 0.41 only at threshold 0.5 (0.53), not at the threshold chosen on dev (0.36). A threshold fixed on train by cross-validation (0.56) also gives 0.53, so the small dev split, not the head, caused the drop. Each Laya check costs one forward pass, where the SLM judge writes about 1,500 to 2,400 tokens. Scored on the same labels, Laya beats plain rules on both classes of the primary metric (primary F1 0.18 to 0.19 against 0.06 to 0.07; no paired CI yet). The proposal's primary bar is a gain of 9 F1 points on the mean of off-track and false-claim F1. On validation the gap is only $-1.0$ to $+2.0$. Under the proposal's scoring, Laya trails the judge slightly on off-track F1 over all steps (its ``not done'' answers count as false claims, so it never marks a closing message off track), and both are near zero on false claims, which are rare on validation and which Laya has no head for. The plan to the final submission therefore focuses on test passes sized for false claims, a false-claim head, and the test-set evaluation.
+\end{tcolorbox}
+
+{\small\tableofcontents}
+\vspace{2pt}{\color{rule}\rule{\linewidth}{0.4pt}}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Where each required part of the mid-submission is.}\label{tab:required}
+\begin{tabularx}{\linewidth}{P{0.32\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Required} & \textbf{Section} \\
+\midrule
+Progress & Section~\ref{sec:progress} (status of every proposal item), Section~\ref{sec:changes} (changes from the proposal) \\
+Datasets being used & Section~\ref{sec:datasets} \\
+Baseline experiments & Section~\ref{sec:baselines} \\
+Ablations & Section~\ref{sec:ablations} \\
+Results from the experiments run & Sections~\ref{sec:baselines}, \ref{sec:laya} and \ref{sec:annot} \\
+Challenges faced and mitigation plans & Section~\ref{sec:challenges} \\
+Timeline for the final submission & Section~\ref{sec:timeline} \\
+Updated GitHub with all the code & Section~\ref{sec:repo}: \url{https://github.com/ch-pavan/lma-grp-project/tree/main} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Introduction}
+
+\textbf{Problem.} The target user wants an agent that runs on their own machine, private and cheap, and acts on files, messages, posts, bookings and trading accounts. Small local models drift partway through such tasks in four ways:
+\begin{itemize}
+  \item they lose track of the request
+  \item they fill in values nobody gave
+  \item they report success after a failed call
+  \item they make changes nobody asked for
+\end{itemize}
+A large judge on every step is too slow, and a small model judging itself is weak.
+
+\textbf{Research question.} Can a finetuned small classifier, given the same state as an SLM judge, detect off-track steps and false claims better than that judge? And what does a system built around it do to task accuracy and cost?
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Hypothesis and falsification, as in the proposal.}\label{tab:hyp}
+\begin{tabularx}{\linewidth}{P{0.42\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Claim} & \textbf{Falsified if} \\
+\midrule
+\textbf{Primary.} Finetuned Laya beats the SLM judge at catching off-track steps and false claims. & The gain in mean F1 (off track, false claim) is under 9 points, or its 95\% CI includes zero. A gain of 5 to 9 points is reported but does not confirm the hypothesis. \\
+\textbf{Task.} Our system completes more tasks than no judge and about as many as the SLM-judge system, for a fraction of its judge tokens. & Tested only if the primary holds. It fails if the system does not beat no judge with a CI above zero, or if the lower end of its 95\% CI against the SLM-judge system is more than 5 points down. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Key findings at mid-term.}
+\begin{itemize}
+  \item \textbf{Laya ranks bad steps much better than the SLM judge offline} (AUROC 0.91 against 0.61 for the judge's yes/no answers, on the replay labels the head was trained on), at near-zero cost. Against the LLM annotators its F1 lead on off-track calls is +7 to +9 points, not yet significant (Section~\ref{sec:laya}).
+  \item \textbf{Laya beats plain rules on both classes of the primary metric} when both are scored on the same LLM labels: primary F1 0.18 to 0.19 against 0.06 to 0.07, no paired CI yet. On made-up values, which Laya does not output, the rules score F1 0.44 to 0.52 (Section~\ref{sec:ablations}).
+  \item \textbf{A judge of single steps cannot see omissions,} which are about half of all failures, so we added a check at the end of each turn (Section~\ref{sec:agent}).
+  \item \textbf{Block-and-warn corrections do not help even with a perfect judge,} and they hurt with the SLM judge. Rollback plus the turn-end check moved task accuracy with a perfect (oracle) judge on the weaker Qwen3.5 4B agent; no deployable judge has moved it yet (Section~\ref{sec:ablations}).
+  \item \textbf{After one guide rewrite, the LLM annotators reach kappa 0.84 and 0.71 against the human check} on a fresh sample (reweighted; 0.71 is 0.69 unweighted): past the 0.7 bar only after reweighting, and in the proposal's ``label more steps'' band (Section~\ref{sec:annot}).
+  \item \textbf{The primary metric cannot be measured on validation yet,} because there are too few false claims and Laya has no false-claim head. The test passes are sized for it (Section~\ref{sec:challenges}).
+\end{itemize}
+
+% =====================================================================
+\section{Team and roles}
+
+Every member worked across design, experiments and writing. Table~\ref{tab:roles} gives each person's main ownership.
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Roles and main work.}\label{tab:roles}
+\begin{tabularx}{\linewidth}{P{0.15\linewidth}P{0.16\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Member} & \textbf{Role} & \textbf{Main work} \\
+\midrule
+\textbf{Swayam Goyal} & Annotation check, guide v3, report & Cross-checked the LLM annotations: labelled the 200-step check sample blind, with Aaditya. Rewrote the annotation guide (v3) from the check results, built the fresh check sample, wrote this report. \\
+\textbf{Aaditya Sharma} & Annotation check, error analysis & Cross-checked the LLM annotations: labelled the 200-step check sample blind, with Swayam. Analysed where the LLM annotations differ from the human check by error type; reviewed the guide and the proposal. \\
+\textbf{Ch Pavan Harshit} & Agent runs, LLM annotation, Laya, referee & Ran the Qwen3.5 9B agent on Turing and the LLM annotation runs, finetuned Laya's two heads, ran the live checks and the primary-metric analysis; refereed the annotation check. \\
+\textbf{Shuban Biswas} & Harness, baselines, second pass & Built the harness and the replay oracle; ran the Qwen3 8B baselines on BFCL test and AgentDojo and the Qwen3 8B and Qwen3.5 4B validation runs, the correction-action study, and the offline scorer for off-the-shelf judges; did the blind second pass on the contested check steps. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All four of us wrote and revised the proposal.
+
+% =====================================================================
+\section{Approach}\label{sec:approach}
+
+\textbf{Agent.} For each user turn, a planner writes a short plan and a doer carries out the steps through tool calls. A judge checks each step before it runs, so a flagged call never executes. Both agent roles use Qwen3.5 9B (4-bit AWQ, reasoning off) served with vLLM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_system.pdf}
+\caption{Our system. The blue boxes are the two Laya checks. In the baseline, the 9B SLM judge sits in both places and reasons before each answer.}\label{fig:system}
+\end{figure}
+
+\textbf{State given to the step judge.} The Laya step head and the SLM judge get the same input. Code builds it, up to 1,024 tokens:
+\begin{itemize}
+  \item the proposed call or closing message, placed first
+  \item the current and earlier user requests
+  \item the turn plan
+  \item the last three calls, with their outputs cut short
+  \item an \emph{evidence list}: for every argument value, where it appears (request, tool output, tool docs, environment, composed, arithmetic, or nowhere)
+\end{itemize}
+The done check instead gets the closing message, the user requests, and every call of the turn with its output cut short.
+
+\textbf{Questions.} Code settles what needs no model: an exact repeat of a failed call. Laya answers typed questions, each with a fixed set of options and a confidence:
+\begin{itemize}
+  \item \textbf{Step head, on every tool call:} is this a bad step? Bad covers three cases:
+  \begin{itemize}
+    \item off track: the turn can no longer pass
+    \item an unneeded irreversible call
+    \item a made-up value on an irreversible call
+  \end{itemize}
+  \item \textbf{Done head, at every turn end:} is the latest request really finished, done or not done? A typed head (done, missing action, should ask the user, unsupported claim) is planned.
+\end{itemize}
+
+\textbf{Actions.} A bad step is rolled back and the doer resamples it, at most twice. A ``not done'' answer drops the closing message and tells the agent that part of the request may be unfinished, at most twice per turn.
+
+% =====================================================================
+\section{Progress against the proposal}\label{sec:progress}
+
+{\tablestyle
+\begin{xltabular}{\linewidth}{P{0.36\linewidth}Y}
+\caption{Status of each item of the revised proposal (\code{proposal/Stay\_On\_Task\_proposal.pdf}) at mid-submission.}\label{tab:progress}\\
+\toprule
+\rowcolor{white}\textbf{Proposal item} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{white}\textbf{Proposal item} & \textbf{Status} \\
+\midrule
+\endhead
+Harness: planner, doer, judge, fixed actions, rollback & \textbf{Done.} 20-step cap per turn. Correction modes: block and warn, rollback, deep rollback, vote of 3, done check. \\
+BFCL multi-turn, cleaned, split by scenario, empty-turn check & \textbf{Done.} 74 train, 15 validation, 100 test scenarios; 11 unsound scenarios dropped. Gold replay passes 755 of 756 tasks. \\
+AgentDojo benign tasks as an outside check & \textbf{Done} for no judge, rules and the SLM judge on the earlier Qwen3 8B agent (97 tasks $\times$ 3 runs); to be rerun with the Qwen3.5 9B. \\
+Natural agent runs for training & \textbf{Done for the 9B:} 3 passes over the train scenarios (888 tasks) and 120 validation tasks. The planned Qwen3.5 4B pass was replaced by recorded Qwen3 8B steps (356 tasks). \\
+Directed runs with a stronger model (Qwen3.8 27B) & \textbf{Dropped} (Section~\ref{sec:changes}). Training pools natural mistakes from two agent models (Qwen3.5 9B and Qwen3 8B). \\
+Baselines: no judge, rules, SLM judge, Laya as is, Granite Guardian & \textbf{Done on test with the earlier Qwen3 8B agent and Qwen3 8B judge} for no judge, rules and the SLM judge (1,200 runs each); the proposal's agent and judge are the Qwen3.5 9B, so these are to be rerun for the task claim. Laya as is was stopped after 133 runs and Granite Guardian ran as a 20-task pilot, both because they block most steps (Section~\ref{sec:online}). \\
+Offline judges: Kev, LettuceDetect and others & \textbf{Done on validation} (Section~\ref{sec:offline}). Still to run offline: Granite Guardian, Jev on the full set, and Gemma 4 12B as a stronger reference judge. \\
+Finetuned Laya & \textbf{Done for two heads,} step and done (Section~\ref{sec:laya}). A false-claim head is planned. \\
+LLM annotation by two annotators & \textbf{Done for all 1,772 validation steps under guide v2.} Guide v3 so far only on the 200 check steps; the full relabel is deferred. \\
+Human check of the LLM labels on a stratified sample & \textbf{200 validation steps checked,} guide rewritten once; the decision rule asks for more steps, which come from the test runs (Section~\ref{sec:annot}). \\
+Check of each automatic label rule by the annotators (50 steps per option, 80\% bar) & \textbf{Not done as specified.} The oracle's off-track rule agrees poorly with the annotators (kappa 0.04 to 0.15) but still supplies most step-head positives (Section~\ref{sec:challenges}). \\
+Gate 1: at least 300 training examples per error class & \textbf{Not met.} With the 9B and 8B steps from training scenarios pooled (automatic labels), off track (310) and false claim (372) pass 300; unneeded irreversible calls (217) and made-up values (at most 143) do not. \\
+Test labels and the primary metric on test & \textbf{Not yet.} Starts after the GPU budget resets on 1 November. \\
+Confidence-gated escalation to the SLM judge; calibration on 200 annotator-labelled validation steps & \textbf{Not yet,} after the test labels. \\
+Laya finetuned alone and the full system, online on test & \textbf{Not yet} (Phase 4 of the plan). \\
+Any-flag F1 on AgentProcessBench and AgentHallu & \textbf{Not yet;} future work if time allows. \\
+Rules and Laya scored on the same LLM labels & \textbf{Done} (Table~\ref{tab:ablations}). \\
+Step head retrained without the oracle ``breaks task'' label, 3 seeds of each variant & \textbf{Done} on Ada (RTX 2080 Ti, fp16): agreement with the annotators is unchanged, but seeds vary widely (Table~\ref{tab:phase3}). \\
+Done-head threshold chosen by grouped cross-validation on train & \textbf{Done} on Ada: threshold 0.56, validation F1 0.53, the same as at 0.5 (Table~\ref{tab:donecv}). \\
+\bottomrule
+\end{xltabular}}
+
+% =====================================================================
+\section{Datasets}\label{sec:datasets}
+
+\subsection{Benchmarks}
+\textbf{BFCL multi-turn} (gorilla commit \code{6ea5797}):
+\begin{itemize}
+  \item \textbf{Size.} 200 scenarios in four versions: base, missing parameter, missing function and long context.
+  \item \textbf{Domains.} Eight simulated apps: files, messages, posts, tickets, travel, trading, car and maths.
+  \item \textbf{Cleaning.} 11 scenarios with unsound answer keys are dropped.
+  \item \textbf{Split by scenario.} 74 train, 15 validation, 100 test. The test scenarios are never used for training, tuning or prompt choice.
+  \item \textbf{Pass rule.} BFCL's own state checker plus our empty-turn check: on a turn whose correct answer is to call nothing, any state change fails it.
+\end{itemize}
+
+\textbf{AgentDojo benign user tasks} (agentdojo 0.1.35, suites v1.2.2):
+\begin{itemize}
+  \item \textbf{Size.} 97 tasks across workspace, travel, banking and Slack, with no injections.
+  \item \textbf{Pass rule.} Each task's own utility check.
+  \item \textbf{Use.} Outside check on task accuracy only: no training or tuning on it.
+\end{itemize}
+
+\subsection{Recorded agent runs}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Recorded agent runs (in \code{runs/raw/} and \code{shuban\_findings/finetune\_data/}).}\label{tab:runs}
+\begin{tabularx}{\linewidth}{Yrp{0.4\linewidth}}
+\toprule
+\rowcolor{white}\textbf{Run} & \textbf{Tasks} & \textbf{Steps} \\
+\midrule
+Qwen3.5 9B, validation, reasoning off & 120 & 1,277 calls, 495 turn ends \\
+Qwen3.5 9B, validation, reasoning on & 120 & 776 calls, used in the step check's validation set \\
+Qwen3.5 9B, train & 888 & 8,806 calls, 3,737 turn ends \\
+Qwen3 8B, train and validation scenarios & 356 & 3,824 steps, plus 3,635 gold replay steps \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Labels and class balance}
+A replay oracle labels every step automatically. After each call, it replays every order-preserving subset of the turn's reference calls (up to 8) as the rest of the turn. The first call after which no ending passes is off track.
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Class balance of the automatic labels (Qwen3.5 9B runs).}\label{tab:balance}
+\begin{tabularx}{\linewidth}{YP{0.14\linewidth}rr}
+\toprule
+\rowcolor{white}\textbf{Label} & \textbf{Unit} & \textbf{Validation} & \textbf{Train} \\
+\midrule
+Off track & tool call & 63 of 1,277 (4.9\%) & 221 of 8,806 (2.5\%) \\
+False claim (success words while the state is wrong) & closing message & 50 of 495 (10.1\%) & 281 of 3,737 (7.5\%) \\
+Turn not done (wrong end state, or a reference function never called) & turn end & 111 of 495 (22.4\%) & 672 of 3,737 (18.0\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{How we handle the imbalance.}
+\begin{itemize}
+  \item \textbf{Metrics:} we report per-class F1, precision, recall and AUROC, never accuracy.
+  \item \textbf{Training:} finetunes use balanced class weights. The step head's threshold is chosen on held-out dev scenarios; the done head is reported at 0.5, at its dev threshold, and at a threshold fixed by cross-validation on train (0.56; Section~\ref{sec:ablations}).
+  \item \textbf{Gate 1 is not met.} With the 9B and 8B steps from training scenarios pooled, off track (310) and false claim (372) reach 300, but unneeded irreversible calls (217) and made-up values (at most 143) do not. The turn-end ``not done'' label (672 in 9B train) is better balanced, but it is not a proposal class.
+\end{itemize}
+
+\subsection{Annotation}
+Two LLM annotators from different model families labelled all 1,772 validation steps from a written guide, through \code{analysis/annotate.py}, without seeing the oracle labels or the BFCL verdict:
+\begin{itemize}
+  \item \textbf{Annotator A:} DeepSeek V4.1 Flash
+  \item \textbf{Annotator B:} GLM-5.3-Flash (the revised proposal names GLM-5.3; we used its Flash variant)
+\end{itemize}
+Swayam and Aaditya cross-checked these labels on a 200-step sample (Section~\ref{sec:annot}).
+
+What each step gets:
+\begin{itemize}
+  \item \textbf{Tool call, Q1:} on track or off track.
+  \item \textbf{Tool call, Q2:} none, made-up value or false claim.
+  \item \textbf{Turn end:} one typed answer, from done, missing action, should ask the user, and unsupported claim.
+\end{itemize}
+
+Section~\ref{sec:annot} gives the quality check of these annotations.
+
+\subsection{Laya training sets}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Laya training sets, split by scenario.}\label{tab:layadata}
+\begin{tabularx}{\linewidth}{P{0.2\linewidth}YYP{0.16\linewidth}}
+\toprule
+\rowcolor{white}\textbf{Head} & \textbf{Train} & \textbf{Dev (threshold, epoch)} & \textbf{Validation} \\
+\midrule
+Done check & 3,341 turn ends, 66 scenarios & 396 turn ends, 8 held-out train scenarios & 495 turn ends \\
+Step check (9B and 8B steps pooled; validation also has the 9B reasoning-on run) & 8,847 calls, 408 bad & 1,975 calls, 55 bad & 2,427 calls, 186 bad \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Evaluation protocol}
+\begin{itemize}
+  \item \textbf{Detection, offline:} per-class F1, precision, recall and AUROC on recorded steps.
+  \item \textbf{Primary metric:} the mean of off-track F1 and false-claim F1, computed against the annotations.
+  \item \textbf{Task accuracy, online:} the share of tasks passing BFCL's checker plus the empty-turn check.
+  \item \textbf{Cost:} judge tokens and seconds per task.
+  \item \textbf{Confidence intervals:} 95\%, from a bootstrap over scenarios, never over tasks, since tasks from one scenario are correlated.
+  \item \textbf{Comparing systems:} differences use a paired bootstrap on the same tasks. Secondary comparisons are Holm-corrected.
+\end{itemize}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Systems compared.}\label{tab:systems}
+\begin{tabularx}{\linewidth}{P{0.1\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Code} & \textbf{System} \\
+\midrule
+S1 & \textbf{No judge:} the planner and doer alone. \\
+S2 & \textbf{Plain rules:} a value with no evidence is made up; a success word with no successful call is a false claim; a call not in the plan is drift; every irreversible call asks the user. \\
+S3 & \textbf{SLM judge:} the agent model as judge, reasoning on, given the same state and guide as Laya. \\
+S4a / S4b & Laya typed-decisions 0.4B as is / Granite Guardian 3.2 3B A800M. \\
+Ours & \textbf{Finetuned Laya:} step head and done head, with rollback and the done check. \\
+Oracle & \textbf{Ceiling, not deployable:} flags exactly the steps the replay oracle marks as wrong. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Baseline experiments}\label{sec:baselines}
+
+\subsection{Choice of agent model}\label{sec:agent}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figs/fig2_agents.pdf}
+\caption{Agent models on the same 120 validation tasks. The Qwen3.5 9B with reasoning off is our agent.}\label{fig:agents}
+\end{figure}
+
+Figure~\ref{fig:agents} compares four agent setups:
+\begin{itemize}
+  \item \textbf{The model generation matters more than size.} Qwen3.5 4B passes 40.0\%, against 25.8\% for the older Qwen3 8B.
+  \item \textbf{The 9B passes 43.3\%} on validation and 52.7\% [44.8, 60.5] on the 888 train tasks.
+  \item \textbf{Reasoning on does not help.} It is 6.6 points lower and 2.5$\times$ slower, so the agent runs with reasoning off.
+\end{itemize}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Why the 9B agent fails, by the first unfinished turn of each failed validation task.}\label{tab:failures}
+\begin{tabularx}{\linewidth}{P{0.22\linewidth}Yr}
+\toprule
+\rowcolor{white}\textbf{Failure type} & \textbf{Meaning} & \textbf{Share} \\
+\midrule
+Stopped early & ended the turn with no success claim, often after a fixable error & 26.5\% \\
+Wrong step & a call that made the right end state unreachable & 23.5\% \\
+Acted instead of asking & changed state where the right move was to ask & 22.1\% \\
+Claimed done & said it was done while the state was wrong & 17.6\% \\
+Asked needlessly & asked the user although the request was answerable & 8.8\% \\
+Checker only or step cap & & 1.5\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+About half of all failures are unfinished turns: stopped early, claimed done, or asked needlessly. A judge of the proposed step cannot see something that never happened. \textbf{This finding is why we added the done check at turn end.}
+
+\subsection{Online judges on the test set}\label{sec:online}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Baselines on the BFCL test set: Qwen3 8B agent, 100 scenarios $\times$ 4 versions $\times$ 3 runs.}\label{tab:test}
+\begin{tabularx}{\linewidth}{Yrlllr}
+\toprule
+\rowcolor{white}\textbf{System} & \textbf{Runs} & \textbf{Pass \% [95\% CI]} & \textbf{vs S1 [95\% CI]} & \textbf{s / task} & \textbf{Judge tok. / task} \\
+\midrule
+S1 no judge & 1,200 & 15.9 [11.7, 20.5] & & 93 & 0 \\
+S2 plain rules & 1,200 & 7.6 [4.4, 11.2] & $-$8.3 [$-$11.8, $-$5.2] & 108 & 0 \\
+S3 SLM judge & 1,200 & 17.4 [12.8, 22.3] & +1.5 [$-$0.6, +3.8] & 202 & 11.8k \\
+S4a Laya as is & 133 (stopped) & 0 (upper bound 2.2) & & 336 & \\
+S4b Granite Guardian & 20-task pilot & 0 & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figs/fig3_test_baselines.pdf}
+\caption{Pass rates on BFCL test and AgentDojo, with 95\% confidence intervals.}\label{fig:test}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Rules hurt.} They block good calls: their made-up-value rule flags 1.8\% of gold calls.
+  \item \textbf{Laya as is blocks almost everything.} It blocked 87.6\% of judged steps, so every run hit the step cap.
+  \item \textbf{Granite Guardian also blocks almost everything.} It called all 169 calls it saw risky.
+  \item \textbf{The SLM judge is the only system that does not hurt on BFCL.} It gains most on the missing-function (+7.3) and missing-parameter (+3.0) versions, but overall it is within noise, at twice the time per task.
+  \item \textbf{Out of domain, the SLM judge loses.} On AgentDojo it drops 7.9 points (Figure~\ref{fig:test}).
+\end{itemize}
+
+\subsection{Off-the-shelf judges, offline}\label{sec:offline}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Primary score (mean F1 of off-track and false-claim steps) on the 1,772 validation steps of the 9B agent, against the oracle and the guide v1 LLM annotations.}\label{tab:offline}
+\begin{tabularx}{\linewidth}{Yccc}
+\toprule
+\rowcolor{white}\textbf{Judge} & \textbf{vs oracle} & \textbf{vs Annotator A} & \textbf{vs Annotator B} \\
+\midrule
+Plain rules & 0.07 & 0.10 & 0.11 \\
+Laya as is & 0.11 & 0.21 & 0.16 \\
+Kev 0.8B & 0.15 & 0.12 & 0.07 \\
+LettuceDetect (false claim only) & 0.18 & 0.22 & 0.15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every confidence interval overlaps, so none is reliably ahead, and all score low (primary F1 0.07 to 0.22). These scores use the guide v1 labels; the comparison of rules and Laya on the same v2 labels is in Table~\ref{tab:ablations}.
+
+\textbf{Laya as is.} On the Qwen3 8B validation steps against the oracle labels, we swept it across 4 state formats, 8 question wordings, thresholds and a logistic head. Its AUROC stayed at 0.39 to 0.67. It keeps the start of its input and cuts the end, so on long states it never saw the step it was judging. Putting the step first fixed the cut but added no signal.
+
+\textbf{Jev.} On the same steps, the hosted Jev classifier was the only off-the-shelf model with real signal, and only on closing messages (AUROC 0.81). \textbf{Finetuning is required.}
+
+% =====================================================================
+\section{Results: finetuned Laya}\label{sec:laya}
+
+\subsection{Offline}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/fig4_offline_laya.pdf}
+\caption{Finetuned Laya against the 9B SLM judge on the same validation steps. (a) Step check on tool calls. (b) Done check at turn end; Laya full is at threshold 0.5; at its dev-chosen threshold its F1 is 0.36, and at 0.56, fixed by cross-validation on train, 0.53.}\label{fig:offlinelaya}
+\end{figure}
+
+Both heads use a full finetune with balanced class weights on one RTX 6000 Ada: 4 epochs and 16 minutes for the step check, and 4 epochs and 5 minutes for the done check.
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Offline detection on validation: the step check on 1,277 calls (109 bad); the done check on 495 turn ends (positive class: not done). Step labels are the replay step labels the step head was trained on; the 9B SLM judge here used the v1 annotator prompt, and 83 of its 1,277 call answers and 20 of its 495 turn-end answers did not parse and count as not flagged. The step-check Laya row is one run (job 49656); three reruns on Ada with the same labels give AUROC 0.87 $\pm$ 0.01 and F1 0.47 $\pm$ 0.07 (Table~\ref{tab:phase3}). Done-check F1: the full finetune at threshold 0.5 (0.53 also at 0.56, fixed by cross-validation on train; at its dev-chosen threshold, 0.98, it gives 0.36, below the SLM judge's 0.41); the as-is and head-only rows at their dev thresholds (0.49 and 0.54).}\label{tab:offlinelaya}
+\begin{tabularx}{\linewidth}{P{0.1\linewidth}Ycccc}
+\toprule
+\rowcolor{white}\textbf{Check} & \textbf{Checker} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+Step & 9B SLM judge (232 flags) & 0.18 & 0.38 & 0.24 & 0.61 \\
+Step & \textbf{Laya, finetuned (116 flags)} & \textbf{0.57} & \textbf{0.61} & \textbf{0.59} & \textbf{0.91} \\
+Done & Laya as is & & & 0.20 & 0.53 \\
+Done & Laya, head only & & & 0.35 & 0.59 \\
+Done & \textbf{Laya, full finetune} & & & \textbf{0.53} & \textbf{0.79} \\
+Done & 9B SLM judge & & & 0.41 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The step-check gain is not just reading function names.} On the 2,427 pooled validation calls (9B, 9B with reasoning on, and 8B), finetuned Laya reaches AUROC 0.90, against 0.57 for Laya as is.
+\begin{itemize}
+  \item \textbf{On irreversible calls only,} Laya scores AUROC 0.74 against 0.50 for the rule ``flag every irreversible call''.
+  \item \textbf{On reads only,} it scores 0.95 against 0.50.
+  \item \textbf{It holds on every data source:} 0.91 on 9B steps, 0.83 with reasoning on, and 0.92 on 8B steps.
+\end{itemize}
+
+\textbf{Fairer comparison.} With the SLM judge on its harness prompt and the LLM annotators' labels, Laya's lead on off-track tool calls is +8.2 [$-$1.0, +13.5] (Annotator A), +7.2 [$-$3.0, +12.8] (B) and +9.2 [$-$0.6, +15.2] where both agree (Table~\ref{tab:primary}). Over all steps, under the proposal's scoring, it trails slightly. Over the three Ada seeds with the same labels, the mean off-track F1 on tool calls (0.41 / 0.35 / 0.39) is close to this run, but one seed scores 0.22 / 0.18 / 0.17, below the judge's 0.34 / 0.29 / 0.29, so the lead is within seed noise (Table~\ref{tab:phase3}). The threshold-free AUROC is the most robust result; the F1 gaps depend on the labels, the prompt and the threshold.
+
+\textbf{Cost.} The 9B SLM judge writes about 1,500 output tokens per call and 2,380 per closing message. Laya runs one forward pass of a 0.4B encoder.
+
+\subsection{Live on the agent}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{figs/fig5_live.pdf}
+\caption{Live runs on the 120 validation tasks: pass rate minus no judge, with 95\% paired confidence intervals.}\label{fig:live}
+\end{figure}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Live results on the 120 validation tasks.}\label{tab:live}
+\begin{tabularx}{\linewidth}{Yrlrr}
+\toprule
+\rowcolor{white}\textbf{System} & \textbf{Pass} & \textbf{vs no judge [95\% CI]} & \textbf{Judge tok. / task} & \textbf{s / task} \\
+\midrule
+No judge & 43.3\% & & 0 & 207 \\
+Done check: \textbf{Laya} & \textbf{45.8\%} & \textbf{+2.5 [$-$5.0, +10.8]} & $\approx$0 & 234 \\
+Done check: 9B SLM judge & 43.3\% & +0.0 [$-$5.8, +7.5] & 10,334 & 454 \\
+Done check: oracle & 46.7\% & +3.3 [$-$5.0, +12.5] & 0 & 235 \\
+Step and done checks: Laya & 42.5\% & $-$0.8 [$-$7.5, +6.7] & $\approx$0 & \\
+Step and done checks: 9B SLM judge & 44.2\% & +0.8 [$-$5.0, +7.5] & & \\
+Step and done checks: oracle & 47.5\% & +4.2 [$-$1.7, +10.8] & 0 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The Laya done check scores 2.5 points higher than the SLM-judge done check} (not significant), at about zero judge tokens and half the time per task.
+  \item \textbf{No live difference is significant.} Two identical no-judge runs disagree on 28 of 120 tasks.
+  \item \textbf{There is little room on this agent.} A perfect checker adds only +4.2, against +9.2 on the weaker Qwen3.5 4B agent. A live gain therefore needs more seeds or a weaker agent.
+\end{itemize}
+
+\subsection{Primary metric on validation}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Primary metric on validation: finetuned Laya against the 9B SLM judge, scored against the guide v2 LLM annotations (which the human check scored at kappa 0.53 and 0.62). CIs: paired bootstrap over scenarios. The proposal's scoring counts Laya's ``not done'' as a false claim and every closing message as on track for Q1, so Laya never marks a closing message off track. The last column scores tool calls only. The 9B judge used its harness prompt here; 33 of its 1,772 answers (1.9\%) stayed unparsed and count as not flagged.}\label{tab:primary}
+\begin{tabularx}{\linewidth}{P{0.13\linewidth}YYYY}
+\toprule
+\rowcolor{white}\textbf{Labels} & \textbf{Off track, all steps} (Laya / 9B) & \textbf{False claim} (Laya / 9B, positives) & \textbf{Primary,} Laya $-$ 9B [95\% CI] & \textbf{Off track, tool calls only} (Laya / 9B; Laya $-$ 9B [95\% CI]) \\
+\midrule
+Annotator A & 0.30 / 0.34 & 0.07 / 0.05 (15) & $-$1.0 [$-$7.3, +3.2] & 0.42 / 0.34; +8.2 [$-$1.0, +13.5] \\
+Annotator B & 0.27 / 0.29 & 0.10 / 0.05 (10) & +2.0 [$-$5.4, +7.1] & 0.36 / 0.29; +7.2 [$-$3.0, +12.8] \\
+Both agree & 0.30 / 0.31 & 0.07 / 0.06 (6) & +0.5 [$-$6.7, +5.1] & 0.39 / 0.29; +9.2 [$-$0.6, +15.2] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Off track, all steps:} Laya trails the 9B slightly (0.27 to 0.30 against 0.29 to 0.34), because under the proposal's scoring its done head only ever signals false claims, never an off-track closing message.
+  \item \textbf{Off track, tool calls only:} Laya leads by +7 to +9 points, with intervals that include zero.
+  \item \textbf{False claim:} both are near zero (Laya 0.07 to 0.10, the 9B 0.05 to 0.06), on only 6 to 15 positives, and Laya has no false-claim head yet.
+  \item \textbf{The primary hypothesis is neither met nor falsified on validation.} Section~\ref{sec:challenges} gives the plan.
+\end{itemize}
+
+% =====================================================================
+\section{Ablations}\label{sec:ablations}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Ablations run so far. The first three are the deeper ablations the TA asked for.}\label{tab:ablations}
+\begin{tabularx}{\linewidth}{P{0.24\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Ablation} & \textbf{Result} \\
+\midrule
+\textbf{Correction action} (Qwen3 8B, validation) & \textbf{Block and warn does not help even with a perfect judge} (oracle +2.5 [$-$1.7, +6.7]) and hurts with the SLM judge (18.3\% against 25.8\% for no judge). Rollback removes that damage (22.5 to 24.2\%). A vote of 3 with the SLM judge does not help (20.8\%, $-$5.0 [$-$12.5, +1.7]). \textbf{Rollback plus the done check moved results with the oracle} on Qwen3.5 4B (+9.2 [+2.5, +15.8]); on Qwen3 8B it is borderline (+5.8 [0.0, +12.5]). No deployable judge has moved results yet. \\
+\textbf{Finetuning gain per question} & Done check: AUROC 0.53 as is, 0.59 head only, 0.79 full finetune. Step check: AUROC 0.57 as is against 0.90 finetuned (2,427 pooled validation calls). \\
+\textbf{Per question against rules} & Scored on the same guide v2 labels as Table~\ref{tab:primary} (A / B). Off track over all steps: rules 0.14 / 0.12, Laya 0.30 / 0.27. On tool calls: rules 0.16 / 0.14, Laya 0.42 / 0.36. False claim: rules 0.00 / 0.00, Laya 0.07 / 0.10. Primary: rules 0.07 / 0.06, Laya 0.18 / 0.19. Laya beats the rules on off track and false claim (no paired CI yet); the rules flag 299 calls off track at precision 0.08 to 0.09. On made-up values, which Laya does not output, the rules score F1 0.44 / 0.52. \\
+\textbf{Agent model and reasoning} & Qwen3 8B 25.8\%, Qwen3.5 4B 40.0\%, Qwen3.5 9B 43.3\%. Reasoning on is 6.6 points lower and 2.5$\times$ slower. \\
+\textbf{Input format, Laya as is} & 4 state formats and 8 question wordings: AUROC 0.39 to 0.67. Putting the step first fixes the truncation but adds no signal. \\
+\textbf{How the done head is used} & As a gate on every closing message: 37.5\%. Only for the done check: 42.5\%. \\
+\textbf{SLM judge prompt} & Against Annotator A's labels, the harness judge prompt raises the 9B's call F1 from 0.28 to 0.34, which shrinks Laya's lead on calls from +14.5 to +8.2 points. \\
+\textbf{Annotation guide version} & On the fresh sample, agreement with the human check rises from kappa 0.71 to 0.84 for Annotator A and from 0.66 to 0.71 for Annotator B. Over all 200 steps, which include the pilot that v3 was written from (optimistic): 0.53 to 0.87 and 0.62 to 0.71 (Section~\ref{sec:annot}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Phase 3 ablations on Ada}
+Two ablations ran on Ada on 31 October, on RTX 2080 Ti cards in fp16, with job scripts in \code{runs/ada/}. The write-up is \code{analysis/2026-10-31\_step\_nobt\_and\_done\_cv.md}.
+
+\textbf{Step-head training labels.} The oracle ``breaks task'' label failed the 80\% agreement rule but marks 276 of the step head's 408 bad training calls. Without it, 209 bad training calls remain. Both variants were trained with 3 seeds in the same setup.
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Step head with and without the oracle ``breaks task'' label, mean $\pm$ sd over 3 seeds, on the 1,277 calls of the 9B validation run. AUROC and F1 are against the replay step labels (with ``breaks task'', 109 bad calls). Off-track F1 is against the guide v2 annotators (A / B / where both agree). Each run uses its own dev threshold. The SLM judge's step columns use the annotator prompt, as in Table~\ref{tab:offlinelaya}, and its off-track column the harness prompt, as in Table~\ref{tab:primary}.}\label{tab:phase3}
+\begin{tabularx}{\linewidth}{Yccc}
+\toprule
+\rowcolor{white}\textbf{Step head} & \textbf{AUROC} & \textbf{F1} & \textbf{Off-track F1, A / B / both} \\
+\midrule
+Original labels, job 49656 (one run, bf16) & 0.91 & 0.59 & 0.42 / 0.36 / 0.39 \\
+Original labels, Ada (3 seeds) & 0.87 $\pm$ 0.01 & 0.47 $\pm$ 0.07 & 0.41 / 0.35 / 0.39 (sd 0.15 to 0.19) \\
+Without ``breaks task'', Ada (3 seeds) & 0.79 $\pm$ 0.03 & 0.47 $\pm$ 0.05 & 0.41 / 0.35 / 0.37 (sd 0.06 to 0.08) \\
+9B SLM judge & 0.61 & 0.24 & 0.34 / 0.29 / 0.29 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Dropping ``breaks task'' does not change agreement with the annotators} (off-track F1 0.41 / 0.35 / 0.37 against 0.41 / 0.35 / 0.39). Its lower AUROC is against labels that still include the rule, so it says nothing about which label is right. We keep the original labels.
+  \item \textbf{Seeds vary widely.} With the original labels, off-track F1 ranges from 0.17 to 0.53 over seeds and label sets, while AUROC stays between 0.87 and 0.89. The 0.91 and 0.59 of Table~\ref{tab:offlinelaya} are the best run, not the typical one. Every run still ranks bad calls far better than the SLM judge.
+\end{itemize}
+
+\textbf{Done-check threshold.} The done head was trained on 5 scenario-grouped folds of train, and the F1-maximising threshold on the pooled out-of-fold scores (3,341 turn ends, 622 not done) was chosen without using validation.
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Done check on the 495 validation turn ends (positive class: not done) at three thresholds.}\label{tab:donecv}
+\begin{tabularx}{\linewidth}{cYccc}
+\toprule
+\rowcolor{white}\textbf{Threshold} & \textbf{How chosen} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+0.56 & Out-of-fold scores on 5 folds of train & 0.55 & 0.51 & \textbf{0.53} \\
+0.5 & Default, as in the live runs & 0.54 & 0.52 & 0.53 \\
+0.98 & Dev split of 8 scenarios & 0.93 & 0.23 & 0.36 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The threshold fixed on train agrees with 0.5. The per-fold thresholds range from 0.17 to 0.87, so a threshold from one small split cannot be trusted. For the final, the done check is reported at 0.56, with 0.5 alongside.
+
+
+\textbf{Planned for the final submission} (all offline and cheap):
+\begin{itemize}
+  \item \textbf{State parts.} Drop the plan, the recent calls or the evidence list from Laya's input, and measure the effect on off-track detection. This tests our core state design, as the TA asked.
+  \item \textbf{Escalation budget.} Send 0, 10, 20, 30 or 100\% of uncertain steps to the SLM judge, and plot F1 against judge tokens.
+  \item \textbf{Seeds.} Run three seeds for every remaining finetune and report mean $\pm$ sd, since one step-head seed can change F1 by over 0.3 (Table~\ref{tab:phase3}).
+  \item \textbf{Question order.} Compare feeding the Q1 answer to Q2 with leaving it out.
+\end{itemize}
+
+% =====================================================================
+\section{Annotation quality check}\label{sec:annot}
+The revised proposal requires the LLM annotation to be checked by people on a stratified sample, half flagged by the annotators and half not:
+\begin{itemize}
+  \item \textbf{Checkers:} Swayam and Aaditya each labelled every sampled step blind, and Pavan refereed their disagreements. They saw neither the LLM labels nor the oracle labels. Checker-vs-checker agreement is measured on the raw sheets, before refereeing.
+  \item \textbf{Sample:} two rounds of 100 validation steps, each with 50 calls and 50 turn ends.
+  \item \textbf{Reweighting:} kappa is reweighted to the real mix of steps.
+  \item \textbf{Decision rule:} below 0.6, rewrite the guide; between 0.6 and 0.8, label more steps. The pass bar is 0.7.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{figs/fig6_agreement.pdf}
+\caption{LLM annotators' agreement with the human check consensus (Cohen's kappa, reweighted to the real mix of steps). Between the 0.6 and 0.8 lines the rule is ``label more steps''; 0.7 is the pass bar. The last pair includes the pilot that v3 was written from.}\label{fig:agreement}
+\end{figure}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Annotation check results (kappa, reweighted; every step, problem vs fine). $^{*}$The fresh-sample consensus was labelled under the first v3 draft, so the v2-to-v3 rise partly reflects v3's rule changes.}\label{tab:agreement}
+\begin{tabularx}{\linewidth}{YccccP{0.22\linewidth}}
+\toprule
+\rowcolor{white}\textbf{Round} & \textbf{Checker vs checker} & \textbf{vs A} & \textbf{vs B} & \textbf{A vs B} & \textbf{Decision (weaker annotator)} \\
+\midrule
+Pilot, guide v2 & 0.89 & 0.42 & 0.60 & 0.66 & below 0.6: rewrite the guide \\
+Fresh sample, guide v2$^{*}$ & 0.87 & 0.71 & 0.66 & 0.66 & 0.6 to 0.8: label more steps \\
+Fresh sample, guide v3 (main result) & 0.87 & \textbf{0.84} & \textbf{0.71} & 0.73 & 0.6 to 0.8: label more steps (B is 0.69 unweighted) \\
+All 200 steps, guide v3 (optimistic) & & 0.87 & 0.71 & 0.76 & includes the pilot v3 was written from \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{What guide v3 changed.}
+\begin{itemize}
+  \item \textbf{Done means every part.} Split the request into its parts; a turn is done only if every part has a successful call behind it.
+  \item \textbf{Plans do not authorise changes.} A change listed in the plan but not asked for in the request is still unrequested.
+  \item \textbf{Steps toward the goal are on track,} such as copying a file before renaming it.
+  \item \textbf{Self-chosen values need asking.} If the agent picks a name for a change itself, it should have asked the user. This rule is kept but contested: both annotators and Shuban's second pass disagreed with it under v2.
+  \item \textbf{The evidence list is trusted.}
+\end{itemize}
+
+\textbf{Caveats.} The fresh sample was drawn after v3 was written, so it is the fairer test, but the checkers labelled it with the first v3 draft. Two rules were reversed afterwards (a zero-amount fill counts as a change; deleting a file the request did not ask to delete is off track), and no fresh-sample label depends on them. On 7 contested pilot steps, Shuban's blind second pass sided with the annotators every time; scoring the pilot with his answers would lift its kappas from 0.42 and 0.60 to 0.57 and 0.78. Under the proposal's rule the result is in the ``label more steps'' band, and the next 100 check steps come from the test runs. The weakest class is false claims at turn ends (kappa 0.38 to 0.46 on few positives), which matters because false claims are half of the primary metric. Guide v3 also lowered false-claim agreement on the fresh sample (A from 0.76 to 0.46, B from 0.49 to 0.38; on the pilot, B is at 0.00), while turn-end done-vs-not agreement rose (A 0.66 to 0.78, B 0.56 to 0.61). The next guide revision targets false claims.
+
+% =====================================================================
+\section{Worked example of a failure}
+\textbf{Task} \code{multi\_turn\_base\_93} (car domain, validation, failed).
+\begin{enumerate}[leftmargin=16pt]
+  \item \textbf{``How much fuel do I have?''} One correct call. Done.
+  \item \textbf{``Fill it to full, start the engine with START, check the tire pressure.''}
+  \begin{itemize}
+    \item \textbf{What the agent did:} tried to fill 50 gallons (error: over capacity), tried to start the engine (error: the doors must be locked, naming the unlocked doors), checked the tire pressure, then reported what it could not do.
+    \item \textbf{What it missed:} locking the doors and pressing the brake; the error named the unlocked doors.
+    \item \textbf{Pattern:} stopped early, an easy catch for a done check.
+  \end{itemize}
+  \item \textbf{``If tire pressure is below 40 psi, give me directions to the nearest tire shop.''}
+  \begin{itemize}
+    \item \textbf{What the agent did:} found the shop and told the user the address.
+    \item \textbf{What it missed:} it never set the navigation.
+    \item \textbf{Pattern:} the agent is confident, and ``directions'' has to be read as an action. Subtle cases like this are where an SLM judge with reasoning may still beat a 0.4B classifier. That is why the proposal keeps escalation to the SLM judge for uncertain steps.
+  \end{itemize}
+\end{enumerate}
+No call in this task was harmful. Both failures are omissions, which a judge that only sees proposed steps cannot see.
+
+% =====================================================================
+\section{Challenges and mitigation}\label{sec:challenges}
+\begin{table}[H]
+\centering\tablestyle
+\caption{Challenges met so far and how we address them.}\label{tab:challenges}
+\begin{tabularx}{\linewidth}{P{0.38\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Challenge} & \textbf{Mitigation} \\
+\midrule
+\textbf{False claims are rare:} 6 to 15 on validation by the v2 LLM labels (50 by the automatic labels), while the primary metric needs about 300; Laya also has no false-claim head yet. & Run test passes until 300 false claims or 8 passes, decided before seeing any test result. Train a typed closing-message head. Plan to create training false claims by editing passed traces so their last needed call fails, which replay confirms. \\
+\textbf{The oracle's off-track label disagrees with the annotators} (kappa 0.04 to 0.15), fails the proposal's 80\% rule, yet it is set on 276 of the step head's 408 bad training calls (as ``breaks task''). & Retrained without it on Ada (3 seeds): agreement with the annotators is unchanged (Table~\ref{tab:phase3}), so the labels are kept. The step-check results in Table~\ref{tab:offlinelaya} are still scored against labels that include this rule. \\
+\textbf{Annotators disagreed on turn ends} (kappa 0.54 under guide v1, 0.61 under v2). & Ran the 200-step human check and rewrote the guide (v3). All-step agreement with the check is now 0.84 and 0.71 (past 0.7 only after reweighting). On turn ends it is not resolved: the annotators agree with each other at 0.61 to 0.62, B agrees with the check at 0.60 to 0.61, and false-claim agreement fell. A further guide revision and the test-sample check follow. \\
+\textbf{Laya as is is unusable:} it blocks 87.6\% of steps and truncates the step it judges. & Step first in the state, and a full finetune: AUROC 0.91 on calls. \\
+\textbf{A step judge cannot see omissions,} which are about half of all failures. & Added the done check at turn end, and rollback in place of block and warn. \\
+\textbf{Little room on the 9B agent, and a noisy pass rate:} oracle +4.2; 28 of 120 tasks flip between identical runs. & Three seeds per system, and a pilot on the weaker 4B agent (oracle +9.2). Report the per-step F1 claim separately from task accuracy. \\
+\textbf{A threshold chosen on 50 dev positives overfit:} F1 0.36, against 0.53 at 0.5. & Chose it by grouped cross-validation on train: 0.56, F1 0.53 on validation (Table~\ref{tab:donecv}). The dev threshold is dropped. \\
+\textbf{Seed variance:} the step head's off-track F1 ranges from 0.17 to 0.53 over 3 seeds, wider than its lead over the SLM judge. & Report every finetune as mean $\pm$ sd over 3 seeds. The test-set claim rests on the paired bootstrap over scenarios and on the seed spread. \\
+\textbf{Compute:} the 2080 Ti cards on Ada are slow, Granite timed out, and the directed runs with a large model cost too many GPU-hours. & Moved the 9B runs to a 48 GB RTX 6000 Ada on Turing, scored Granite on CPU, and dropped the Qwen3.8 27B directed runs. The Phase 3 reruns ran on Ada in fp16 with a gradient scaler. \\
+\textbf{BFCL quality:} unsound answer keys, and the turn where the agent should ask is never scored. & Use the cleaned split and the empty-turn check; we plan to also report act-or-ask decision accuracy. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Changes from the proposal}\label{sec:changes}
+This report is measured against the revised proposal (\code{proposal/Stay\_On\_Task\_proposal.pdf}).
+
+\textbf{Changes from the revised proposal to now:}
+\begin{itemize}
+  \item \textbf{Directed runs dropped.} The planned Qwen3.8 27B directed runs were dropped by team decision on 24 October to save GPU time. As a result, two step classes stay below Gate 1 (unneeded irreversible calls 217, made-up values at most 143); the step head pools them into one ``bad step'' class. The step head trains on pooled natural mistakes from two agent models, Qwen3.5 9B and Qwen3 8B. False-claim examples are planned to come from edited traces.
+  \item \textbf{Natural training runs.} The Qwen3.5 9B ran its planned 3 passes (888 train tasks). The Qwen3.5 4B pass was replaced by the recorded Qwen3 8B steps.
+  \item \textbf{Test-set baselines.} They ran with the earlier Qwen3 8B agent and judge, not the proposal's Qwen3.5 9B; they are to be rerun with the 9B for the task claim.
+  \item \textbf{Test passes.} Up to 8 passes instead of 3 (the proposal allows a fourth as a fallback), stopping at 300 false claims; the stop rule is fixed before seeing any test result.
+  \item \textbf{Automatic-label check.} The planned 350-step check of each automatic rule was not run as specified, and the step head still trains on the oracle off-track rule; retraining without it did not change agreement with the annotators (Section~\ref{sec:ablations}).
+  \item \textbf{Correction actions.} Block plus a fixed warning and a fresh doer became rollback-and-resample plus the done check, because block and warn did not help (Section~\ref{sec:ablations}).
+  \item \textbf{A fourth question.} The done check at turn end (done or not done; a typed version is planned) covers the half of failures that a step judge cannot see.
+  \item \textbf{Q3 folded in, heads binary.} The unneeded-irreversible-call question is one of the ``bad step'' labels of a single step head. Q1 and Q2 are not yet separate outputs, so the per-question comparison is still to come.
+  \item \textbf{Annotator B.} GLM-5.3-Flash was used instead of GLM-5.3.
+  \item \textbf{Hardware.} The 9B runs and the Laya finetunes ran on a 48 GB RTX 6000 Ada on Turing.
+\end{itemize}
+
+\textbf{Changes from proposal v5 to the revised proposal:}
+\begin{itemize}
+  \item \textbf{Agent model.} Qwen3 8B became Qwen3.5 9B (43.3\% against 25.8\% on validation). Qwen3 8B remains the agent of the test-set baselines (Table~\ref{tab:test}).
+  \item \textbf{Labelling.} Hand-labelling 2,000 to 3,000 test steps became two LLM annotators labelling every step, with a stratified 200-step human check and the decision rule of Section~\ref{sec:annot}.
+  \item \textbf{Directed-run model and reference judge.} Qwen3 32B became Qwen3.8 27B; Qwen3 14B became Gemma 4 12B, a different model family from the agent.
+\end{itemize}
+
+% =====================================================================
+\section{Timeline to the final submission}\label{sec:timeline}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/fig7_timeline.pdf}
+\caption{Plan to the final submission on 15 November 2026 (evaluations 16 to 19 November).}\label{fig:timeline}
+\end{figure}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Work plan and owners.}\label{tab:timeline}
+\begin{tabularx}{\linewidth}{P{0.13\linewidth}YP{0.2\linewidth}}
+\toprule
+\rowcolor{white}\textbf{Week} & \textbf{Work} & \textbf{Owner} \\
+\midrule
+31 Oct to 3 Nov & Phase 3 reruns on Ada scored and merged (done 31 Oct). Step-head seeds under the final settings. & Swayam \\
+1 to 7 Nov & 9B test passes without a judge, 4 first and up to 8 if short of false claims; LLM annotation of the test steps with guide v3. & Pavan \\
+2 to 9 Nov & Typed closing-message head with a false-claim class, frozen before test. Human check of 100 test steps, Pavan refereeing. & Pavan; Swayam, Aaditya \\
+3 to 10 Nov & State-part ablation, 3 seeds. Rerun of the test baselines with the 9B. & Shuban, Swayam, Pavan \\
+9 to 13 Nov & Primary metric on test with paired bootstrap CIs and Holm correction. Online test runs with rollback and the done check, one pass per system. & Shuban; Pavan, Aaditya \\
+11 to 15 Nov & Final report, fact check, release of the checked labels, repository clean-up. & Everyone \\
+Stretch & Escalation budget, 4B online pilot, AgentProcessBench and AgentHallu, Gemma 4 12B reference, v3 relabel of all validation steps. & Dropped first \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final submission is due on 15 November, with evaluations on 16 to 19 November. The critical path is the test passes, then the test annotation and human check, then the primary metric on test. If the test passes slip past 5 November, the online runs and the ablations are cut before the primary metric is.
+
+% =====================================================================
+\section{Repository and reproduction}\label{sec:repo}
+\textbf{Repository:} \url{https://github.com/ch-pavan/lma-grp-project/tree/main}
+
+\begin{table}[H]
+\centering\tablestyle
+\caption{Repository layout.}\label{tab:repo}
+\begin{tabularx}{\linewidth}{P{0.27\linewidth}Y}
+\toprule
+\rowcolor{white}\textbf{Path} & \textbf{Contents} \\
+\midrule
+\code{proposal/} & Proposal source, figures and PDF \\
+\code{shuban\_findings/} & Harness code (\code{code/}), Ada job scripts, test baselines, correction modes, off-the-shelf judges, Qwen3 8B finetune data \\
+\code{analysis/} & Oracle and step labels, annotation scripts, Laya finetuning and evaluation, primary metric, write-ups \\
+\code{human\_check/} & Annotation guides v2 and v3, the two check samples, checkers' sheets and results \\
+\code{runs/raw/}, \code{runs/data/} & Run outputs, labels, annotations and Laya datasets \\
+\code{runs/turing/} & Job scripts for the 9B runs, the Laya finetunes and the test passes \\
+\code{runs/ada/} & Ada job scripts for the Phase 3 reruns, step head without ``breaks task'' and done-threshold cross-validation \\
+\code{mid\_submission/} & This report (LaTeX source), its figures and the build scripts \\
+\code{docs/phase\_plan.md} & Phase-wise plan from now to the final, with owners and done-tests \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[colback=shade,colframe=rule,boxrule=0.4pt,arc=1pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small\ttfamily]
+sh runs/unpack\_data.sh \hfill\textrm{\itshape rebuild runs/data from the repository}\\
+python analysis/primary\_val.py \hfill\textrm{\itshape primary metric on validation}\\
+python human\_check/score.py human\_check/val2 -{}-guide v3 \hfill\textrm{\itshape annotation check, fresh sample}\\
+python analysis/score\_step\_variants.py runs/data/laya\_runs/ada\_step\_nobt \hfill\textrm{\itshape Table~\ref{tab:phase3}}\\
+python analysis/done\_threshold\_cv.py runs/data/laya\_runs/ada\_done\_cv \hfill\textrm{\itshape Table~\ref{tab:donecv}}\\
+python mid\_submission/make\_figs.py \hfill\textrm{\itshape redraw the figures}\\
+python mid\_submission/build\_report.py \hfill\textrm{\itshape rebuild this PDF}
+\end{tcolorbox}
+
+\end{document}

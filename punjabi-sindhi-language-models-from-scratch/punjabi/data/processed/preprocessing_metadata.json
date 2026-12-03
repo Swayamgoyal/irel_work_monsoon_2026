@@ -1,0 +1,266 @@
+{
+  "timestamp": "2026-08-18T19:47:48.951793",
+  "language": "punjabi",
+  "script": "gurmukhi",
+  "model_designation": "H (Higher-resource)",
+  "preprocessing_config": {
+    "min_length": 15,
+    "max_length": 10000,
+    "min_script_ratio": 0.7,
+    "unicode_normalization": "NFC",
+    "cleaning_stages": [
+      "1. Unicode NFC normalization",
+      "2. HTML tag/entity removal",
+      "3. URL/email removal",
+      "4. Wiki markup removal",
+      "5. Boilerplate pattern removal",
+      "6. Gurmukhi-specific normalization",
+      "7. Foreign script removal (Latin, Devanagari, Arabic, etc.)",
+      "8. Number removal (standalone digits, dates, phones)",
+      "9. Punctuation normalization",
+      "10. Whitespace normalization",
+      "11. Length filtering",
+      "12. Script ratio filtering (≥70% Gurmukhi)",
+      "13. Exact hash deduplication (64-bit MD5)"
+    ]
+  },
+  "summary": {
+    "total_raw_lines": 12760905,
+    "removed_empty": 1001075,
+    "removed_too_short": 2629420,
+    "removed_too_long": 57,
+    "removed_low_script": 249659,
+    "removed_duplicates": 1986130,
+    "total_unique_lines": 6894564,
+    "total_characters": 1961056809,
+    "estimated_tokens": 456484359
+  },
+  "source_breakdown": {
+    "downloaded": 5508432,
+    "manual": 1386132
+  },
+  "manual_fraction": 0.201,
+  "per_file_stats": {
+    "downloaded\\punjabi_misc.txt": {
+      "input_lines": 0,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "downloaded\\sangraha_punjabi.txt": {
+      "input_lines": 15516,
+      "empty_after_clean": 121,
+      "too_short": 765,
+      "too_long": 8,
+      "low_script_ratio": 23,
+      "duplicates": 228,
+      "kept": 14371,
+      "chars_kept": 4429968
+    },
+    "downloaded\\sangraha_punjabi_synthetic.txt": {
+      "input_lines": 8220196,
+      "empty_after_clean": 657085,
+      "too_short": 1634801,
+      "too_long": 3,
+      "low_script_ratio": 1156,
+      "duplicates": 433090,
+      "kept": 5494061,
+      "chars_kept": 1752413485
+    },
+    "manual\\ajit_daily.txt": {
+      "input_lines": 139,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 2,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 137,
+      "chars_kept": 251636
+    },
+    "manual\\ajit_news_archive_large.txt": {
+      "input_lines": 443469,
+      "empty_after_clean": 11504,
+      "too_short": 0,
+      "too_long": 5,
+      "low_script_ratio": 0,
+      "duplicates": 394920,
+      "kept": 37040,
+      "chars_kept": 12156074
+    },
+    "manual\\jagbani.txt": {
+      "input_lines": 15,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 0,
+      "kept": 15,
+      "chars_kept": 4356
+    },
+    "manual\\manual_stories.txt": {
+      "input_lines": 1559,
+      "empty_after_clean": 357,
+      "too_short": 40,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 9,
+      "kept": 1153,
+      "chars_kept": 280409
+    },
+    "manual\\punjabi_author_prose_treatises.txt": {
+      "input_lines": 39480,
+      "empty_after_clean": 832,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 966,
+      "kept": 37682,
+      "chars_kept": 1688202
+    },
+    "manual\\punjabi_classical_epics_and_poetry.txt": {
+      "input_lines": 4290,
+      "empty_after_clean": 126,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 524,
+      "kept": 3640,
+      "chars_kept": 150102
+    },
+    "manual\\punjabi_darpan_prose_books.txt": {
+      "input_lines": 87010,
+      "empty_after_clean": 1425,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 1749,
+      "kept": 83836,
+      "chars_kept": 10501052
+    },
+    "manual\\punjabi_folklore_and_children.txt": {
+      "input_lines": 15937,
+      "empty_after_clean": 239,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 949,
+      "kept": 14749,
+      "chars_kept": 1631518
+    },
+    "manual\\punjabi_kavita_main.txt": {
+      "input_lines": 119343,
+      "empty_after_clean": 1406,
+      "too_short": 1136,
+      "too_long": 0,
+      "low_script_ratio": 5,
+      "duplicates": 50672,
+      "kept": 66124,
+      "chars_kept": 2866307
+    },
+    "manual\\punjabi_kavita_stories.txt": {
+      "input_lines": 22913,
+      "empty_after_clean": 304,
+      "too_short": 276,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 4827,
+      "kept": 17506,
+      "chars_kept": 3051851
+    },
+    "manual\\punjabi_literature_massive.txt": {
+      "input_lines": 401275,
+      "empty_after_clean": 2166,
+      "too_short": 0,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 149304,
+      "kept": 249805,
+      "chars_kept": 10924196
+    },
+    "manual\\punjabi_novels_and_stories_full.txt": {
+      "input_lines": 195312,
+      "empty_after_clean": 2331,
+      "too_short": 0,
+      "too_long": 2,
+      "low_script_ratio": 0,
+      "duplicates": 41666,
+      "kept": 151313,
+      "chars_kept": 20858165
+    },
+    "manual\\punjabi_tribune.txt": {
+      "input_lines": 101,
+      "empty_after_clean": 55,
+      "too_short": 3,
+      "too_long": 0,
+      "low_script_ratio": 0,
+      "duplicates": 13,
+      "kept": 30,
+      "chars_kept": 4198
+    },
+    "manual\\wikimedia_full_articles.txt": {
+      "input_lines": 841864,
+      "empty_after_clean": 76371,
+      "too_short": 322849,
+      "too_long": 4,
+      "low_script_ratio": 96689,
+      "duplicates": 48288,
+      "kept": 297663,
+      "chars_kept": 85292121
+    },
+    "manual\\wikimedia_meta_current_full.txt": {
+      "input_lines": 1003355,
+      "empty_after_clean": 88135,
+      "too_short": 414067,
+      "too_long": 5,
+      "low_script_ratio": 103516,
+      "duplicates": 373196,
+      "kept": 24436,
+      "chars_kept": 2310820
+    },
+    "manual\\wikipedia_manual.txt": {
+      "input_lines": 500,
+      "empty_after_clean": 0,
+      "too_short": 0,
+      "too_long": 26,
+      "low_script_ratio": 0,
+      "duplicates": 73,
+      "kept": 401,
+      "chars_kept": 721884
+    },
+    "manual\\wikisource_extra_books.txt": {
+      "input_lines": 653812,
+      "empty_after_clean": 72560,
+      "too_short": 111234,
+      "too_long": 1,
+      "low_script_ratio": 22466,
+      "duplicates": 54665,
+      "kept": 392886,
+      "chars_kept": 51173542
+    },
+    "manual\\wikisource_full_books.txt": {
+      "input_lines": 612773,
+      "empty_after_clean": 70783,
+      "too_short": 102163,
+      "too_long": 1,
+      "low_script_ratio": 22105,
+      "duplicates": 417721,
+      "kept": 0,
+      "chars_kept": 0
+    },
+    "manual\\wiktionary_punjabi_dictionary.txt": {
+      "input_lines": 82046,
+      "empty_after_clean": 15275,
+      "too_short": 42086,
+      "too_long": 0,
+      "low_script_ratio": 3699,
+      "duplicates": 13270,
+      "kept": 7716,
+      "chars_kept": 346923
+    }
+  },
+  "output_file": "punjabi/data/processed\\corpus_cleaned.txt"
+}

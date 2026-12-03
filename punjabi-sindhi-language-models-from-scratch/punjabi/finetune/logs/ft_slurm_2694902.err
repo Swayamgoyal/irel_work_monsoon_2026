@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home2/swayam.goyal/individual-project-Swayamgoyal/punjabi/reasoning/generate.py", line 77, in <module>
+    main()
+  File "/home2/swayam.goyal/individual-project-Swayamgoyal/punjabi/reasoning/generate.py", line 68, in main
+    meta = build_dataset(
+           ^^^^^^^^^^^^^^
+  File "/home2/swayam.goyal/individual-project-Swayamgoyal/common/synth/build.py", line 146, in build_dataset
+    sp = spm.SentencePieceProcessor(model_file=spec.sp_model)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/swayam.goyal/lma_venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 468, in Init
+    self.Load(model_file=model_file, model_proto=model_proto)
+  File "/home2/swayam.goyal/lma_venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 961, in Load
+    return self.LoadFromFile(model_file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/swayam.goyal/lma_venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 316, in LoadFromFile
+    return _sentencepiece.SentencePieceProcessor_LoadFromFile(self, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: Not found: "punjabi/tokenizer/vocab/punjabi_sp_32000.model": No such file or directory Error #2

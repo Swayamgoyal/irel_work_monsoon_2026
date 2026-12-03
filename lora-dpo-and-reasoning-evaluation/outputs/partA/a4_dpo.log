@@ -1,0 +1,25 @@
+best LoRA rank from A2: r=16; 2000 preference pairs
+[beta=0.1] step 0 loss 0.693147 (log 2 = 0.693147), margin 0.00e+00
+[beta=0.1] step 0: loss 0.6931 margin 0.000 chosen 0.000 rejected 0.000
+[beta=0.1] step 20: loss 0.2230 margin 17.290 chosen -0.593 rejected -17.883
+[beta=0.1] step 40: loss 0.1461 margin 28.923 chosen -3.063 rejected -31.986
+[beta=0.1] step 60: loss 0.1208 margin 35.972 chosen -6.970 rejected -42.942
+[beta=0.1] step 80: loss 0.0762 margin 40.180 chosen -10.819 rejected -50.999
+[beta=0.1] step 100: loss 0.0822 margin 43.341 chosen -16.420 rejected -59.761
+[beta=0.1] step 120: loss 0.0509 margin 50.994 chosen -14.160 rejected -65.154
+2026-11-12 16:47:17,462 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:50:19,596 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:53:34,094 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+[beta=0.1] test: {'seen_entities': 0.1997, 'unseen_entities': 0.0223, 'unseen_wording': 0.0803}
+[beta=1.0] step 0 loss 0.693147 (log 2 = 0.693147), margin 0.00e+00
+[beta=1.0] step 0: loss 0.6931 margin 0.000 chosen 0.000 rejected 0.000
+[beta=1.0] step 20: loss 0.0053 margin 12.355 chosen -0.664 rejected -13.019
+[beta=1.0] step 40: loss 0.0146 margin 11.661 chosen -0.246 rejected -11.907
+[beta=1.0] step 60: loss 0.0171 margin 14.877 chosen -0.224 rejected -15.101
+[beta=1.0] step 80: loss 0.0732 margin 13.342 chosen -0.963 rejected -14.305
+[beta=1.0] step 100: loss 0.0009 margin 16.144 chosen -1.305 rejected -17.449
+[beta=1.0] step 120: loss 0.0010 margin 14.119 chosen -1.496 rejected -15.614
+2026-11-12 16:57:10,894 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:58:33,275 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 17:00:54,941 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+[beta=1.0] test: {'seen_entities': 0.7687, 'unseen_entities': 0.164, 'unseen_wording': 0.3343}

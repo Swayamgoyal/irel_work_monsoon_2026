@@ -1,0 +1,249 @@
+{
+  "timestamp": "2026-08-18T20:14:55.115180",
+  "language": "punjabi",
+  "script": "gurmukhi",
+  "model_designation": "H (Higher-resource)",
+  "raw_data": {
+    "manual": {
+      "total_files": 19,
+      "total_size_mb": 1147.76,
+      "total_size_gb": 1.121,
+      "files": [
+        {
+          "name": "ajit_daily.txt",
+          "size_mb": 0.75
+        },
+        {
+          "name": "ajit_news_archive_large.txt",
+          "size_mb": 119.03
+        },
+        {
+          "name": "jagbani.txt",
+          "size_mb": 0.01
+        },
+        {
+          "name": "manual_stories.txt",
+          "size_mb": 0.69
+        },
+        {
+          "name": "punjabi_author_prose_treatises.txt",
+          "size_mb": 4.37
+        },
+        {
+          "name": "punjabi_classical_epics_and_poetry.txt",
+          "size_mb": 0.43
+        },
+        {
+          "name": "punjabi_darpan_prose_books.txt",
+          "size_mb": 26.49
+        },
+        {
+          "name": "punjabi_folklore_and_children.txt",
+          "size_mb": 4.33
+        },
+        {
+          "name": "punjabi_kavita_main.txt",
+          "size_mb": 12.87
+        },
+        {
+          "name": "punjabi_kavita_stories.txt",
+          "size_mb": 8.99
+        },
+        {
+          "name": "punjabi_literature_massive.txt",
+          "size_mb": 44.09
+        },
+        {
+          "name": "punjabi_novels_and_stories_full.txt",
+          "size_mb": 64.79
+        },
+        {
+          "name": "punjabi_tribune.txt",
+          "size_mb": 0.01
+        },
+        {
+          "name": "wikimedia_full_articles.txt",
+          "size_mb": 262.96
+        },
+        {
+          "name": "wikimedia_meta_current_full.txt",
+          "size_mb": 278.36
+        },
+        {
+          "name": "wikipedia_manual.txt",
+          "size_mb": 3.18
+        },
+        {
+          "name": "wikisource_extra_books.txt",
+          "size_mb": 151.86
+        },
+        {
+          "name": "wikisource_full_books.txt",
+          "size_mb": 149.81
+        },
+        {
+          "name": "wiktionary_punjabi_dictionary.txt",
+          "size_mb": 14.75
+        }
+      ]
+    },
+    "downloaded": {
+      "total_files": 3,
+      "total_size_mb": 4523.51,
+      "total_size_gb": 4.417,
+      "files": [
+        {
+          "name": "punjabi_misc.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "sangraha_punjabi.txt",
+          "size_mb": 11.51
+        },
+        {
+          "name": "sangraha_punjabi_synthetic.txt",
+          "size_mb": 4512.01
+        }
+      ]
+    }
+  },
+  "cleaned_corpus": {
+    "file": "punjabi/data/processed\\corpus_cleaned.txt",
+    "documents": 6894564,
+    "characters": 1961056809,
+    "words": 378324339,
+    "avg_doc_length_chars": 284.4,
+    "median_doc_length_chars": 201,
+    "min_doc_length_chars": 15,
+    "max_doc_length_chars": 9944,
+    "percentiles": {
+      "p10": 28,
+      "p25": 59,
+      "p50": 201,
+      "p75": 410,
+      "p90": 659,
+      "p99": 1288
+    },
+    "size_mb": 4826.48,
+    "estimated_tokens": 456484359
+  },
+  "script_purity": {
+    "sampled_lines": 50000,
+    "avg_gurmukhi_ratio": 1.6353,
+    "overall_gurmukhi_ratio": 1.639,
+    "lines_above_95pct": 49998,
+    "lines_above_90pct": 49998,
+    "lines_above_80pct": 49999,
+    "lines_above_70pct": 50000
+  },
+  "sample_texts": [
+    "ਪ੍ਰਤੀਕ੍ਰਿਤੀ ਡੈਸਕਟਾਪ ਡੀ ਪ੍ਰਿੰਟਰ",
+    "ਰੌਕ ਰੇਡੀਓ ਮਈ ਵਿੱਚ ਮੈਨਚੈਸਟਰ ਵਿੱਚ ਲਾਂਚ ਕੀਤਾ ਗਿਆ ਸੀ. ਇਹ ਸਟੇਸ਼ਨ ਜੀ. ਐੱਮ. ਜੀ. ਨੂੰ ਰੌਕ ਟਾਕ ਦੇ ਨਾਮ ਹੇਠ ਦਿੱਤਾ ਗਿਆ ਇੱਕ ਨਵਾਂ ਸਿਟੀ ਲਾਇਸੈਂਸ ਸੀ, ਜਿਸ ਨੇ ਅਸਲ ਵਿੱਚ ਪੀਕ ਆਵਰਜ਼ ਵਿੱਚ ਟਾਕ ਪ੍ਰੋਗਰਾਮਿੰਗ ਅਤੇ ਆਫ-ਪੀਕ ਵਿੱਚ ਰੌਕ ਸ...",
+    "ਅਖੀਰ ਵਿੱਚ, ਮੀਆਵੀ ਇੱਕ ਨੌਜਵਾਨ ਮੁੰਡੇ (ਮਤਸੁਸ਼ੀਮਾ ਰਾਇਉਤਾ) ਨੂੰ ਮਿਲਦੀ ਹੈ, ਜੋ ਉਸ ਦਾ ਛੋਟਾ ਰੂਪ ਬਣ ਜਾਂਦਾ ਹੈ",
+    "ਰਾਜ ਨੂੰ ਇੱਕ ਪ੍ਰਭੂਸੱਤਾ ਵਜੋਂ ਕੰਮ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ",
+    "ਮੋਂਟਲਵੋ ਦੇ ਅਲੋਂਸੋ ਡਿਆਜ਼",
+    "ਹਾਰਵੇ ਵਿਟਮੋਰ ਅਤੇ ਉਸ ਦੀ ਪਤਨੀ ਐਨੇਟ, ਆਪਣੀ ਧੀ ਸਮੇਤ ਮਾਇਆਲਜਿਕ ਇਨਸੈਫਲੋਮਾਈਲਾਈਟਿਸ/ਕ੍ਰੋਨਿਕ ਥਕਾਵਟ ਸਿੰਡਰੋਮ (ਸੀ. ਐੱਫ. ਐੱਸ.) ਦੇ ਮਰੀਜ਼ਾਂ ਲਈ ਜਵਾਬਾਂ ਦੀ ਘਾਟ ਤੋਂ ਨਿਰਾਸ਼ ਸਨ ਸੀ. ਐੱਫ. ਐੱਸ. ਸਮੱਸਿਆ ਨੂੰ ਹੱਲ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਵਿੱ...",
+    "\"ਬੱਲੇਬਾਜ਼ਃ ਬਹਾਦਰ ਅਤੇ ਦਲੇਰ",
+    "ਇਹ ਬੰਦੂਕ ਦੀ ਬੰਦੂਕ ਦੀ ਇੱਕ ਦੋਹਰੀ ਮਾਊਂਟਿੰਗ ਸੀ ਜਿਸ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਉਚਾਈ ° ਤੱਕ ਵਧ ਗਈ ਸੀ ਇਹ ਬੰਦੂਕਾਂ \"ਲਿਓਨ\" ਕਲਾਸ ਵਿਨਾਸ਼ਕ ਅਤੇ ਸਲੂਪ \"ਏਰੀਟਰੀਆ\" ਦੇ ਮੁੱਖ ਹਥਿਆਰ ਸਨ",
+    "ਬਲਾਕ, ਵਾਯੋਲਾ \"ਜੌਹਨਸਨ ਕਾਊਂਟੀ ਅਤੇ ਆਲੇ ਦੁਆਲੇ ਦੇ ਖੇਤਰਾਂ ਦਾ ਇਤਿਹਾਸ ਵੈਕੋਃ ਟੈਕਸੀਅਨ ਪ੍ਰੈੱਸ, ਲਾਇਬ੍ਰੇਰੀ ਆਫ਼ ਕਾਂਗਰਸ",
+    "ਹੈਮਿਲਟਨ ਬੁਲਡੌਗਜ਼ ਨਾਲ ਓਨਟਾਰੀਓ ਹਾਕੀ ਲੀਗ ਵਿੱਚ ਆਪਣੇ ਦੂਜੇ ਸੀਜ਼ਨ ਤੋਂ ਬਾਅਦ, ਅਤੇ ਕੋਵਿਡ- ਮਹਾਮਾਰੀ ਕਾਰਨ ਉੱਤਰੀ ਅਮਰੀਕੀ ਸੀਜ਼ਨ ਵਿੱਚ ਦੇਰੀ ਹੋਣ ਕਾਰਨ, ਅਕਤੂਬਰ ਨੂੰ ਐਨ. ਐਚ. ਐਲ. ਸਿਖਲਾਈ ਕੈਂਪ ਦੀ ਸ਼ੁਰੂਆਤ ਤੱਕ, ਕੋਯੋਟਸ ਦੁਆਰਾ ਕੋਯੋ...",
+    "ਸਕੀ ਐਪੀਸੋਡਾਂ ਦੀ ਸੂਚੀ",
+    "ਹੈ ਕਿਤੇ ਜਾਣ ਦੀ ਲੋੜ ਨਹੀਂ ਇਸੇ ਜੰਗਲ ਵਿੱਚ ਉਹ ਇਸ ਨੂੰ ਫਿਰ ਆਦਮੀ ਬਣਾ ਕੇ ਦਿਖਾਏਗੀ",
+    "/ ਇਸ ਵਿੱਚ ਹਰਿਆਣਾ ਸੂਬੇ ਦੇ ਵੀ ਕੁਝ ਹਿੱਸੇ ਸ਼ਾਮਲ ਹਨ ਦੱਖਣ-ਪੱਛਮ ਵਾਲ਼ੇ ਪਾਸੇ ਰਾਜਸਥਾਨ ਦਾ ਰੇਗਿਸਤਾਨ ਹੈ ਇੱਥੋਂ ਦਾ ਵਾਤਾਵਰਨ ਖ਼ੁਸ਼ਕ, ਮਿੱਟੀ ਰੇਤਲੀ ਅਤੇ ਪਾਣੀ ਦੀ ਘਾਟ ਸੀ ਪਰ ਹੁਣ ਇੱਥੇ ਨਹਿਰਾਂ ਦਾ ਜਾਲ ਵਿਛਿਆ ਹੋਇਆ ਹੈ ਮੱਧਕਾਲ ਵਿੱਚ ਇ...",
+    "| = ਨਿਰਮਾਣ ਅਧੀਨ",
+    "| = |ਸਰਵਾਜ ਸਿੰਘ"
+  ],
+  "splits": {
+    "train": {
+      "file": "punjabi/data/final\\train.txt",
+      "documents": 5514458,
+      "characters": 1568756132,
+      "words": 302644782,
+      "avg_doc_length_chars": 284.5,
+      "median_doc_length_chars": 201,
+      "min_doc_length_chars": 15,
+      "max_doc_length_chars": 9944,
+      "percentiles": {
+        "p10": 28,
+        "p25": 59,
+        "p50": 201,
+        "p75": 410,
+        "p90": 659,
+        "p99": 1288
+      },
+      "size_mb": 3860.96,
+      "estimated_tokens": 365166697
+    },
+    "val": {
+      "file": "punjabi/data/final\\val.txt",
+      "documents": 689629,
+      "characters": 195899282,
+      "words": 37796630,
+      "avg_doc_length_chars": 284.1,
+      "median_doc_length_chars": 200,
+      "min_doc_length_chars": 15,
+      "max_doc_length_chars": 9510,
+      "percentiles": {
+        "p10": 28,
+        "p25": 59,
+        "p50": 200,
+        "p75": 410,
+        "p90": 659,
+        "p99": 1286
+      },
+      "size_mb": 482.15,
+      "estimated_tokens": 45600391
+    },
+    "test": {
+      "file": "punjabi/data/final\\test.txt",
+      "documents": 690477,
+      "characters": 196401395,
+      "words": 37882927,
+      "avg_doc_length_chars": 284.4,
+      "median_doc_length_chars": 201,
+      "min_doc_length_chars": 15,
+      "max_doc_length_chars": 7162,
+      "percentiles": {
+        "p10": 28,
+        "p25": 59,
+        "p50": 201,
+        "p75": 410,
+        "p90": 658,
+        "p99": 1289
+      },
+      "size_mb": 483.37,
+      "estimated_tokens": 45717270
+    }
+  },
+  "source_breakdown": {
+    "downloaded": 5508432,
+    "manual": 1386132
+  },
+  "manual_fraction": 0.201,
+  "preprocessing_summary": {
+    "total_raw_lines": 12760905,
+    "removed_empty": 1001075,
+    "removed_too_short": 2629420,
+    "removed_too_long": 57,
+    "removed_low_script": 249659,
+    "removed_duplicates": 1986130,
+    "total_unique_lines": 6894564,
+    "total_characters": 1961056809,
+    "estimated_tokens": 456484359
+  },
+  "cleaning_stages": [
+    "1. Unicode NFC normalization",
+    "2. HTML tag/entity removal",
+    "3. URL/email removal",
+    "4. Wiki markup removal",
+    "5. Boilerplate pattern removal",
+    "6. Gurmukhi-specific normalization",
+    "7. Foreign script removal (Latin, Devanagari, Arabic, etc.)",
+    "8. Number removal (standalone digits, dates, phones)",
+    "9. Punctuation normalization",
+    "10. Whitespace normalization",
+    "11. Length filtering",
+    "12. Script ratio filtering (≥70% Gurmukhi)",
+    "13. Exact hash deduplication (64-bit MD5)"
+  ]
+}

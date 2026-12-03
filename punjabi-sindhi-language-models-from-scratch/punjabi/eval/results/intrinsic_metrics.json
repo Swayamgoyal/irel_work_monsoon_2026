@@ -1,0 +1,11 @@
+{
+  "avg_ce_nats": 3.9410076530612246,
+  "ppl": 51.47043952461765,
+  "bpb": 0.5293015128085926,
+  "total_tokens_evaluated": 8028160,
+  "total_bytes_evaluated": 86237210.74266793,
+  "full_split_token_count": 47056415,
+  "language": "punjabi",
+  "checkpoint_step": 61000,
+  "tokens_seen_at_checkpoint": 499720192
+}

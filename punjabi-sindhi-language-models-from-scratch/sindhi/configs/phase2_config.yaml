@@ -1,0 +1,68 @@
+# =============================================================================
+# Phase 2 Configuration — Sindhi (Model L)
+# Language: Sindhi | Script: Perso-Arabic (سنڌي)
+# =============================================================================
+# Architecture is identical to punjabi/configs/phase2_config.yaml because
+# both languages happen to share a 32,000-token vocabulary (selected
+# independently in Phase 1) - weights, data, and optimizer state remain
+# fully independent per language regardless.
+
+language: sindhi
+model_designation: L  # Lower-resource
+vocab_size: 32000
+sp_model: sindhi/tokenizer/vocab/sindhi_sp_32000.model
+
+# ---------------------
+# Model architecture (~25.12M params, see common/model/config.py docstring
+# for the exact parameter-count derivation)
+# ---------------------
+model:
+  d_model: 320
+  n_layer: 12
+  n_head: 8
+  d_ff: 1280
+  context_length: 256
+  dropout: 0.1
+  bias: true
+  tie_embeddings: true
+
+# ---------------------
+# Data (produced by: python -m common.data.binarize --language sindhi)
+# ---------------------
+data:
+  train_bin: sindhi/data/final/train.bin
+  val_bin: sindhi/data/final/val.bin
+  test_bin: sindhi/data/final/test.bin
+  bin_metadata: sindhi/data/final/bin_metadata.json
+
+# ---------------------
+# Training hyperparameters
+# ---------------------
+training:
+  batch_size: 32  # verified to fit an 11GB RTX 2080 Ti (Ada) without OOM;
+                  # 64 OOM'd there (~46-50K tok/s measured at 32, so this
+                  # is not a throughput bottleneck - target_tokens fits
+                  # comfortably within the deadline at this size)
+  target_tokens: 500000000   # ~500M tokens, per spec; may be revised down
+                              # after the initial throughput probe (see
+                              # common/train/trainer.py docstring) - if so,
+                              # restart with --fresh and document the
+                              # revised number + reasoning in the report.
+  peak_lr: 0.0003
+  min_lr: 0.00003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 42
+  log_interval: 50
+  eval_interval: 1000
+  eval_iters: 100
+  checkpoint_interval: 1000
+  keep_last_checkpoints: 3
+
+# ---------------------
+# Paths (local dev machine defaults; Ada runs override via --checkpoint_dir
+# /--log_dir pointing at /share1/$USER/lma_data/sindhi/...)
+# ---------------------
+paths:
+  checkpoint_dir: sindhi/model/checkpoints
+  log_dir: sindhi/train/logs

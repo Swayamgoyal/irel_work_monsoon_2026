@@ -1,0 +1,56 @@
+# =============================================================================
+# BONUS ABLATION — Punjabi (Model H) with positional embeddings REMOVED
+# =============================================================================
+# Identical to punjabi/configs/phase2_config.yaml in every respect except
+# `model.use_positional_embeddings: false`. Same data, same tokenizer, same
+# optimizer, same schedule, same seed, same ~500M-token budget — so any
+# difference in the results is attributable to the missing position signal
+# and nothing else.
+#
+# Punjabi (Model H) was chosen for the ablation because it is the stronger
+# baseline of the two (PPL 51.47 vs Sindhi's 105.19), which gives the
+# cleanest contrast: degradation cannot be confused with a model that was
+# already struggling.
+#
+# Parameter count: 25,118,080 - (context_length x d_model) = 25,118,080 -
+# 81,920 = 25,036,160, verified at build time by count_parameters().
+
+language: punjabi
+model_designation: H-ablation-nopos
+vocab_size: 32000
+sp_model: punjabi/tokenizer/vocab/punjabi_sp_32000.model
+
+model:
+  d_model: 320
+  n_layer: 12
+  n_head: 8
+  d_ff: 1280
+  context_length: 256
+  dropout: 0.1
+  bias: true
+  tie_embeddings: true
+  use_positional_embeddings: false   # <-- the only difference from Phase 2
+
+data:
+  train_bin: punjabi/data/final/train.bin
+  val_bin: punjabi/data/final/val.bin
+  test_bin: punjabi/data/final/test.bin
+  bin_metadata: punjabi/data/final/bin_metadata.json
+
+training:
+  batch_size: 32
+  target_tokens: 500000000
+  peak_lr: 0.0003
+  min_lr: 0.00003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 42
+  log_interval: 50
+  eval_interval: 1000
+  eval_iters: 100
+  checkpoint_interval: 1000
+  keep_last_checkpoints: 3
+
+paths:
+  checkpoint_dir: punjabi/model/ablation_nopos
+  log_dir: punjabi/ablation/logs

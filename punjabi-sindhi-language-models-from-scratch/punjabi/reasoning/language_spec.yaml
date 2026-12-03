@@ -1,0 +1,277 @@
+# =============================================================================
+# Phase 3 — Punjabi (Model H) synthetic reasoning language specification
+# =============================================================================
+# Every Punjabi string in the generated dataset comes from this file; the
+# generation logic itself is language-agnostic (common/synth/engine.py).
+#
+# EVIDENCE BASE. Vocabulary here was not chosen by intuition — every item was
+# checked two ways against the Phase 1 artifacts before being admitted:
+#   1. Tokenizer check: must encode with ZERO byte-fallback pieces under
+#      punjabi_sp_32000 (enforced at generation time by
+#      common/synth/normalize.assert_tokenizer_clean).
+#   2. Corpus check: must actually occur in punjabi/data/final/val.txt, so
+#      the phrasing is attested Punjabi rather than invented.
+#      Line counts below are from a 689,628-line sample of that split.
+#
+# REJECTED ON EVIDENCE. Height ("tall/short") was the intuitive first choice
+# for comparison tasks and was dropped: 'ਨਾਲੋਂ ਲੰਮਾ' occurs 0 times, 'ਲੰਮਾ ਹੈ'
+# 7 times, 'ਸਭ ਤੋਂ ਲੰਮਾ' 4 times in that sample. Phase 1's corpus (Wikipedia,
+# Wikisource, news) simply does not discuss height. Age/size, weight, wealth
+# and strength are all well attested and are used instead. Sindhi's spec uses
+# the SAME four attributes so the H-vs-L comparison is not confounded by task
+# difficulty.
+#
+# ORTHOGRAPHY. Sentences terminate with '.' rather than the Gurmukhi danda
+# '।' because the danda appears in ZERO of the 32,000 pieces of the Phase 1
+# Punjabi vocabulary (it was stripped by that pipeline's foreign-character
+# filter) and would cost 3 byte-fallback tokens. '?' is likewise absent, so
+# questions also end in '.'. This is a tokenizer-compatibility decision, not
+# a claim about correct Punjabi punctuation.
+#
+# NUMBERS. Spelled as words, never digits: Phase 1's remove_numbers() stripped
+# standalone numerals from the Punjabi corpus, so digits 4, 6, 7 and 8 are not
+# in the vocabulary at all and byte-fall-back. (Sindhi's pipeline had no such
+# stage and has all ten digits — a resource-tier asymmetry created by our own
+# preprocessing, discussed in the Phase 3 report.)
+
+language: punjabi
+model_designation: H
+script: gurmukhi
+sp_model: punjabi/tokenizer/vocab/punjabi_sp_32000.model
+
+# Sentence/question terminators (see ORTHOGRAPHY note above).
+punctuation:
+  sentence_end: "."
+  question_end: "."
+
+# Possessive particle, agreeing with the gender of the ATTRIBUTE NOUN that
+# follows it (not the person): ਰਾਜ ਦਾ ਭਾਰ (ਭਾਰ masculine) but ਰਾਜ ਦੀ ਉਮਰ
+# (ਉਮਰ feminine). Templates use the {of} slot and the engine selects the
+# form from each attribute's `noun_gender`.
+possessive:
+  m: ਦਾ
+  f: ਦੀ
+
+# -----------------------------------------------------------------------------
+# Entity names, tagged with grammatical gender so adjectives can agree.
+# The engine partitions these into a train pool and a disjoint OOD pool; no
+# name in test_ood ever appears in train/val/test_iid.
+# -----------------------------------------------------------------------------
+names:
+  male:
+    - ਗੁਰਪ੍ਰੀਤ
+    - ਹਰਪ੍ਰੀਤ
+    - ਜਸਵੀਰ
+    - ਮਨਪ੍ਰੀਤ
+    - ਸੁਖਵਿੰਦਰ
+    - ਬਲਜੀਤ
+    - ਰਣਜੀਤ
+    - ਕੁਲਦੀਪ
+    - ਅਮਰਜੀਤ
+    - ਦਲਜੀਤ
+    - ਰਾਜਿੰਦਰ
+    - ਸਤਨਾਮ
+    - ਜਗਦੀਸ਼
+    - ਪਰਮਜੀਤ
+    - ਸੁਰਜੀਤ
+    - ਹਰਜੀਤ
+    - ਗੁਰਦੀਪ
+    - ਤਰਸੇਮ
+    - ਨਿਰਮਲ
+    - ਰਾਜ
+    - ਸੋਹਣ
+    - ਮੋਹਨ
+    - ਕਰਨ
+    - ਅਰਜੁਨ
+    - ਵਿਕਰਮ
+    - ਸੰਦੀਪ
+    - ਅਸ਼ੋਕ
+    - ਵਿਜੈ
+    - ਸੁਨੀਲ
+    - ਅਨਿਲ
+  female:
+    - ਸਿਮਰਨ
+    - ਜਸਪ੍ਰੀਤ
+    - ਮਨਦੀਪ
+    - ਕਿਰਨ
+    - ਸੁਖਦੀਪ
+    - ਨਵਜੋਤ
+    - ਪ੍ਰੀਤੀ
+    - ਅਮਨਦੀਪ
+    - ਗਗਨਦੀਪ
+    - ਰੁਪਿੰਦਰ
+    - ਸਰਬਜੀਤ
+    - ਕਮਲਜੀਤ
+    - ਸੁਮਨ
+    - ਪੂਜਾ
+    - ਅੰਜਲੀ
+    - ਸੀਮਾ
+    - ਰੇਖਾ
+    - ਨੀਲਮ
+    - ਸੁਨੀਤਾ
+    - ਕਵਿਤਾ
+    - ਮਮਤਾ
+    - ਰਾਧਾ
+    - ਗੀਤਾ
+    - ਸ਼ੀਲਾ
+
+# -----------------------------------------------------------------------------
+# Comparison dimensions. `high`/`low` are the two poles of the comparison;
+# each carries masculine and feminine forms (identical where the adjective is
+# invariant, e.g. ਅਮੀਰ/ਗਰੀਬ). `numeric: true` means the attribute can also be
+# stated as an explicit quantity, enabling task T4.
+#
+# `held_out: true` marks the attribute reserved for test_ood only — the model
+# never sees it during finetuning, so it measures transfer of the comparison
+# relation to an unseen dimension.
+# -----------------------------------------------------------------------------
+attributes:
+  age:
+    noun: ਉਮਰ            # 13,495 lines
+    noun_gender: f       # ਰਾਜ ਦੀ ਉਮਰ
+    unit: ਸਾਲ
+    numeric: true
+    high: {m: ਵੱਡਾ, f: ਵੱਡੀ}      # 11,803
+    low:  {m: ਛੋਟਾ, f: ਛੋਟੀ}      # 6,554
+  weight:
+    noun: ਭਾਰ            # 23,389
+    noun_gender: m       # ਰਾਜ ਦਾ ਭਾਰ
+    unit: ਕਿਲੋ
+    numeric: true
+    high: {m: ਭਾਰਾ, f: ਭਾਰੀ}      # 107
+    low:  {m: ਹਲਕਾ, f: ਹਲਕੀ}      # 1,202
+  wealth:
+    noun: ਦੌਲਤ           # 976
+    noun_gender: f       # ਰਾਜ ਦੀ ਦੌਲਤ
+    unit: ਰੁਪਏ
+    numeric: false
+    high: {m: ਅਮੀਰ, f: ਅਮੀਰ}      # 3,811 (invariant)
+    low:  {m: ਗਰੀਬ, f: ਗਰੀਬ}      # 2,274 (invariant)
+  strength:
+    noun: ਤਾਕਤ
+    noun_gender: f       # ਰਾਜ ਦੀ ਤਾਕਤ
+    unit: null
+    numeric: false
+    held_out: true
+    high: {m: ਤਾਕਤਵਰ, f: ਤਾਕਤਵਰ}  # 56 (invariant)
+    low:  {m: ਕਮਜ਼ੋਰ, f: ਕਮਜ਼ੋਰ}   # 3,451 (invariant)
+
+# -----------------------------------------------------------------------------
+# Number words. Digits are unusable in Punjabi (see NUMBERS note above), so
+# quantities are spelled out. The same six VALUES are used in the Sindhi spec
+# so the numeric task is identical in difficulty across the two languages.
+# -----------------------------------------------------------------------------
+numbers:
+  10: ਦਸ
+  15: ਪੰਦਰਾਂ
+  20: ਵੀਹ
+  30: ਤੀਹ
+  40: ਚਾਲੀ
+  50: ਪੰਜਾਹ
+
+# -----------------------------------------------------------------------------
+# Closed answer vocabularies (the `choices` field of each Example).
+# -----------------------------------------------------------------------------
+labels:
+  yes: ਹਾਂ               # 140,113
+  no: ਨਹੀਂ               # 82,525
+  more: ਵੱਧ              # 28,147
+  less: ਘੱਟ              # 29,012
+  equal: ਬਰਾਬਰ           # 5,433
+
+# -----------------------------------------------------------------------------
+# Surface templates. `split: train` templates are used for train/val/test_iid;
+# `split: ood` templates appear ONLY in test_ood, so that split varies both
+# the entity names and the phrasing. Slots:
+#   {a} {b} {c} {x}  entity names        {adj}   gender-agreeing adjective
+#   {adj_m}          generic masculine   {noun}  attribute noun
+#   {num} {unit}     quantity            {more} {less} {equal}  label words
+#
+# NOTE ON {adj_m}: questions always use the generic masculine form. Inflecting
+# a question for the answer's gender would leak the answer — 'who is the
+# oldest(f)' narrows the candidates to the female entities. Only the rationale
+# and answer, which live in the supervised span after <sep>, agree with the
+# actual referent.
+# -----------------------------------------------------------------------------
+templates:
+  premise_comparative:
+    - id: pc_naalon
+      split: train
+      text: "{a} {b} ਨਾਲੋਂ {adj} ਹੈ."          # 'ਨਾਲੋਂ' 10,102
+    - id: pc_ton_vadh
+      split: train
+      text: "{a} {of} {noun} {b} ਤੋਂ ਵੱਧ ਹੈ."     # 'ਤੋਂ ਵੱਧ' 28,856
+    - id: pc_reordered
+      split: ood
+      text: "{b} ਨਾਲੋਂ {a} {adj} ਹੈ."
+
+  premise_numeric:
+    - id: pn_di_umar
+      split: train
+      text: "{a} {of} {noun} {num} {unit} ਹੈ."
+    - id: pn_da_hai
+      split: ood
+      text: "{a} {num} {unit} ਦਾ ਹੈ."
+
+  question_superlative:
+    - id: qs_plain
+      split: train
+      text: "ਸਭ ਤੋਂ {adj_m} ਕੌਣ ਹੈ."            # 'ਸਭ ਤੋਂ ਵੱਡਾ' 4,183
+    - id: qs_among
+      split: train
+      text: "ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ {adj_m} ਕੌਣ ਹੈ."
+    - id: qs_ood
+      split: ood
+      text: "ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ {adj_m} ਕੌਣ ਹੈ."
+
+  question_pair:
+    - id: qp_among
+      split: train
+      text: "{a} ਅਤੇ {b} ਵਿੱਚੋਂ {adj_m} ਕੌਣ ਹੈ."  # 'ਵਿੱਚੋਂ' 43,372
+    - id: qp_ood
+      split: ood
+      text: "{a} ਜਾਂ {b}, {adj_m} ਕੌਣ ਹੈ."
+
+  # Unlike the superlative/pair questions, the subject {a} here is STATED, so
+  # the adjective can agree with it without leaking anything — the answer is
+  # yes/no, not an entity. Hence {adj} rather than {adj_m}.
+  question_verify:
+    - id: qv_ki
+      split: train
+      text: "ਕੀ {a} {b} ਨਾਲੋਂ {adj} ਹੈ."         # 'ਕੀ' 334,515
+    - id: qv_ood
+      split: ood
+      text: "ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ {a} {b} ਨਾਲੋਂ {adj} ਹੈ."
+
+  question_threeway:
+    - id: qt_plain
+      split: train
+      text: "{a} {of} {noun} {b} {of} {noun} ਨਾਲੋਂ {more} ਹੈ ਜਾਂ {less} ਜਾਂ {equal}."
+    - id: qt_ood
+      split: ood
+      text: "{a} ਅਤੇ {b} {of} {noun} ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, {more} ਜਾਂ {less} ਜਾਂ {equal}."
+
+  # Rationale fragments (supervised span, after <sep>).
+  # {adj_a}/{adj_b}/{adj_c} each agree with the gender of that clause's own
+  # subject ({a}/{b}/{c}) — a single shared {adj} slot would emit masculine
+  # adjectives for female entities.
+  rationale_chain:
+    - id: rc_plain
+      split: train
+      text: "{a} {b} ਨਾਲੋਂ {adj_a} ਹੈ ਅਤੇ {b} {c} ਨਾਲੋਂ {adj_b} ਹੈ."
+  rationale_chain4:
+    - id: rc4_plain
+      split: train
+      text: "{a} {b} ਨਾਲੋਂ {adj_a} ਹੈ, {b} {c} ਨਾਲੋਂ {adj_b} ਹੈ ਅਤੇ {c} {d} ਨਾਲੋਂ {adj_c} ਹੈ."
+  rationale_conclusion:
+    - id: rcon_plain
+      split: train
+      text: "ਇਸ ਲਈ {x} ਸਭ ਤੋਂ {adj} ਹੈ."        # 'ਇਸ ਲਈ' 13,357
+  rationale_pair:
+    - id: rp_plain
+      split: train
+      text: "{a} {b} ਨਾਲੋਂ {adj_a} ਹੈ."
+  rationale_numeric:
+    - id: rn_plain
+      split: train
+      text: "{a} {of} {noun} {num_a} {unit} ਹੈ ਅਤੇ {b} {of} {noun} {num_b} {unit} ਹੈ."

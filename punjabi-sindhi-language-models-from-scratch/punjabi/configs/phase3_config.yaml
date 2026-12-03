@@ -1,0 +1,50 @@
+# =============================================================================
+# Phase 3 Configuration — Punjabi (Model H) reasoning finetuning
+# =============================================================================
+# Finetuning starts from this language's OWN Phase 2 pretrained checkpoint and
+# uses its OWN tokenizer and vocabulary, both unchanged (spec 3.1 Protocol).
+# Nothing is shared with Sindhi: separate data, weights, and optimizer state.
+
+language: punjabi
+model_designation: H
+vocab_size: 32000
+sp_model: punjabi/tokenizer/vocab/punjabi_sp_32000.model
+
+# The Phase 2 artifact this run adapts. Download from the Drive link in
+# README.md if the file is not present locally (checkpoints are gitignored).
+pretrained_checkpoint: punjabi/model/checkpoints/best.pt
+
+data:
+  train: punjabi/reasoning/data/train.jsonl
+  val: punjabi/reasoning/data/val.jsonl
+  test_iid: punjabi/reasoning/data/test_iid.jsonl
+  test_ood: punjabi/reasoning/data/test_ood.jsonl
+
+finetune:
+  batch_size: 32          # same as pretraining; sequences are half as long
+                          # (128 vs 256), so memory is not a constraint here
+  epochs: 3
+  max_len: 128            # longest observed example is 91 tokens; the model's
+                          # hard ceiling is 256 (learned absolute positions)
+
+  # An order of magnitude below pretraining's 3e-4. The checkpoint already
+  # models the language; a pretraining-scale LR would overwrite that rather
+  # than adapt it.
+  peak_lr: 0.00003
+  min_lr: 0.000003
+
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 42
+  log_interval: 50
+  eval_interval: 250
+  checkpoint_interval: 500
+
+  # Validation examples scored per periodic check. Constrained ranking needs
+  # one forward pass per candidate answer, so this is kept small during
+  # training; the final evaluation uses the full splits.
+  val_accuracy_n: 500
+
+paths:
+  checkpoint_dir: punjabi/model/finetuned
+  log_dir: punjabi/finetune/logs

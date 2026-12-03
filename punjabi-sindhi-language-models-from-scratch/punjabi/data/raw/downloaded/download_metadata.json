@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-08-18T14:12:01.571883",
+  "language": "punjabi",
+  "script": "gurmukhi",
+  "collection_type": "downloaded",
+  "total_documents": 7621942,
+  "total_characters": 1860734489,
+  "total_estimated_tokens": 433131864,
+  "sources": [
+    {
+      "source": "sangraha_punjabi",
+      "file": "punjabi/data/raw/downloaded\\sangraha_punjabi.txt",
+      "size_mb": 11.51,
+      "documents": 15516,
+      "characters": 4777646,
+      "estimated_tokens": 1112114
+    },
+    {
+      "source": "sangraha_punjabi_synthetic",
+      "file": "punjabi/data/raw/downloaded\\sangraha_punjabi_synthetic.txt",
+      "size_mb": 4512.01,
+      "documents": 7606426,
+      "characters": 1855956843,
+      "estimated_tokens": 432019749
+    }
+  ]
+}

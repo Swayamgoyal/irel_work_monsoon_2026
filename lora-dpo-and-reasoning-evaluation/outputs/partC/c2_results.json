@@ -1,0 +1,31 @@
+{
+  "judge": "google/gemma-2-2b-it",
+  "n_pairs": 30,
+  "pair_groups": {
+    "shorter_correct_longer_wrong": 8,
+    "longer_correct_shorter_wrong": 15,
+    "tie_both_correct": 0,
+    "tie_both_wrong": 7
+  },
+  "position_bias_rate": {
+    "flips": 8,
+    "of": 30,
+    "rate": 0.267
+  },
+  "letter_A_rate_all_60": 0.567,
+  "agreement_with_checker": {
+    "n_order_consistent_decisive": 19,
+    "agree": 15,
+    "rate": 0.789
+  },
+  "cohens_kappa": {
+    "kappa": 0.486,
+    "p_observed": 0.789,
+    "p_expected": 0.59
+  },
+  "longer_answer_win_rate": {
+    "wins": 46,
+    "of": 60,
+    "rate": 0.767
+  }
+}

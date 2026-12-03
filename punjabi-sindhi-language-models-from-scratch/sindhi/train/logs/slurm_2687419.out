@@ -1,0 +1,10 @@
+==========================================
+SLURM_JOB_ID = 2687419
+SLURM_NODELIST = gnode078
+SLURM_JOB_GPUS = 0
+==========================================
+2026-09-04 00:21:04,210 [INFO] Loaded config from sindhi/configs/phase2_config.yaml (fresh=False)
+2026-09-04 00:21:06,585 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-04 00:21:06,585 [INFO] [sindhi] device=cuda, precision policy=fp16+GradScaler (Turing/Volta)
+2026-09-04 00:21:08,546 [INFO] [sindhi] model built: 25,118,080 trainable parameters (~25.12M)
+2026-09-04 00:21:26,453 [INFO] [sindhi] Fresh run: target_tokens=500,000,000, total_steps=30,517, warmup_steps=610
