@@ -1,0 +1,1657 @@
+{
+  "language": "punjabi",
+  "model_designation": "H",
+  "checkpoints": {
+    "pretrained": "/home2/swayam.goyal/lma_data/punjabi/checkpoints/best.pt",
+    "finetuned": "/home2/swayam.goyal/lma_data/punjabi/finetuned/best.pt"
+  },
+  "results": {
+    "pretrained": {
+      "test_iid": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.4113,
+          "by_task": {
+            "t1_pair_comparison": 0.5283,
+            "t2_chain3_superlative": 0.2833,
+            "t3_transitive_verify": 0.5167,
+            "t4_numeric_comparison": 0.4083,
+            "t5_threeway_relation": 0.32
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.0,
+          "parseable_rate": 0.0,
+          "by_task": {
+            "t1_pair_comparison": 0.0,
+            "t2_chain3_superlative": 0.0,
+            "t3_transitive_verify": 0.0,
+            "t4_numeric_comparison": 0.0,
+            "t5_threeway_relation": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_iid-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "ਮਨਦੀਪ ਵਿਜੈ ਨਾਲੋਂ ਭਾਰੀ ਹੈ. ਵਿਜੈ ਅਤੇ ਮਨਦੀਪ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਮਨਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਦੀ ਦੌਲਤ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਪ੍ਰੀਤੀ ਗੁਰਦੀਪ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "ਕਰਨ ਅੰਜਲੀ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਕਰਨ ਦੀ ਉਮਰ ਅਨਿਲ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਅੰਜਲੀ ਅਨਿਲ ਨਾਲੋਂ ਵੱਡੀ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਮੋਹਨ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਕਮਲਜੀਤ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਮੋਹਨ ਅਤੇ ਕਮਲਜੀਤ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਮਲਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "ਕਮਲਜੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਮਨਦੀਪ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਕਮਲਜੀਤ ਦੀ ਉਮਰ ਮਨਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-5",
+              "task": "t1_pair_comparison",
+              "prompt": "ਕਿਰਨ ਦੀ ਦੌਲਤ ਪ੍ਰੀਤੀ ਤੋਂ ਵੱਧ ਹੈ. ਪ੍ਰੀਤੀ ਅਤੇ ਕਿਰਨ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਪ੍ਰੀਤੀ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-6",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸਤਨਾਮ ਦੀ ਦੌਲਤ ਨੀਲਮ ਤੋਂ ਵੱਧ ਹੈ. ਨੀਲਮ ਦੀ ਦੌਲਤ ਰਾਜ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸਤਨਾਮ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-7",
+              "task": "t3_transitive_verify",
+              "prompt": "ਰਾਜ ਦਲਜੀਤ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਰਾਜ ਦੀ ਦੌਲਤ ਸ਼ੀਲਾ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਦਲਜੀਤ ਸ਼ੀਲਾ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-8",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਰਾਧਾ ਦਾ ਭਾਰ ਪੰਦਰਾਂ ਕਿਲੋ ਹੈ. ਜਸਪ੍ਰੀਤ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਰਾਧਾ ਅਤੇ ਜਸਪ੍ਰੀਤ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-9",
+              "task": "t5_threeway_relation",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-10",
+              "task": "t1_pair_comparison",
+              "prompt": "ਰਾਧਾ ਦੀ ਦੌਲਤ ਅਮਨਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਅਮਨਦੀਪ ਅਤੇ ਰਾਧਾ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਨਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-11",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਵਿਜੈ ਕਵਿਤਾ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਰੇਖਾ ਅੰਜਲੀ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਨਿਰਮਲ ਅੰਜਲੀ ਨਾਲੋਂ ਅਮੀਰ ਹੈ. ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਨਿਰਮਲ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-12",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਮਨ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਵੱਡੀ ਹੈ. ਰਾਜਿੰਦਰ ਦੀ ਉਮਰ ਤਰਸੇਮ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਤਰਸੇਮ ਸੁਮਨ ਨਾਲੋਂ ਵੱਡਾ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-13",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਰੇਖਾ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਮਮਤਾ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਰੇਖਾ ਅਤੇ ਮਮਤਾ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰੇਖਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-14",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਜਗਦੀਸ਼ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਜਗਦੀਸ਼ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-15",
+              "task": "t1_pair_comparison",
+              "prompt": "ਰਾਜ ਦਾ ਭਾਰ ਕਰਨ ਤੋਂ ਵੱਧ ਹੈ. ਰਾਜ ਅਤੇ ਕਰਨ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਰਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-16",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਰਾਧਾ ਦਾ ਭਾਰ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਗੁਰਦੀਪ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰੇਖਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-17",
+              "task": "t3_transitive_verify",
+              "prompt": "ਪ੍ਰੀਤੀ ਦਾ ਭਾਰ ਹਰਪ੍ਰੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਬਲਜੀਤ ਪ੍ਰੀਤੀ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਕੀ ਬਲਜੀਤ ਹਰਪ੍ਰੀਤ ਨਾਲੋਂ ਹਲਕਾ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-18",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਤਨਾਮ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਵਿਜੈ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਦਲਜੀਤ ਦਾ ਭਾਰ ਦਸ ਕਿਲੋ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਵਿਜੈ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-19",
+              "task": "t5_threeway_relation",
+              "prompt": "ਹਰਜੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਵਿਜੈ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਹਰਜੀਤ ਦੀ ਉਮਰ ਵਿਜੈ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-20",
+              "task": "t1_pair_comparison",
+              "prompt": "ਅੰਜਲੀ ਕਿਰਨ ਨਾਲੋਂ ਅਮੀਰ ਹੈ. ਅੰਜਲੀ ਅਤੇ ਕਿਰਨ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਕਿਰਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-21",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੰਦੀਪ ਦੀ ਉਮਰ ਅੰਜਲੀ ਤੋਂ ਵੱਧ ਹੈ. ਅੰਜਲੀ ਦੀ ਉਮਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕਮਲਜੀਤ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਦਲਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-22",
+              "task": "t3_transitive_verify",
+              "prompt": "ਰੇਖਾ ਦਾ ਭਾਰ ਅੰਜਲੀ ਤੋਂ ਵੱਧ ਹੈ. ਵਿਜੈ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਵਿਜੈ ਅੰਜਲੀ ਨਾਲੋਂ ਭਾਰਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-23",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਨਿਰਮਲ ਦਾ ਭਾਰ ਦਸ ਕਿਲੋ ਹੈ. ਸ਼ੀਲਾ ਅਤੇ ਨਿਰਮਲ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਨਿਰਮਲ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-24",
+              "task": "t5_threeway_relation",
+              "prompt": "ਕਿਰਨ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਮਮਤਾ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਕਿਰਨ ਦਾ ਭਾਰ ਮਮਤਾ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-25",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਰਜੀਤ ਮਨਦੀਪ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਮਨਦੀਪ ਅਤੇ ਸੁਰਜੀਤ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-26",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਰਾਜਿੰਦਰ ਦੀ ਉਮਰ ਹਰਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਨਿਰਮਲ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਵੱਡਾ ਹੈ. ਵਿਜੈ ਦੀ ਦੌਲਤ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਹਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-27",
+              "task": "t3_transitive_verify",
+              "prompt": "ਹਰਪ੍ਰੀਤ ਹਰਜੀਤ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਹਰਪ੍ਰੀਤ ਸ਼ੀਲਾ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਕੀ ਸ਼ੀਲਾ ਹਰਜੀਤ ਨਾਲੋਂ ਹਲਕੀ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-28",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਹਰਪ੍ਰੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਸ਼ੀਲਾ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਨਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-29",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮੋਹਨ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਤਰਸੇਮ ਦਾ ਭਾਰ ਪੰਦਰਾਂ ਕਿਲੋ ਹੈ. ਮੋਹਨ ਦਾ ਭਾਰ ਤਰਸੇਮ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "ਕਵਿਤਾ ਦੀ ਉਮਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕਵਿਤਾ ਅਤੇ ਦਲਜੀਤ ਵਿੱਚੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਵਿਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਦਲਜੀਤ ਰਣਜੀਤ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਜਸਵੀਰ ਸੁਮਨ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਦਲਜੀਤ ਦੀ ਉਮਰ ਮੋਹਨ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰਣਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "ਦਲਜੀਤ ਜਗਦੀਸ਼ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਰਾਜਿੰਦਰ ਦਾ ਭਾਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਜਗਦੀਸ਼ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਹਲਕਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਕਵਿਤਾ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਸੁਰਜੀਤ ਦੀ ਉਮਰ ਪੰਜਾਹ ਸਾਲ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮਮਤਾ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਅਸ਼ੋਕ ਦੀ ਉਮਰ ਪੰਦਰਾਂ ਸਾਲ ਹੈ. ਮਮਤਾ ਦੀ ਉਮਰ ਅਸ਼ੋਕ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-35",
+              "task": "t1_pair_comparison",
+              "prompt": "ਨਿਰਮਲ ਤਰਸੇਮ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਤਰਸੇਮ ਅਤੇ ਨਿਰਮਲ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਤਰਸੇਮ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-36",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਵਿਜੈ ਨਾਲੋਂ ਛੋਟੀ ਹੈ. ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਵਿਜੈ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-37",
+              "task": "t3_transitive_verify",
+              "prompt": "ਕਿਰਨ ਦੀ ਦੌਲਤ ਤਰਸੇਮ ਤੋਂ ਵੱਧ ਹੈ. ਤਰਸੇਮ ਦੀ ਦੌਲਤ ਪਰਮਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਕਿਰਨ ਪਰਮਜੀਤ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-38",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਜਸਵੀਰ ਦੀ ਉਮਰ ਤੀਹ ਸਾਲ ਹੈ. ਰੁਪਿੰਦਰ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਜਸਵੀਰ ਅਤੇ ਰੁਪਿੰਦਰ ਵਿੱਚੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਵੀਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-39",
+              "task": "t5_threeway_relation",
+              "prompt": "ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਤੀਹ ਸਾਲ ਹੈ. ਰੇਖਾ ਦੀ ਉਮਰ ਪੰਦਰਾਂ ਸਾਲ ਹੈ. ਰੇਖਾ ਦੀ ਉਮਰ ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਘੱਟ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test_ood": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.357,
+          "by_task": {
+            "t1_pair_comparison": 0.494,
+            "t2_chain3_superlative": 0.246,
+            "t3_transitive_verify": 0.494,
+            "t4_numeric_comparison": 0.412,
+            "t5_threeway_relation": 0.332,
+            "t6_chain4_superlative": 0.164
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.0,
+          "parseable_rate": 0.0,
+          "by_task": {
+            "t1_pair_comparison": 0.0,
+            "t2_chain3_superlative": 0.0,
+            "t3_transitive_verify": 0.0,
+            "t4_numeric_comparison": 0.0,
+            "t5_threeway_relation": 0.0,
+            "t6_chain4_superlative": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_ood-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸਰਬਜੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਹਲਕਾ ਹੈ. ਅਮਰਜੀਤ ਜਾਂ ਸਰਬਜੀਤ, ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਕੁਲਦੀਪ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਸੁਖਦੀਪ ਨਾਲੋਂ ਅਮਰਜੀਤ ਭਾਰਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "ਅਰਜੁਨ ਨਾਲੋਂ ਅਮਰਜੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਗਗਨਦੀਪ ਤਾਕਤਵਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਗਗਨਦੀਪ ਨਾਲੋਂ ਤਾਕਤਵਰ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸੋਹਣ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਗੀਤਾ ਦਸ ਕਿਲੋ ਦਾ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੋਹਣ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੋਹਣ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਹੈ. ਅਰਜੁਨ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਅਰਜੁਨ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-5",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਨਵਜੋਤ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਭਾਰਾ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਸੁਨੀਤਾ ਹਲਕੀ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੁਨੀਤਾ ਭਾਰੀ ਹੈ. ਸੁਨੀਲ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਵੱਡਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਿਮਰਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-6",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਖਦੀਪ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਗਰੀਬ ਹੈ. ਮਨਪ੍ਰੀਤ ਜਾਂ ਸੁਖਦੀਪ, ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-7",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਅਰਜੁਨ ਤਾਕਤਵਰ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਤਾਕਤਵਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਵਿੰਦਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-8",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸਰਬਜੀਤ ਨਾਲੋਂ ਸਿਮਰਨ ਕਮਜ਼ੋਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸਿਮਰਨ ਤਾਕਤਵਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਸਰਬਜੀਤ ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਤਾਕਤਵਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-9",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਨਵਜੋਤ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਪੂਜਾ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਤਾ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਨਵਜੋਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-10",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੁਨੀਤਾ ਤੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਸੁਨੀਤਾ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਘੱਟ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-11",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਗੀਤਾ ਨਾਲੋਂ ਕੁਲਦੀਪ ਤਾਕਤਵਰ ਹੈ. ਕੁਲਦੀਪ ਨਾਲੋਂ ਨਵਜੋਤ ਤਾਕਤਵਰ ਹੈ. ਗੀਤਾ ਨਾਲੋਂ ਸੁਖਦੀਪ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਨਵਜੋਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-12",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਕੁਲਦੀਪ ਵੱਡਾ ਹੈ. ਕੁਲਦੀਪ ਜਾਂ ਸੁਨੀਲ, ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕੁਲਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-13",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਨੀਤਾ ਅਮੀਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੋਹਣ ਗਰੀਬ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-14",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੋਹਣ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਅਮੀਰ ਹੈ. ਸੋਹਣ ਨਾਲੋਂ ਪੂਜਾ ਗਰੀਬ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਮਨਪ੍ਰੀਤ ਪੂਜਾ ਨਾਲੋਂ ਗਰੀਬ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-15",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਪੂਜਾ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਸਰਬਜੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਅਰਜੁਨ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਰਬਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-16",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸਿਮਰਨ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਗਗਨਦੀਪ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਸਿਮਰਨ ਅਤੇ ਗਗਨਦੀਪ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-17",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਸੋਹਣ ਨਾਲੋਂ ਅਮਰਜੀਤ ਵੱਡਾ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਵੱਡਾ ਹੈ. ਪੂਜਾ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਛੋਟਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੋਹਣ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-18",
+              "task": "t1_pair_comparison",
+              "prompt": "ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਵਿਕਰਮ ਛੋਟਾ ਹੈ. ਵਿਕਰਮ ਜਾਂ ਮਨਪ੍ਰੀਤ, ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਮਨਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-19",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਤਾ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਗਗਨਦੀਪ ਭਾਰੀ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੋਹਣ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-20",
+              "task": "t3_transitive_verify",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਨਵਜੋਤ ਵੱਡੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਨਵਜੋਤ ਛੋਟੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਗੁਰਪ੍ਰੀਤ ਅਰਜੁਨ ਨਾਲੋਂ ਛੋਟਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-21",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸੁਨੀਲ ਤੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਖਦੀਪ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਗੀਤਾ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗੀਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-22",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮਨਪ੍ਰੀਤ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਨਵਜੋਤ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਮਨਪ੍ਰੀਤ ਅਤੇ ਨਵਜੋਤ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-23",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਪੂਜਾ ਨਾਲੋਂ ਅਰਜੁਨ ਵੱਡਾ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਰਜੁਨ ਛੋਟਾ ਹੈ. ਪੂਜਾ ਨਾਲੋਂ ਸਿਮਰਨ ਛੋਟੀ ਹੈ. ਸੁਨੀਲ ਨਾਲੋਂ ਗਗਨਦੀਪ ਅਮੀਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗੁਰਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-24",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਨੀਤਾ ਹਲਕੀ ਹੈ. ਸੁਖਵਿੰਦਰ ਜਾਂ ਸੁਨੀਤਾ, ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਵਿੰਦਰ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-25",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਗਰੀਬ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਸੁਨੀਲ ਗਰੀਬ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਲ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-26",
+              "task": "t3_transitive_verify",
+              "prompt": "ਨਵਜੋਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਭਾਰਾ ਹੈ. ਸੁਖਦੀਪ ਨਾਲੋਂ ਨਵਜੋਤ ਭਾਰੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਸੁਖਦੀਪ ਨਾਲੋਂ ਭਾਰਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-27",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਿਮਰਨ ਦਸ ਸਾਲ ਦਾ ਹੈ. ਵਿਕਰਮ ਚਾਲੀ ਸਾਲ ਦਾ ਹੈ. ਗਗਨਦੀਪ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਿਮਰਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-28",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸਿਮਰਨ ਪੰਜਾਹ ਸਾਲ ਦਾ ਹੈ. ਸੁਖਦੀਪ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਸਿਮਰਨ ਅਤੇ ਸੁਖਦੀਪ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-29",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਗਗਨਦੀਪ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਗਗਨਦੀਪ ਕਮਜ਼ੋਰ ਹੈ. ਸਰਬਜੀਤ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਤਾਕਤਵਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਗੁਰਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "ਅਮਰਜੀਤ ਨਾਲੋਂ ਸਰਬਜੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਅਮਰਜੀਤ ਜਾਂ ਸਰਬਜੀਤ, ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਛੋਟਾ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਗਰੀਬ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਅਰਜੁਨ ਛੋਟਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਰਜੁਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਨਵਜੋਤ ਗਰੀਬ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਅਮਰਜੀਤ ਅਮੀਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਨਵਜੋਤ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਿਮਰਨ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਲ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਲ ਜਾਂ ਸਿਮਰਨ, ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਲ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੁਨੀਲ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਸੁਨੀਲ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-35",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਅਰਜੁਨ ਨਾਲੋਂ ਗੀਤਾ ਛੋਟੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਅਮਰਜੀਤ ਵੱਡਾ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਗਗਨਦੀਪ ਵੱਡੀ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗਗਨਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-36",
+              "task": "t1_pair_comparison",
+              "prompt": "ਗੀਤਾ ਨਾਲੋਂ ਕੁਲਦੀਪ ਅਮੀਰ ਹੈ. ਗੀਤਾ ਜਾਂ ਕੁਲਦੀਪ, ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਗੀਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-37",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਸਿਮਰਨ ਕਮਜ਼ੋਰ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਅਰਜੁਨ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਕਮਜ਼ੋਰ ਕੌਣ ਹੈ.",
+              "gold": "ਅਰਜੁਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-38",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਗੀਤਾ ਵੱਡੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਗੀਤਾ ਛੋਟੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਸੁਨੀਲ ਅਰਜੁਨ ਨਾਲੋਂ ਛੋਟਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-39",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਅਰਜੁਨ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਸਰਬਜੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਅਰਜੁਨ ਜਾਂ ਸਰਬਜੀਤ, ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਰਬਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            }
+          ]
+        }
+      }
+    },
+    "finetuned": {
+      "test_iid": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.4507,
+          "by_task": {
+            "t1_pair_comparison": 0.4733,
+            "t2_chain3_superlative": 0.4717,
+            "t3_transitive_verify": 0.45,
+            "t4_numeric_comparison": 0.5033,
+            "t5_threeway_relation": 0.355
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.85,
+          "parseable_rate": 1.0,
+          "by_task": {
+            "t1_pair_comparison": 1.0,
+            "t2_chain3_superlative": 0.83,
+            "t3_transitive_verify": 0.49,
+            "t4_numeric_comparison": 0.93,
+            "t5_threeway_relation": 1.0
+          },
+          "samples": [
+            {
+              "uid": "test_iid-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "ਮਨਦੀਪ ਵਿਜੈ ਨਾਲੋਂ ਭਾਰੀ ਹੈ. ਵਿਜੈ ਅਤੇ ਮਨਦੀਪ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਮਨਦੀਪ",
+              "generated": "ਮਨਦੀਪ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਦੀ ਦੌਲਤ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਪ੍ਰੀਤੀ ਗੁਰਦੀਪ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "ਜਸਪ੍ਰੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "ਕਰਨ ਅੰਜਲੀ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਕਰਨ ਦੀ ਉਮਰ ਅਨਿਲ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਅੰਜਲੀ ਅਨਿਲ ਨਾਲੋਂ ਵੱਡੀ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਮੋਹਨ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਕਮਲਜੀਤ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਮੋਹਨ ਅਤੇ ਕਮਲਜੀਤ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਮਲਜੀਤ",
+              "generated": "ਕਮਲਜੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "ਕਮਲਜੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਮਨਦੀਪ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਕਮਲਜੀਤ ਦੀ ਉਮਰ ਮਨਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-5",
+              "task": "t1_pair_comparison",
+              "prompt": "ਕਿਰਨ ਦੀ ਦੌਲਤ ਪ੍ਰੀਤੀ ਤੋਂ ਵੱਧ ਹੈ. ਪ੍ਰੀਤੀ ਅਤੇ ਕਿਰਨ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਪ੍ਰੀਤੀ",
+              "generated": "ਪ੍ਰੀਤੀ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-6",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸਤਨਾਮ ਦੀ ਦੌਲਤ ਨੀਲਮ ਤੋਂ ਵੱਧ ਹੈ. ਨੀਲਮ ਦੀ ਦੌਲਤ ਰਾਜ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸਤਨਾਮ",
+              "generated": "ਸਤਨਾਮ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-7",
+              "task": "t3_transitive_verify",
+              "prompt": "ਰਾਜ ਦਲਜੀਤ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਰਾਜ ਦੀ ਦੌਲਤ ਸ਼ੀਲਾ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਦਲਜੀਤ ਸ਼ੀਲਾ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-8",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਰਾਧਾ ਦਾ ਭਾਰ ਪੰਦਰਾਂ ਕਿਲੋ ਹੈ. ਜਸਪ੍ਰੀਤ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਰਾਧਾ ਅਤੇ ਜਸਪ੍ਰੀਤ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "ਜਸਪ੍ਰੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-9",
+              "task": "t5_threeway_relation",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-10",
+              "task": "t1_pair_comparison",
+              "prompt": "ਰਾਧਾ ਦੀ ਦੌਲਤ ਅਮਨਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਅਮਨਦੀਪ ਅਤੇ ਰਾਧਾ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਨਦੀਪ",
+              "generated": "ਅਮਨਦੀਪ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-11",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਵਿਜੈ ਕਵਿਤਾ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਰੇਖਾ ਅੰਜਲੀ ਨਾਲੋਂ ਗਰੀਬ ਹੈ. ਨਿਰਮਲ ਅੰਜਲੀ ਨਾਲੋਂ ਅਮੀਰ ਹੈ. ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਨਿਰਮਲ",
+              "generated": "ਰੇਖਾ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-12",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਮਨ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਵੱਡੀ ਹੈ. ਰਾਜਿੰਦਰ ਦੀ ਉਮਰ ਤਰਸੇਮ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਤਰਸੇਮ ਸੁਮਨ ਨਾਲੋਂ ਵੱਡਾ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-13",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਰੇਖਾ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਮਮਤਾ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਰੇਖਾ ਅਤੇ ਮਮਤਾ ਵਿੱਚੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰੇਖਾ",
+              "generated": "ਰੇਖਾ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-14",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਜਗਦੀਸ਼ ਦਾ ਭਾਰ ਪੰਜਾਹ ਕਿਲੋ ਹੈ. ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਜਗਦੀਸ਼ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-15",
+              "task": "t1_pair_comparison",
+              "prompt": "ਰਾਜ ਦਾ ਭਾਰ ਕਰਨ ਤੋਂ ਵੱਧ ਹੈ. ਰਾਜ ਅਤੇ ਕਰਨ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਰਨ",
+              "generated": "ਕਰਨ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-16",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਰਾਧਾ ਦਾ ਭਾਰ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਗੁਰਦੀਪ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰੇਖਾ",
+              "generated": "ਰੇਖਾ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-17",
+              "task": "t3_transitive_verify",
+              "prompt": "ਪ੍ਰੀਤੀ ਦਾ ਭਾਰ ਹਰਪ੍ਰੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਬਲਜੀਤ ਪ੍ਰੀਤੀ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਕੀ ਬਲਜੀਤ ਹਰਪ੍ਰੀਤ ਨਾਲੋਂ ਹਲਕਾ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-18",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਤਨਾਮ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਵਿਜੈ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਦਲਜੀਤ ਦਾ ਭਾਰ ਦਸ ਕਿਲੋ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਵਿਜੈ",
+              "generated": "ਵਿਜੈ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-19",
+              "task": "t5_threeway_relation",
+              "prompt": "ਹਰਜੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਵਿਜੈ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਹਰਜੀਤ ਦੀ ਉਮਰ ਵਿਜੈ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-20",
+              "task": "t1_pair_comparison",
+              "prompt": "ਅੰਜਲੀ ਕਿਰਨ ਨਾਲੋਂ ਅਮੀਰ ਹੈ. ਅੰਜਲੀ ਅਤੇ ਕਿਰਨ ਵਿੱਚੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਕਿਰਨ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-21",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੰਦੀਪ ਦੀ ਉਮਰ ਅੰਜਲੀ ਤੋਂ ਵੱਧ ਹੈ. ਅੰਜਲੀ ਦੀ ਉਮਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕਮਲਜੀਤ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਦਲਜੀਤ",
+              "generated": "ਕਮਲਜੀਤ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-22",
+              "task": "t3_transitive_verify",
+              "prompt": "ਰੇਖਾ ਦਾ ਭਾਰ ਅੰਜਲੀ ਤੋਂ ਵੱਧ ਹੈ. ਵਿਜੈ ਦਾ ਭਾਰ ਰੇਖਾ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਵਿਜੈ ਅੰਜਲੀ ਨਾਲੋਂ ਭਾਰਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-23",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸ਼ੀਲਾ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਨਿਰਮਲ ਦਾ ਭਾਰ ਦਸ ਕਿਲੋ ਹੈ. ਸ਼ੀਲਾ ਅਤੇ ਨਿਰਮਲ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਨਿਰਮਲ",
+              "generated": "ਨਿਰਮਲ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-24",
+              "task": "t5_threeway_relation",
+              "prompt": "ਕਿਰਨ ਦਾ ਭਾਰ ਤੀਹ ਕਿਲੋ ਹੈ. ਮਮਤਾ ਦਾ ਭਾਰ ਵੀਹ ਕਿਲੋ ਹੈ. ਕਿਰਨ ਦਾ ਭਾਰ ਮਮਤਾ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-25",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਰਜੀਤ ਮਨਦੀਪ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਮਨਦੀਪ ਅਤੇ ਸੁਰਜੀਤ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਰਜੀਤ",
+              "generated": "ਸੁਰਜੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-26",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਰਾਜਿੰਦਰ ਦੀ ਉਮਰ ਹਰਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਨਿਰਮਲ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਵੱਡਾ ਹੈ. ਵਿਜੈ ਦੀ ਦੌਲਤ ਗੁਰਦੀਪ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਹਰਜੀਤ",
+              "generated": "ਹਰਜੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-27",
+              "task": "t3_transitive_verify",
+              "prompt": "ਹਰਪ੍ਰੀਤ ਹਰਜੀਤ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਹਰਪ੍ਰੀਤ ਸ਼ੀਲਾ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਕੀ ਸ਼ੀਲਾ ਹਰਜੀਤ ਨਾਲੋਂ ਹਲਕੀ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-28",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਹਰਪ੍ਰੀਤ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਅਮਨਦੀਪ ਦੀ ਉਮਰ ਦਸ ਸਾਲ ਹੈ. ਸ਼ੀਲਾ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਨਦੀਪ",
+              "generated": "ਅਮਨਦੀਪ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-29",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮੋਹਨ ਦਾ ਭਾਰ ਚਾਲੀ ਕਿਲੋ ਹੈ. ਤਰਸੇਮ ਦਾ ਭਾਰ ਪੰਦਰਾਂ ਕਿਲੋ ਹੈ. ਮੋਹਨ ਦਾ ਭਾਰ ਤਰਸੇਮ ਦਾ ਭਾਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "ਕਵਿਤਾ ਦੀ ਉਮਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕਵਿਤਾ ਅਤੇ ਦਲਜੀਤ ਵਿੱਚੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕਵਿਤਾ",
+              "generated": "ਕਵਿਤਾ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਦਲਜੀਤ ਰਣਜੀਤ ਨਾਲੋਂ ਛੋਟਾ ਹੈ. ਜਸਵੀਰ ਸੁਮਨ ਨਾਲੋਂ ਹਲਕਾ ਹੈ. ਦਲਜੀਤ ਦੀ ਉਮਰ ਮੋਹਨ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਰਣਜੀਤ",
+              "generated": "ਰਣਜੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "ਦਲਜੀਤ ਜਗਦੀਸ਼ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਰਾਜਿੰਦਰ ਦਾ ਭਾਰ ਦਲਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਜਗਦੀਸ਼ ਰਾਜਿੰਦਰ ਨਾਲੋਂ ਹਲਕਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਕਵਿਤਾ ਦੀ ਉਮਰ ਚਾਲੀ ਸਾਲ ਹੈ. ਜਸਪ੍ਰੀਤ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਸੁਰਜੀਤ ਦੀ ਉਮਰ ਪੰਜਾਹ ਸਾਲ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "ਕਵਿਤਾ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮਮਤਾ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਅਸ਼ੋਕ ਦੀ ਉਮਰ ਪੰਦਰਾਂ ਸਾਲ ਹੈ. ਮਮਤਾ ਦੀ ਉਮਰ ਅਸ਼ੋਕ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-35",
+              "task": "t1_pair_comparison",
+              "prompt": "ਨਿਰਮਲ ਤਰਸੇਮ ਨਾਲੋਂ ਭਾਰਾ ਹੈ. ਤਰਸੇਮ ਅਤੇ ਨਿਰਮਲ ਵਿੱਚੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਤਰਸੇਮ",
+              "generated": "ਤਰਸੇਮ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-36",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਜਸਪ੍ਰੀਤ ਵਿਜੈ ਨਾਲੋਂ ਛੋਟੀ ਹੈ. ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਵਿਜੈ ਤੋਂ ਵੱਧ ਹੈ. ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਪ੍ਰੀਤ",
+              "generated": "ਜਸਪ੍ਰੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-37",
+              "task": "t3_transitive_verify",
+              "prompt": "ਕਿਰਨ ਦੀ ਦੌਲਤ ਤਰਸੇਮ ਤੋਂ ਵੱਧ ਹੈ. ਤਰਸੇਮ ਦੀ ਦੌਲਤ ਪਰਮਜੀਤ ਤੋਂ ਵੱਧ ਹੈ. ਕੀ ਕਿਰਨ ਪਰਮਜੀਤ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਨਹੀਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-38",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਜਸਵੀਰ ਦੀ ਉਮਰ ਤੀਹ ਸਾਲ ਹੈ. ਰੁਪਿੰਦਰ ਦੀ ਉਮਰ ਵੀਹ ਸਾਲ ਹੈ. ਜਸਵੀਰ ਅਤੇ ਰੁਪਿੰਦਰ ਵਿੱਚੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਜਸਵੀਰ",
+              "generated": "ਜਸਵੀਰ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-39",
+              "task": "t5_threeway_relation",
+              "prompt": "ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਤੀਹ ਸਾਲ ਹੈ. ਰੇਖਾ ਦੀ ਉਮਰ ਪੰਦਰਾਂ ਸਾਲ ਹੈ. ਰੇਖਾ ਦੀ ਉਮਰ ਗੁਰਦੀਪ ਦੀ ਉਮਰ ਨਾਲੋਂ ਵੱਧ ਹੈ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਘੱਟ",
+              "generated": "ਘੱਟ",
+              "parseable": true,
+              "correct": true
+            }
+          ]
+        }
+      },
+      "test_ood": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.3697,
+          "by_task": {
+            "t1_pair_comparison": 0.482,
+            "t2_chain3_superlative": 0.266,
+            "t3_transitive_verify": 0.526,
+            "t4_numeric_comparison": 0.43,
+            "t5_threeway_relation": 0.322,
+            "t6_chain4_superlative": 0.192
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.188,
+          "parseable_rate": 0.722,
+          "by_task": {
+            "t1_pair_comparison": 0.2143,
+            "t2_chain3_superlative": 0.0238,
+            "t3_transitive_verify": 0.4699,
+            "t4_numeric_comparison": 0.0361,
+            "t5_threeway_relation": 0.3855,
+            "t6_chain4_superlative": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_ood-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸਰਬਜੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਹਲਕਾ ਹੈ. ਅਮਰਜੀਤ ਜਾਂ ਸਰਬਜੀਤ, ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਕੁਲਦੀਪ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਸੁਖਦੀਪ ਨਾਲੋਂ ਅਮਰਜੀਤ ਭਾਰਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "ਕਿਰਨਦੀਪ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "ਅਰਜੁਨ ਨਾਲੋਂ ਅਮਰਜੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਗਗਨਦੀਪ ਤਾਕਤਵਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਗਗਨਦੀਪ ਨਾਲੋਂ ਤਾਕਤਵਰ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸੋਹਣ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਗੀਤਾ ਦਸ ਕਿਲੋ ਦਾ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੋਹਣ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੋਹਣ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਹੈ. ਅਰਜੁਨ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਅਰਜੁਨ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-5",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਨਵਜੋਤ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਭਾਰਾ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਸੁਨੀਤਾ ਹਲਕੀ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੁਨੀਤਾ ਭਾਰੀ ਹੈ. ਸੁਨੀਲ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਵੱਡਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਿਮਰਨ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-6",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਖਦੀਪ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਗਰੀਬ ਹੈ. ਮਨਪ੍ਰੀਤ ਜਾਂ ਸੁਖਦੀਪ, ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਦੀਪ",
+              "generated": "ਮਨਪ੍ਰੀਤ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-7",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਅਰਜੁਨ ਤਾਕਤਵਰ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਤਾਕਤਵਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਵਿੰਦਰ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-8",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸਰਬਜੀਤ ਨਾਲੋਂ ਸਿਮਰਨ ਕਮਜ਼ੋਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸਿਮਰਨ ਤਾਕਤਵਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਸਰਬਜੀਤ ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਤਾਕਤਵਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਕਿਸ਼ਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-9",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਨਵਜੋਤ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਪੂਜਾ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਤਾ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਨਵਜੋਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-10",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੁਨੀਤਾ ਤੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਸੁਨੀਤਾ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਘੱਟ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-11",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਗੀਤਾ ਨਾਲੋਂ ਕੁਲਦੀਪ ਤਾਕਤਵਰ ਹੈ. ਕੁਲਦੀਪ ਨਾਲੋਂ ਨਵਜੋਤ ਤਾਕਤਵਰ ਹੈ. ਗੀਤਾ ਨਾਲੋਂ ਸੁਖਦੀਪ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਨਵਜੋਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-12",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਕੁਲਦੀਪ ਵੱਡਾ ਹੈ. ਕੁਲਦੀਪ ਜਾਂ ਸੁਨੀਲ, ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਕੁਲਦੀਪ",
+              "generated": "ਕਲਦੀਪ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-13",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਨੀਤਾ ਅਮੀਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੋਹਣ ਗਰੀਬ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਅਮੀਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਤਾ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-14",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੋਹਣ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਅਮੀਰ ਹੈ. ਸੋਹਣ ਨਾਲੋਂ ਪੂਜਾ ਗਰੀਬ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਮਨਪ੍ਰੀਤ ਪੂਜਾ ਨਾਲੋਂ ਗਰੀਬ ਹੈ.",
+              "gold": "ਨਹੀਂ",
+              "generated": "ਨਹੀਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-15",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਪੂਜਾ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਸਰਬਜੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਅਰਜੁਨ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਰਬਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-16",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸਿਮਰਨ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਗਗਨਦੀਪ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਸਿਮਰਨ ਅਤੇ ਗਗਨਦੀਪ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-17",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਸੋਹਣ ਨਾਲੋਂ ਅਮਰਜੀਤ ਵੱਡਾ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਵੱਡਾ ਹੈ. ਪੂਜਾ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਛੋਟਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੋਹਣ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-18",
+              "task": "t1_pair_comparison",
+              "prompt": "ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਵਿਕਰਮ ਛੋਟਾ ਹੈ. ਵਿਕਰਮ ਜਾਂ ਮਨਪ੍ਰੀਤ, ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਮਨਪ੍ਰੀਤ",
+              "generated": "ਮਨਪ੍ਰੀਤ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-19",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਤਾ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਗਗਨਦੀਪ ਭਾਰੀ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੋਹਣ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਤਾ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-20",
+              "task": "t3_transitive_verify",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਨਵਜੋਤ ਵੱਡੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਨਵਜੋਤ ਛੋਟੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਗੁਰਪ੍ਰੀਤ ਅਰਜੁਨ ਨਾਲੋਂ ਛੋਟਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-21",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸੁਨੀਲ ਤੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਖਦੀਪ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਗੀਤਾ ਪੰਦਰਾਂ ਕਿਲੋ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗੀਤਾ",
+              "generated": "ਕਿਲੋ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-22",
+              "task": "t5_threeway_relation",
+              "prompt": "ਮਨਪ੍ਰੀਤ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਨਵਜੋਤ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਮਨਪ੍ਰੀਤ ਅਤੇ ਨਵਜੋਤ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਬਰਾਬਰ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-23",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਪੂਜਾ ਨਾਲੋਂ ਅਰਜੁਨ ਵੱਡਾ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਰਜੁਨ ਛੋਟਾ ਹੈ. ਪੂਜਾ ਨਾਲੋਂ ਸਿਮਰਨ ਛੋਟੀ ਹੈ. ਸੁਨੀਲ ਨਾਲੋਂ ਗਗਨਦੀਪ ਅਮੀਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗੁਰਪ੍ਰੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-24",
+              "task": "t1_pair_comparison",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਨੀਤਾ ਹਲਕੀ ਹੈ. ਸੁਖਵਿੰਦਰ ਜਾਂ ਸੁਨੀਤਾ, ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਖਵਿੰਦਰ",
+              "generated": "ਨਹੀਂ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-25",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਗਰੀਬ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਸੁਨੀਲ ਗਰੀਬ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਸੁਖਦੀਪ ਭਾਰੀ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਲ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-26",
+              "task": "t3_transitive_verify",
+              "prompt": "ਨਵਜੋਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਭਾਰਾ ਹੈ. ਸੁਖਦੀਪ ਨਾਲੋਂ ਨਵਜੋਤ ਭਾਰੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਸੁਖਦੀਪ ਨਾਲੋਂ ਭਾਰਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-27",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਿਮਰਨ ਦਸ ਸਾਲ ਦਾ ਹੈ. ਵਿਕਰਮ ਚਾਲੀ ਸਾਲ ਦਾ ਹੈ. ਗਗਨਦੀਪ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਿਮਰਨ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-28",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸਿਮਰਨ ਪੰਜਾਹ ਸਾਲ ਦਾ ਹੈ. ਸੁਖਦੀਪ ਤੀਹ ਸਾਲ ਦਾ ਹੈ. ਸਿਮਰਨ ਅਤੇ ਸੁਖਦੀਪ ਦੀ ਉਮਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਬਰਾਬਰ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-29",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਗਗਨਦੀਪ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਗਗਨਦੀਪ ਕਮਜ਼ੋਰ ਹੈ. ਸਰਬਜੀਤ ਨਾਲੋਂ ਮਨਪ੍ਰੀਤ ਤਾਕਤਵਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਗੁਰਪ੍ਰੀਤ",
+              "generated": "ਕਿਰਨ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "ਅਮਰਜੀਤ ਨਾਲੋਂ ਸਰਬਜੀਤ ਕਮਜ਼ੋਰ ਹੈ. ਅਮਰਜੀਤ ਜਾਂ ਸਰਬਜੀਤ, ਤਾਕਤਵਰ ਕੌਣ ਹੈ.",
+              "gold": "ਅਮਰਜੀਤ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਗੁਰਪ੍ਰੀਤ ਨਾਲੋਂ ਅਮਰਜੀਤ ਛੋਟਾ ਹੈ. ਮਨਪ੍ਰੀਤ ਨਾਲੋਂ ਸੁਖਵਿੰਦਰ ਗਰੀਬ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਅਰਜੁਨ ਛੋਟਾ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਛੋਟਾ ਕੌਣ ਹੈ.",
+              "gold": "ਅਰਜੁਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਨਵਜੋਤ ਗਰੀਬ ਹੈ. ਸੁਖਵਿੰਦਰ ਨਾਲੋਂ ਅਮਰਜੀਤ ਅਮੀਰ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਅਮਰਜੀਤ ਨਵਜੋਤ ਨਾਲੋਂ ਅਮੀਰ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਹਾਂ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਸਿਮਰਨ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਲ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੁਨੀਲ ਜਾਂ ਸਿਮਰਨ, ਭਾਰਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸੁਨੀਲ",
+              "generated": "ਚਾਲੀ ਕਿਲੋ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ਸੁਨੀਲ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਚਾਲੀ ਕਿਲੋ ਦਾ ਹੈ. ਸੋਹਣ ਅਤੇ ਸੁਨੀਲ ਦਾ ਭਾਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ, ਵੱਧ ਜਾਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ.",
+              "gold": "ਵੱਧ",
+              "generated": "ਵੱਧ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-35",
+              "task": "t6_chain4_superlative",
+              "prompt": "ਅਰਜੁਨ ਨਾਲੋਂ ਗੀਤਾ ਛੋਟੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਅਮਰਜੀਤ ਵੱਡਾ ਹੈ. ਅਮਰਜੀਤ ਨਾਲੋਂ ਗਗਨਦੀਪ ਵੱਡੀ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਵੱਡਾ ਕੌਣ ਹੈ.",
+              "gold": "ਗਗਨਦੀਪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-36",
+              "task": "t1_pair_comparison",
+              "prompt": "ਗੀਤਾ ਨਾਲੋਂ ਕੁਲਦੀਪ ਅਮੀਰ ਹੈ. ਗੀਤਾ ਜਾਂ ਕੁਲਦੀਪ, ਗਰੀਬ ਕੌਣ ਹੈ.",
+              "gold": "ਗੀਤਾ",
+              "generated": "ਕਵਿਤਾ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-37",
+              "task": "t2_chain3_superlative",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਸਿਮਰਨ ਕਮਜ਼ੋਰ ਹੈ. ਸਿਮਰਨ ਨਾਲੋਂ ਅਰਜੁਨ ਕਮਜ਼ੋਰ ਹੈ. ਦੱਸੋ ਕਿ ਸਭ ਤੋਂ ਕਮਜ਼ੋਰ ਕੌਣ ਹੈ.",
+              "gold": "ਅਰਜੁਨ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-38",
+              "task": "t3_transitive_verify",
+              "prompt": "ਸੁਨੀਲ ਨਾਲੋਂ ਗੀਤਾ ਵੱਡੀ ਹੈ. ਅਰਜੁਨ ਨਾਲੋਂ ਗੀਤਾ ਛੋਟੀ ਹੈ. ਕੀ ਇਹ ਸਹੀ ਹੈ ਕਿ ਸੁਨੀਲ ਅਰਜੁਨ ਨਾਲੋਂ ਛੋਟਾ ਹੈ.",
+              "gold": "ਹਾਂ",
+              "generated": "ਅੰਜਲੀ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-39",
+              "task": "t4_numeric_comparison",
+              "prompt": "ਅਰਜੁਨ ਪੰਜਾਹ ਕਿਲੋ ਦਾ ਹੈ. ਸਰਬਜੀਤ ਵੀਹ ਕਿਲੋ ਦਾ ਹੈ. ਅਰਜੁਨ ਜਾਂ ਸਰਬਜੀਤ, ਹਲਕਾ ਕੌਣ ਹੈ.",
+              "gold": "ਸਰਬਜੀਤ",
+              "generated": "ਨਹੀਂ",
+              "parseable": true,
+              "correct": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "shortcut_baselines": {
+    "test_iid": {
+      "t1_pair_comparison": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.04,
+        "first_mention_rate": 0.4833,
+        "n_distinct_answers": 37
+      },
+      "t2_chain3_superlative": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.0433,
+        "first_mention_rate": 0.2567,
+        "n_distinct_answers": 37
+      },
+      "t3_transitive_verify": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.5167,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 600,
+        "random_baseline": 0.4094,
+        "majority_baseline": 0.0433,
+        "first_mention_rate": 0.395,
+        "n_distinct_answers": 37
+      },
+      "t5_threeway_relation": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.3533,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      }
+    },
+    "test_ood": {
+      "t1_pair_comparison": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.086,
+        "first_mention_rate": 0.5,
+        "n_distinct_answers": 17
+      },
+      "t2_chain3_superlative": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.076,
+        "first_mention_rate": 0.248,
+        "n_distinct_answers": 17
+      },
+      "t3_transitive_verify": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.51,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 500,
+        "random_baseline": 0.4087,
+        "majority_baseline": 0.08,
+        "first_mention_rate": 0.412,
+        "n_distinct_answers": 17
+      },
+      "t5_threeway_relation": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.344,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      },
+      "t6_chain4_superlative": {
+        "n": 500,
+        "random_baseline": 0.25,
+        "majority_baseline": 0.08,
+        "first_mention_rate": 0.162,
+        "n_distinct_answers": 17
+      }
+    }
+  }
+}

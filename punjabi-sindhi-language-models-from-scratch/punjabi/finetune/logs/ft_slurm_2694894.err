@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home2/swayam.goyal/individual-project-Swayamgoyal/punjabi/reasoning/generate.py", line 17, in <module>
+    from common.synth.build import DEFAULT_SIZES, build_dataset
+  File "/home2/swayam.goyal/individual-project-Swayamgoyal/common/synth/build.py", line 20, in <module>
+    import sentencepiece as spm
+ModuleNotFoundError: No module named 'sentencepiece'

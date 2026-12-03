@@ -1,0 +1,51 @@
+# Phase 1: Data Collection & Tokenizer Construction
+# ===================================================
+
+# Tokenizer
+sentencepiece>=0.2.0
+
+# HuggingFace datasets
+datasets>=2.14.0
+huggingface-hub>=0.17.0
+
+# Web scraping (manual data collection)
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=4.9.0
+
+# Text processing
+regex>=2023.0
+unicodedata2>=15.0.0
+
+# Data processing
+pandas>=2.0.0
+tqdm>=4.65.0
+xxhash>=3.3.0        # fast hashing for deduplication
+
+# Configuration
+pyyaml>=6.0
+
+# Visualization & reporting
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Utilities
+numpy>=1.24.0
+
+# ---------------------------------------------------------------------------
+# Phase 2: Model Implementation, Pretraining, and Evaluation
+# ---------------------------------------------------------------------------
+
+# Deep learning framework (local dev machine build)
+# NOTE: local Python is 3.14 - the cu121/cu124 wheel indexes have NO cp314
+# builds. Only cu126/cu128 do. If installing manually, use:
+#   pip install torch==2.10.0+cu126 --index-url https://download.pytorch.org/whl/cu126
+# The Ada HPC cluster (used for the real training runs) has its own separate
+# venv with Python 3.12 and torch 2.6.0+cu124 - see ada_run_guide.md.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.10.0+cu126
+
+# Evaluation metrics
+sacrebleu>=2.4.0        # BLEU + chrF/chrF++
+rouge-score>=0.1.2      # ROUGE-L
+nltk>=3.9.0              # rouge-score dependency

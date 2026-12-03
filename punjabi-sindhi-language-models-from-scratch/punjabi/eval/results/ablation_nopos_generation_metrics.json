@@ -1,0 +1,45 @@
+{
+  "language": "punjabi",
+  "checkpoint_step": 61000,
+  "n_examples": 200,
+  "prompt_len": 32,
+  "reference_len": 64,
+  "metrics_by_condition": {
+    "greedy": {
+      "temperature": null,
+      "bleu4": 3.1973911639519024,
+      "chrf_plus_plus": 14.300474403966865,
+      "rouge_l": 0.2452501618951574,
+      "distinct_1": 0.069921875,
+      "distinct_2": 0.19587301587301587,
+      "repetition_rate": 0.6031967213114754
+    },
+    "temp_0.5": {
+      "temperature": 0.5,
+      "bleu4": 3.6332852831888447,
+      "chrf_plus_plus": 18.080683558778585,
+      "rouge_l": 0.27142424644835095,
+      "distinct_1": 0.118984375,
+      "distinct_2": 0.39285714285714285,
+      "repetition_rate": 0.23549180327868857
+    },
+    "temp_1.0": {
+      "temperature": 1.0,
+      "bleu4": 1.8767943637130071,
+      "chrf_plus_plus": 18.111155899091653,
+      "rouge_l": 0.25608321478782886,
+      "distinct_1": 0.30296875,
+      "distinct_2": 0.7773015873015873,
+      "repetition_rate": 0.01622950819672131
+    },
+    "temp_1.5": {
+      "temperature": 1.5,
+      "bleu4": 0.11180186593044282,
+      "chrf_plus_plus": 15.242323973323757,
+      "rouge_l": 0.2239846708688943,
+      "distinct_1": 0.57765625,
+      "distinct_2": 0.9840476190476191,
+      "repetition_rate": 8.196721311470867e-05
+    }
+  }
+}

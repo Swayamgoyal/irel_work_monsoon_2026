@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-08-19T18:39:21.137201",
+  "language": "sindhi",
+  "model_type": "unigram",
+  "character_coverage": 0.9995,
+  "training_sentences": 1500000,
+  "trained_models": {
+    "16000": "sindhi/tokenizer/vocab\\sindhi_sp_16000.model",
+    "32000": "sindhi/tokenizer/vocab\\sindhi_sp_32000.model",
+    "48000": "sindhi/tokenizer/vocab\\sindhi_sp_48000.model"
+  }
+}

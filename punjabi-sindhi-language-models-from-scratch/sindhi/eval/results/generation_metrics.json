@@ -1,0 +1,45 @@
+{
+  "language": "sindhi",
+  "checkpoint_step": 60000,
+  "n_examples": 200,
+  "prompt_len": 32,
+  "reference_len": 64,
+  "metrics_by_condition": {
+    "greedy": {
+      "temperature": null,
+      "bleu4": 1.5342857351893633,
+      "chrf_plus_plus": 12.123460596391359,
+      "rouge_l": 0.0995363627106391,
+      "distinct_1": 0.06859375,
+      "distinct_2": 0.17222222222222222,
+      "repetition_rate": 0.7150000000000001
+    },
+    "temp_0.5": {
+      "temperature": 0.5,
+      "bleu4": 1.900367667723527,
+      "chrf_plus_plus": 14.879451195620735,
+      "rouge_l": 0.11582908611473285,
+      "distinct_1": 0.116328125,
+      "distinct_2": 0.3657936507936508,
+      "repetition_rate": 0.32360655737704913
+    },
+    "temp_1.0": {
+      "temperature": 1.0,
+      "bleu4": 0.8006642927832175,
+      "chrf_plus_plus": 16.724744251303353,
+      "rouge_l": 0.09421178924168404,
+      "distinct_1": 0.3165625,
+      "distinct_2": 0.8263492063492064,
+      "repetition_rate": 0.009508196721311424
+    },
+    "temp_1.5": {
+      "temperature": 1.5,
+      "bleu4": 0.13250397651046325,
+      "chrf_plus_plus": 14.472405996412588,
+      "rouge_l": 0.03407302213712475,
+      "distinct_1": 0.5975,
+      "distinct_2": 0.9936507936507937,
+      "repetition_rate": 8.196721311470867e-05
+    }
+  }
+}

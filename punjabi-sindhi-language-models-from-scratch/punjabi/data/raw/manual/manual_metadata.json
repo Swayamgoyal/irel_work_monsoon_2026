@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-08-18T18:43:17.629295",
+  "language": "punjabi",
+  "script": "gurmukhi",
+  "collection_type": "manual",
+  "total_documents": 4056044,
+  "total_characters": 532226573,
+  "total_words": 89315789,
+  "total_estimated_tokens": 123888857,
+  "sources": [
+    {
+      "source": "ajit_daily",
+      "file": "punjabi/data/raw/manual\\ajit_daily.txt",
+      "size_mb": 0.75,
+      "documents": 139,
+      "characters": 324078,
+      "words": 58716,
+      "estimated_tokens": 75437
+    },
+    {
+      "source": "ajit_news_archive_large",
+      "file": "punjabi/data/raw/manual\\ajit_news_archive_large.txt",
+      "size_mb": 78.41,
+      "documents": 282867,
+      "characters": 31778020,
+      "words": 5950208,
+      "estimated_tokens": 7397118
+    },
+    {
+      "source": "jagbani",
+      "file": "punjabi/data/raw/manual\\jagbani.txt",
+      "size_mb": 0.01,
+      "documents": 15,
+      "characters": 4963,
+      "words": 928,
+      "estimated_tokens": 1155
+    },
+    {
+      "source": "manual_stories",
+      "file": "punjabi/data/raw/manual\\manual_stories.txt",
+      "size_mb": 0.69,
+      "documents": 1208,
+      "characters": 284553,
+      "words": 59604,
+      "estimated_tokens": 66236
+    },
+    {
+      "source": "punjabi_author_prose_treatises",
+      "file": "punjabi/data/raw/manual\\punjabi_author_prose_treatises.txt",
+      "size_mb": 4.37,
+      "documents": 38648,
+      "characters": 1750068,
+      "words": 360184,
+      "estimated_tokens": 407371
+    },
+    {
+      "source": "punjabi_classical_epics_and_poetry",
+      "file": "punjabi/data/raw/manual\\punjabi_classical_epics_and_poetry.txt",
+      "size_mb": 0.43,
+      "documents": 4164,
+      "characters": 170546,
+      "words": 36528,
+      "estimated_tokens": 39698
+    },
+    {
+      "source": "punjabi_darpan_prose_books",
+      "file": "punjabi/data/raw/manual\\punjabi_darpan_prose_books.txt",
+      "size_mb": 26.49,
+      "documents": 85585,
+      "characters": 11025985,
+      "words": 2356247,
+      "estimated_tokens": 2566570
+    },
+    {
+      "source": "punjabi_folklore_and_children",
+      "file": "punjabi/data/raw/manual\\punjabi_folklore_and_children.txt",
+      "size_mb": 4.33,
+      "documents": 15698,
+      "characters": 1764151,
+      "words": 375590,
+      "estimated_tokens": 410649
+    },
+    {
+      "source": "punjabi_kavita_main",
+      "file": "punjabi/data/raw/manual\\punjabi_kavita_main.txt",
+      "size_mb": 12.87,
+      "documents": 118356,
+      "characters": 5191299,
+      "words": 1085471,
+      "estimated_tokens": 1208402
+    },
+    {
+      "source": "punjabi_kavita_stories",
+      "file": "punjabi/data/raw/manual\\punjabi_kavita_stories.txt",
+      "size_mb": 8.99,
+      "documents": 22619,
+      "characters": 3677158,
+      "words": 768676,
+      "estimated_tokens": 855949
+    },
+    {
+      "source": "punjabi_literature_massive",
+      "file": "punjabi/data/raw/manual\\punjabi_literature_massive.txt",
+      "size_mb": 44.09,
+      "documents": 399109,
+      "characters": 17633960,
+      "words": 3709228,
+      "estimated_tokens": 4104739
+    },
+    {
+      "source": "punjabi_novels_and_stories_full",
+      "file": "punjabi/data/raw/manual\\punjabi_novels_and_stories_full.txt",
+      "size_mb": 64.79,
+      "documents": 192981,
+      "characters": 26440398,
+      "words": 5555146,
+      "estimated_tokens": 6154655
+    },
+    {
+      "source": "punjabi_tribune",
+      "file": "punjabi/data/raw/manual\\punjabi_tribune.txt",
+      "size_mb": 0.01,
+      "documents": 55,
+      "characters": 5541,
+      "words": 1033,
+      "estimated_tokens": 1289
+    },
+    {
+      "source": "wikimedia_full_articles",
+      "file": "punjabi/data/raw/manual\\wikimedia_full_articles.txt",
+      "size_mb": 262.96,
+      "documents": 771006,
+      "characters": 135529675,
+      "words": 20952355,
+      "estimated_tokens": 31547875
+    },
+    {
+      "source": "wikimedia_meta_current_full",
+      "file": "punjabi/data/raw/manual\\wikimedia_meta_current_full.txt",
+      "size_mb": 278.36,
+      "documents": 925830,
+      "characters": 145442196,
+      "words": 22388720,
+      "estimated_tokens": 33855259
+    },
+    {
+      "source": "wikipedia_manual",
+      "file": "punjabi/data/raw/manual\\wikipedia_manual.txt",
+      "size_mb": 3.18,
+      "documents": 500,
+      "characters": 1342546,
+      "words": 255979,
+      "estimated_tokens": 312510
+    },
+    {
+      "source": "wikisource_extra_books",
+      "file": "punjabi/data/raw/manual\\wikisource_extra_books.txt",
+      "size_mb": 151.86,
+      "documents": 584110,
+      "characters": 71122852,
+      "words": 12391243,
+      "estimated_tokens": 16555598
+    },
+    {
+      "source": "wikisource_full_books",
+      "file": "punjabi/data/raw/manual\\wikisource_full_books.txt",
+      "size_mb": 149.81,
+      "documents": 544298,
+      "characters": 70153598,
+      "words": 12212866,
+      "estimated_tokens": 16329980
+    },
+    {
+      "source": "wiktionary_punjabi_dictionary",
+      "file": "punjabi/data/raw/manual\\wiktionary_punjabi_dictionary.txt",
+      "size_mb": 14.75,
+      "documents": 68856,
+      "characters": 8584986,
+      "words": 797067,
+      "estimated_tokens": 1998367
+    }
+  ]
+}

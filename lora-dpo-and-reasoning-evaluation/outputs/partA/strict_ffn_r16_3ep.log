@@ -1,0 +1,9 @@
+2026-11-12 16:08:40,145 [INFO] encoded 30,000 examples -> (30000, 127); 13.3% of target positions supervised
+2026-11-12 16:09:58,781 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [strict r16 3ep] epoch 1: loss 0.4222  val acc 0.0280
+2026-11-12 16:11:32,635 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [strict r16 3ep] epoch 2: loss 0.4319  val acc 0.0260
+2026-11-12 16:13:05,540 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [strict r16 3ep] epoch 3: loss 0.3634  val acc 0.0600
+2026-11-12 16:13:22,393 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+STRICT r16 3ep: acc 0.06 parseable 0.064

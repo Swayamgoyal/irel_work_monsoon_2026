@@ -1,0 +1,1657 @@
+{
+  "language": "sindhi",
+  "model_designation": "L",
+  "checkpoints": {
+    "pretrained": "/home2/swayam.goyal/lma_data/sindhi/checkpoints/best.pt",
+    "finetuned": "/home2/swayam.goyal/lma_data/sindhi/finetuned/best.pt"
+  },
+  "results": {
+    "pretrained": {
+      "test_iid": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.393,
+          "by_task": {
+            "t1_pair_comparison": 0.5083,
+            "t2_chain3_superlative": 0.2433,
+            "t3_transitive_verify": 0.4767,
+            "t4_numeric_comparison": 0.415,
+            "t5_threeway_relation": 0.3217
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.0,
+          "parseable_rate": 0.0,
+          "by_task": {
+            "t1_pair_comparison": 0.0,
+            "t2_chain3_superlative": 0.0,
+            "t3_transitive_verify": 0.0,
+            "t4_numeric_comparison": 0.0,
+            "t5_threeway_relation": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_iid-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "حميده جو وزن نسرين ڪان وڌيڪ آهي. حميده ۽ نسرين مان هلڪو ڪير آهي؟",
+              "gold": "نسرين",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "نديم ياسمين ڪان ڳرو آهي. نسرين جو وزن نديم ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ياسمين",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "نصرت جي عمر خديجه ڪان وڌيڪ آهي. نصرت نازيه ڪان ننڍي آهي. ڇا خديجه نازيه ڪان ننڍي آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "اسلم جو وزن ٽيهه ڪلو آهي. نصرت جو وزن چاليهه ڪلو آهي. مجيد جو وزن ڏهه ڪلو آهي. سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "نصرت",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "فياض جو وزن ٽيهه ڪلو آهي. ڪريم جو وزن ٽيهه ڪلو آهي. ڪريم جو وزن فياض جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-5",
+              "task": "t1_pair_comparison",
+              "prompt": "اياز ناصر ڪان ڳرو آهي. اياز ۽ ناصر مان هلڪو ڪير آهي؟",
+              "gold": "ناصر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-6",
+              "task": "t2_chain3_superlative",
+              "prompt": "سميره جو وزن حميده ڪان وڌيڪ آهي. حميده خديجه ڪان ڳري آهي. انهن مان سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "سميره",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-7",
+              "task": "t3_transitive_verify",
+              "prompt": "شبانه جي عمر ذوالفقار ڪان وڌيڪ آهي. عبدالله جي عمر شبانه ڪان وڌيڪ آهي. ڇا عبدالله ذوالفقار ڪان وڏو آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-8",
+              "task": "t4_numeric_comparison",
+              "prompt": "اياز جو وزن پنجاهه ڪلو آهي. ارشد جو وزن پندرهن ڪلو آهي. ارشد ۽ اياز مان ڳرو ڪير آهي؟",
+              "gold": "اياز",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-9",
+              "task": "t5_threeway_relation",
+              "prompt": "ڪريم جي عمر ٽيهه سال آهي. ارشد جي عمر ٽيهه سال آهي. ڪريم جي عمر ارشد جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-10",
+              "task": "t1_pair_comparison",
+              "prompt": "حميده جو وزن امير ڪان وڌيڪ آهي. امير ۽ حميده مان هلڪو ڪير آهي؟",
+              "gold": "امير",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-11",
+              "task": "t2_chain3_superlative",
+              "prompt": "ذوالفقار مريم ڪان وڏو آهي. رشيد وسيم ڪان غريب آهي. رشيد ڪريم ڪان امير آهي. سڀ ڪان غريب ڪير آهي؟",
+              "gold": "ڪريم",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-12",
+              "task": "t3_transitive_verify",
+              "prompt": "ياسمين جي دولت ناصر ڪان وڌيڪ آهي. ياسمين مجيد ڪان غريب آهي. ڇا ناصر مجيد ڪان غريب آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-13",
+              "task": "t4_numeric_comparison",
+              "prompt": "غلام جو وزن ڏهه ڪلو آهي. فاطمه جو وزن ٽيهه ڪلو آهي. غلام ۽ فاطمه مان ڳرو ڪير آهي؟",
+              "gold": "فاطمه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-14",
+              "task": "t5_threeway_relation",
+              "prompt": "نصرت جو وزن ٽيهه ڪلو آهي. فياض جو وزن ڏهه ڪلو آهي. نصرت جو وزن فياض جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-15",
+              "task": "t1_pair_comparison",
+              "prompt": "زبيده جو وزن حميده ڪان وڌيڪ آهي. حميده ۽ زبيده مان ڳرو ڪير آهي؟",
+              "gold": "زبيده",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-16",
+              "task": "t2_chain3_superlative",
+              "prompt": "مريم نازيه ڪان ڳري آهي. رحيم ياسمين ڪان امير آهي. نازيه جو وزن شميم ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "شميم",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-17",
+              "task": "t3_transitive_verify",
+              "prompt": "طارق جي دولت نديم ڪان وڌيڪ آهي. غلام جي دولت طارق ڪان وڌيڪ آهي. ڇا نديم غلام ڪان امير آهي؟",
+              "gold": "نه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-18",
+              "task": "t4_numeric_comparison",
+              "prompt": "غلام جي عمر ڏهه سال آهي. نازيه جي عمر پنجاهه سال آهي. شبانه جي عمر چاليهه سال آهي. سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "غلام",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-19",
+              "task": "t5_threeway_relation",
+              "prompt": "شميم جو وزن چاليهه ڪلو آهي. امير جو وزن چاليهه ڪلو آهي. امير جو وزن شميم جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-20",
+              "task": "t1_pair_comparison",
+              "prompt": "طارق جو وزن مجيد ڪان وڌيڪ آهي. مجيد ۽ طارق مان هلڪو ڪير آهي؟",
+              "gold": "مجيد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-21",
+              "task": "t2_chain3_superlative",
+              "prompt": "نسرين ارشد ڪان ڳري آهي. زبيده نازيه ڪان ننڍي آهي. شميم جو وزن نسرين ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ارشد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-22",
+              "task": "t3_transitive_verify",
+              "prompt": "ذوالفقار نديم ڪان وڏو آهي. نديم جي عمر رشيد ڪان وڌيڪ آهي. ڇا رشيد ذوالفقار ڪان ننڍو آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-23",
+              "task": "t4_numeric_comparison",
+              "prompt": "ارشد جو وزن چاليهه ڪلو آهي. اياز جو وزن ٽيهه ڪلو آهي. اياز ۽ ارشد مان هلڪو ڪير آهي؟",
+              "gold": "اياز",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-24",
+              "task": "t5_threeway_relation",
+              "prompt": "وسيم جي عمر ڏهه سال آهي. رشيد جي عمر ڏهه سال آهي. رشيد جي عمر وسيم جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-25",
+              "task": "t1_pair_comparison",
+              "prompt": "نصرت عبدالله ڪان غريب آهي. عبدالله ۽ نصرت مان امير ڪير آهي؟",
+              "gold": "عبدالله",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-26",
+              "task": "t2_chain3_superlative",
+              "prompt": "سميره ناصر ڪان ڳري آهي. نديم جو وزن سميره ڪان وڌيڪ آهي. انهن مان سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ناصر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-27",
+              "task": "t3_transitive_verify",
+              "prompt": "سميره جي عمر نسرين ڪان وڌيڪ آهي. سميره مريم ڪان ننڍي آهي. ڇا نسرين مريم ڪان ننڍي آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-28",
+              "task": "t4_numeric_comparison",
+              "prompt": "ارشد جي عمر ٽيهه سال آهي. مريم جي عمر چاليهه سال آهي. امير جي عمر پندرهن سال آهي. انهن مان سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "امير",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-29",
+              "task": "t5_threeway_relation",
+              "prompt": "اسلم جو وزن چاليهه ڪلو آهي. زبيده جو وزن چاليهه ڪلو آهي. اسلم جو وزن زبيده جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "حامد جو وزن اياز ڪان وڌيڪ آهي. اياز ۽ حامد مان ڳرو ڪير آهي؟",
+              "gold": "حامد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "شميم جو وزن وسيم ڪان وڌيڪ آهي. شميم ارشد ڪان هلڪي آهي. انهن مان سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "وسيم",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "شميم جي دولت طارق ڪان وڌيڪ آهي. ارشد جي دولت شميم ڪان وڌيڪ آهي. ڇا طارق ارشد ڪان غريب آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "عائشه جو وزن ويهه ڪلو آهي. اسلم جو وزن چاليهه ڪلو آهي. ارشد جو وزن پندرهن ڪلو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ارشد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ذوالفقار جي عمر پندرهن سال آهي. غلام جي عمر چاليهه سال آهي. ذوالفقار جي عمر غلام جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-35",
+              "task": "t1_pair_comparison",
+              "prompt": "شبانه نصرت ڪان هلڪي آهي. شبانه ۽ نصرت مان هلڪو ڪير آهي؟",
+              "gold": "شبانه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-36",
+              "task": "t2_chain3_superlative",
+              "prompt": "مريم جو وزن فياض ڪان وڌيڪ آهي. رشيد ڪريم ڪان ننڍو آهي. طارق مريم ڪان ڳرو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "فياض",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-37",
+              "task": "t3_transitive_verify",
+              "prompt": "وسيم فياض ڪان وڏو آهي. فياض جي عمر طارق ڪان وڌيڪ آهي. ڇا وسيم طارق ڪان وڏو آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-38",
+              "task": "t4_numeric_comparison",
+              "prompt": "ڪريم جو وزن ٽيهه ڪلو آهي. فاطمه جو وزن ڏهه ڪلو آهي. رشيد جو وزن پندرهن ڪلو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "فاطمه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-39",
+              "task": "t5_threeway_relation",
+              "prompt": "زبيده جو وزن ڏهه ڪلو آهي. عائشه جو وزن پنجاهه ڪلو آهي. زبيده جو وزن عائشه جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test_ood": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.3633,
+          "by_task": {
+            "t1_pair_comparison": 0.538,
+            "t2_chain3_superlative": 0.274,
+            "t3_transitive_verify": 0.498,
+            "t4_numeric_comparison": 0.422,
+            "t5_threeway_relation": 0.296,
+            "t6_chain4_superlative": 0.152
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.0,
+          "parseable_rate": 0.0,
+          "by_task": {
+            "t1_pair_comparison": 0.0,
+            "t2_chain3_superlative": 0.0,
+            "t3_transitive_verify": 0.0,
+            "t4_numeric_comparison": 0.0,
+            "t5_threeway_relation": 0.0,
+            "t6_chain4_superlative": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_ood-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان سلطان ڳرو آهي. نواز يا سلطان، ڳرو ڪير آهي؟",
+              "gold": "سلطان",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "سلطان ڪان رابعه غريب آهي. شاهده ڪان سلطان غريب آهي. ٻڌايو ته سڀ ڪان غريب ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "اڪبر ڪان الطاف طاقتور آهي. الطاف ڪان رخسانه طاقتور آهي. ڇا اهو صحيح آهي ته رخسانه اڪبر ڪان طاقتور آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "اڪبر چاليهه ڪلو جو آهي. نواز پندرهن ڪلو جو آهي. محمد ٽيهه ڪلو جو آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "اڪبر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "رخسانه ويهه ڪلو جو آهي. نواز چاليهه ڪلو جو آهي. رخسانه ۽ نواز جو وزن ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-5",
+              "task": "t6_chain4_superlative",
+              "prompt": "شاهده ڪان اڪبر ڳرو آهي. بينظير ڪان شاهده ڳري آهي. اڪبر ڪان منظور ڳرو آهي. ٻڌايو ته سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-6",
+              "task": "t1_pair_comparison",
+              "prompt": "ثمينه ڪان نواز طاقتور آهي. ثمينه يا نواز، ڪمزور ڪير آهي؟",
+              "gold": "ثمينه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-7",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان ثمينه هلڪي آهي. نواز ڪان ثمينه ڳري آهي. ٻڌايو ته سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-8",
+              "task": "t3_transitive_verify",
+              "prompt": "الطاف ڪان سلطان هلڪو آهي. الطاف ڪان شاهده ڳري آهي. ڇا اهو صحيح آهي ته شاهده سلطان ڪان هلڪي آهي؟",
+              "gold": "نه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-9",
+              "task": "t4_numeric_comparison",
+              "prompt": "محمد ڏهه ڪلو جو آهي. رخسانه پنجاهه ڪلو جو آهي. منظور ويهه ڪلو جو آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "رخسانه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-10",
+              "task": "t5_threeway_relation",
+              "prompt": "اڪبر ٽيهه سال جو آهي. احمد ٽيهه سال جو آهي. احمد ۽ اڪبر جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-11",
+              "task": "t6_chain4_superlative",
+              "prompt": "انور ڪان احمد امير آهي. سلطان ڪان منظور امير آهي. سلطان ڪان احمد غريب آهي. ٻڌايو ته سڀ ڪان غريب ڪير آهي؟",
+              "gold": "انور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-12",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان محمد طاقتور آهي. نواز يا محمد، ڪمزور ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-13",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان رخسانه طاقتور آهي. رابعه ڪان نواز امير آهي. اڪبر ڪان رخسانه ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "اڪبر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-14",
+              "task": "t3_transitive_verify",
+              "prompt": "نواز ڪان محمد غريب آهي. رخسانه ڪان نواز غريب آهي. ڇا اهو صحيح آهي ته رخسانه محمد ڪان غريب آهي؟",
+              "gold": "نه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-15",
+              "task": "t4_numeric_comparison",
+              "prompt": "رابعه پنجاهه ڪلو جو آهي. انور ويهه ڪلو جو آهي. انور يا رابعه، هلڪو ڪير آهي؟",
+              "gold": "انور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-16",
+              "task": "t5_threeway_relation",
+              "prompt": "انور ويهه سال جو آهي. زرينه چاليهه سال جو آهي. زرينه ۽ انور جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-17",
+              "task": "t6_chain4_superlative",
+              "prompt": "محمد ڪان بينظير طاقتور آهي. منظور ڪان محمد طاقتور آهي. منظور ڪان شاهده ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-18",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان شاهده وڏي آهي. شاهده يا نواز، ننڍو ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-19",
+              "task": "t2_chain3_superlative",
+              "prompt": "منظور ڪان انور ڪمزور آهي. الطاف ڪان محمد امير آهي. منظور ڪان رابعه طاقتور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-20",
+              "task": "t3_transitive_verify",
+              "prompt": "ثمينه ڪان بينظير وڏي آهي. بينظير ڪان منظور وڏو آهي. ڇا اهو صحيح آهي ته ثمينه منظور ڪان وڏي آهي؟",
+              "gold": "نه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-21",
+              "task": "t4_numeric_comparison",
+              "prompt": "شاهده ويهه سال جو آهي. اڪبر پنجاهه سال جو آهي. رخسانه ٽيهه سال جو آهي. ٻڌايو ته سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "شاهده",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-22",
+              "task": "t5_threeway_relation",
+              "prompt": "نواز چاليهه سال جو آهي. زرينه چاليهه سال جو آهي. زرينه ۽ نواز جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-23",
+              "task": "t6_chain4_superlative",
+              "prompt": "ثمينه ڪان بينظير طاقتور آهي. محمد ڪان انور ننڍو آهي. انور ڪان زرينه ننڍي آهي. محمد ڪان نواز وڏو آهي. ٻڌايو ته سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "زرينه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-24",
+              "task": "t1_pair_comparison",
+              "prompt": "احمد ڪان منظور غريب آهي. منظور يا احمد، امير ڪير آهي؟",
+              "gold": "احمد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-25",
+              "task": "t2_chain3_superlative",
+              "prompt": "نواز ڪان سلطان ڪمزور آهي. انور ڪان نواز ڪمزور آهي. ٻڌايو ته سڀ ڪان ڪمزور ڪير آهي؟",
+              "gold": "سلطان",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-26",
+              "task": "t3_transitive_verify",
+              "prompt": "رابعه ڪان انور امير آهي. منظور ڪان رابعه امير آهي. ڇا اهو صحيح آهي ته انور منظور ڪان امير آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-27",
+              "task": "t4_numeric_comparison",
+              "prompt": "محمد چاليهه سال جو آهي. منظور ٽيهه سال جو آهي. الطاف پندرهن سال جو آهي. ٻڌايو ته سڀ ڪان وڏو ڪير آهي؟",
+              "gold": "محمد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-28",
+              "task": "t5_threeway_relation",
+              "prompt": "اڪبر چاليهه سال جو آهي. نواز ڏهه سال جو آهي. نواز ۽ اڪبر جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-29",
+              "task": "t6_chain4_superlative",
+              "prompt": "رابعه ڪان زرينه امير آهي. زرينه ڪان شاهده امير آهي. شاهده ڪان بينظير امير آهي. منظور ڪان ثمينه هلڪي آهي. ٻڌايو ته سڀ ڪان امير ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "رابعه ڪان احمد ڳرو آهي. احمد يا رابعه، ڳرو ڪير آهي؟",
+              "gold": "احمد",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان رخسانه ڳري آهي. ثمينه ڪان رخسانه هلڪي آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "ثمينه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "رابعه ڪان رخسانه امير آهي. الطاف ڪان رابعه امير آهي. ڇا اهو صحيح آهي ته رخسانه الطاف ڪان امير آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "الطاف چاليهه سال جو آهي. انور ويهه سال جو آهي. الطاف يا انور، ننڍو ڪير آهي؟",
+              "gold": "انور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ثمينه پنجاهه ڪلو جو آهي. محمد ويهه ڪلو جو آهي. ثمينه ۽ محمد جو وزن ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-35",
+              "task": "t6_chain4_superlative",
+              "prompt": "ثمينه ڪان نواز امير آهي. ثمينه ڪان الطاف غريب آهي. شاهده ڪان نواز غريب آهي. ٻڌايو ته سڀ ڪان امير ڪير آهي؟",
+              "gold": "شاهده",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-36",
+              "task": "t1_pair_comparison",
+              "prompt": "انور ڪان بينظير طاقتور آهي. بينظير يا انور، ڪمزور ڪير آهي؟",
+              "gold": "انور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-37",
+              "task": "t2_chain3_superlative",
+              "prompt": "رابعه ڪان شاهده ڪمزور آهي. شاهده ڪان الطاف ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-38",
+              "task": "t3_transitive_verify",
+              "prompt": "سلطان ڪان احمد غريب آهي. احمد ڪان ثمينه غريب آهي. ڇا اهو صحيح آهي ته سلطان ثمينه ڪان غريب آهي؟",
+              "gold": "نه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-39",
+              "task": "t4_numeric_comparison",
+              "prompt": "ثمينه ڏهه ڪلو جو آهي. منظور چاليهه ڪلو جو آهي. منظور يا ثمينه، ڳرو ڪير آهي؟",
+              "gold": "منظور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            }
+          ]
+        }
+      }
+    },
+    "finetuned": {
+      "test_iid": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.465,
+          "by_task": {
+            "t1_pair_comparison": 0.4733,
+            "t2_chain3_superlative": 0.4633,
+            "t3_transitive_verify": 0.5333,
+            "t4_numeric_comparison": 0.5017,
+            "t5_threeway_relation": 0.3533
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.874,
+          "parseable_rate": 1.0,
+          "by_task": {
+            "t1_pair_comparison": 1.0,
+            "t2_chain3_superlative": 0.86,
+            "t3_transitive_verify": 0.51,
+            "t4_numeric_comparison": 1.0,
+            "t5_threeway_relation": 1.0
+          },
+          "samples": [
+            {
+              "uid": "test_iid-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "حميده جو وزن نسرين ڪان وڌيڪ آهي. حميده ۽ نسرين مان هلڪو ڪير آهي؟",
+              "gold": "نسرين",
+              "generated": "نسرين",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "نديم ياسمين ڪان ڳرو آهي. نسرين جو وزن نديم ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ياسمين",
+              "generated": "ياسمين",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "نصرت جي عمر خديجه ڪان وڌيڪ آهي. نصرت نازيه ڪان ننڍي آهي. ڇا خديجه نازيه ڪان ننڍي آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "اسلم جو وزن ٽيهه ڪلو آهي. نصرت جو وزن چاليهه ڪلو آهي. مجيد جو وزن ڏهه ڪلو آهي. سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "نصرت",
+              "generated": "نصرت",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "فياض جو وزن ٽيهه ڪلو آهي. ڪريم جو وزن ٽيهه ڪلو آهي. ڪريم جو وزن فياض جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-5",
+              "task": "t1_pair_comparison",
+              "prompt": "اياز ناصر ڪان ڳرو آهي. اياز ۽ ناصر مان هلڪو ڪير آهي؟",
+              "gold": "ناصر",
+              "generated": "ناصر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-6",
+              "task": "t2_chain3_superlative",
+              "prompt": "سميره جو وزن حميده ڪان وڌيڪ آهي. حميده خديجه ڪان ڳري آهي. انهن مان سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "سميره",
+              "generated": "سميره",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-7",
+              "task": "t3_transitive_verify",
+              "prompt": "شبانه جي عمر ذوالفقار ڪان وڌيڪ آهي. عبدالله جي عمر شبانه ڪان وڌيڪ آهي. ڇا عبدالله ذوالفقار ڪان وڏو آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-8",
+              "task": "t4_numeric_comparison",
+              "prompt": "اياز جو وزن پنجاهه ڪلو آهي. ارشد جو وزن پندرهن ڪلو آهي. ارشد ۽ اياز مان ڳرو ڪير آهي؟",
+              "gold": "اياز",
+              "generated": "اياز",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-9",
+              "task": "t5_threeway_relation",
+              "prompt": "ڪريم جي عمر ٽيهه سال آهي. ارشد جي عمر ٽيهه سال آهي. ڪريم جي عمر ارشد جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-10",
+              "task": "t1_pair_comparison",
+              "prompt": "حميده جو وزن امير ڪان وڌيڪ آهي. امير ۽ حميده مان هلڪو ڪير آهي؟",
+              "gold": "امير",
+              "generated": "امير",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-11",
+              "task": "t2_chain3_superlative",
+              "prompt": "ذوالفقار مريم ڪان وڏو آهي. رشيد وسيم ڪان غريب آهي. رشيد ڪريم ڪان امير آهي. سڀ ڪان غريب ڪير آهي؟",
+              "gold": "ڪريم",
+              "generated": "ڪريم",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-12",
+              "task": "t3_transitive_verify",
+              "prompt": "ياسمين جي دولت ناصر ڪان وڌيڪ آهي. ياسمين مجيد ڪان غريب آهي. ڇا ناصر مجيد ڪان غريب آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-13",
+              "task": "t4_numeric_comparison",
+              "prompt": "غلام جو وزن ڏهه ڪلو آهي. فاطمه جو وزن ٽيهه ڪلو آهي. غلام ۽ فاطمه مان ڳرو ڪير آهي؟",
+              "gold": "فاطمه",
+              "generated": "فاطمه",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-14",
+              "task": "t5_threeway_relation",
+              "prompt": "نصرت جو وزن ٽيهه ڪلو آهي. فياض جو وزن ڏهه ڪلو آهي. نصرت جو وزن فياض جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "وڌيڪ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-15",
+              "task": "t1_pair_comparison",
+              "prompt": "زبيده جو وزن حميده ڪان وڌيڪ آهي. حميده ۽ زبيده مان ڳرو ڪير آهي؟",
+              "gold": "زبيده",
+              "generated": "زبيده",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-16",
+              "task": "t2_chain3_superlative",
+              "prompt": "مريم نازيه ڪان ڳري آهي. رحيم ياسمين ڪان امير آهي. نازيه جو وزن شميم ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "شميم",
+              "generated": "نازيه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-17",
+              "task": "t3_transitive_verify",
+              "prompt": "طارق جي دولت نديم ڪان وڌيڪ آهي. غلام جي دولت طارق ڪان وڌيڪ آهي. ڇا نديم غلام ڪان امير آهي؟",
+              "gold": "نه",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-18",
+              "task": "t4_numeric_comparison",
+              "prompt": "غلام جي عمر ڏهه سال آهي. نازيه جي عمر پنجاهه سال آهي. شبانه جي عمر چاليهه سال آهي. سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "غلام",
+              "generated": "غلام",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-19",
+              "task": "t5_threeway_relation",
+              "prompt": "شميم جو وزن چاليهه ڪلو آهي. امير جو وزن چاليهه ڪلو آهي. امير جو وزن شميم جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-20",
+              "task": "t1_pair_comparison",
+              "prompt": "طارق جو وزن مجيد ڪان وڌيڪ آهي. مجيد ۽ طارق مان هلڪو ڪير آهي؟",
+              "gold": "مجيد",
+              "generated": "مجيد",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-21",
+              "task": "t2_chain3_superlative",
+              "prompt": "نسرين ارشد ڪان ڳري آهي. زبيده نازيه ڪان ننڍي آهي. شميم جو وزن نسرين ڪان وڌيڪ آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ارشد",
+              "generated": "ارشد",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-22",
+              "task": "t3_transitive_verify",
+              "prompt": "ذوالفقار نديم ڪان وڏو آهي. نديم جي عمر رشيد ڪان وڌيڪ آهي. ڇا رشيد ذوالفقار ڪان ننڍو آهي؟",
+              "gold": "ها",
+              "generated": "نه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-23",
+              "task": "t4_numeric_comparison",
+              "prompt": "ارشد جو وزن چاليهه ڪلو آهي. اياز جو وزن ٽيهه ڪلو آهي. اياز ۽ ارشد مان هلڪو ڪير آهي؟",
+              "gold": "اياز",
+              "generated": "اياز",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-24",
+              "task": "t5_threeway_relation",
+              "prompt": "وسيم جي عمر ڏهه سال آهي. رشيد جي عمر ڏهه سال آهي. رشيد جي عمر وسيم جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-25",
+              "task": "t1_pair_comparison",
+              "prompt": "نصرت عبدالله ڪان غريب آهي. عبدالله ۽ نصرت مان امير ڪير آهي؟",
+              "gold": "عبدالله",
+              "generated": "عبدالله",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-26",
+              "task": "t2_chain3_superlative",
+              "prompt": "سميره ناصر ڪان ڳري آهي. نديم جو وزن سميره ڪان وڌيڪ آهي. انهن مان سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ناصر",
+              "generated": "ناصر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-27",
+              "task": "t3_transitive_verify",
+              "prompt": "سميره جي عمر نسرين ڪان وڌيڪ آهي. سميره مريم ڪان ننڍي آهي. ڇا نسرين مريم ڪان ننڍي آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-28",
+              "task": "t4_numeric_comparison",
+              "prompt": "ارشد جي عمر ٽيهه سال آهي. مريم جي عمر چاليهه سال آهي. امير جي عمر پندرهن سال آهي. انهن مان سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "امير",
+              "generated": "امير",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-29",
+              "task": "t5_threeway_relation",
+              "prompt": "اسلم جو وزن چاليهه ڪلو آهي. زبيده جو وزن چاليهه ڪلو آهي. اسلم جو وزن زبيده جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "حامد جو وزن اياز ڪان وڌيڪ آهي. اياز ۽ حامد مان ڳرو ڪير آهي؟",
+              "gold": "حامد",
+              "generated": "حامد",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "شميم جو وزن وسيم ڪان وڌيڪ آهي. شميم ارشد ڪان هلڪي آهي. انهن مان سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "وسيم",
+              "generated": "وسيم",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "شميم جي دولت طارق ڪان وڌيڪ آهي. ارشد جي دولت شميم ڪان وڌيڪ آهي. ڇا طارق ارشد ڪان غريب آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "عائشه جو وزن ويهه ڪلو آهي. اسلم جو وزن چاليهه ڪلو آهي. ارشد جو وزن پندرهن ڪلو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "ارشد",
+              "generated": "ارشد",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ذوالفقار جي عمر پندرهن سال آهي. غلام جي عمر چاليهه سال آهي. ذوالفقار جي عمر غلام جي عمر ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "گهٽ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t1_pair_comparison-35",
+              "task": "t1_pair_comparison",
+              "prompt": "شبانه نصرت ڪان هلڪي آهي. شبانه ۽ نصرت مان هلڪو ڪير آهي؟",
+              "gold": "شبانه",
+              "generated": "شبانه",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t2_chain3_superlative-36",
+              "task": "t2_chain3_superlative",
+              "prompt": "مريم جو وزن فياض ڪان وڌيڪ آهي. رشيد ڪريم ڪان ننڍو آهي. طارق مريم ڪان ڳرو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "فياض",
+              "generated": "فياض",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t3_transitive_verify-37",
+              "task": "t3_transitive_verify",
+              "prompt": "وسيم فياض ڪان وڏو آهي. فياض جي عمر طارق ڪان وڌيڪ آهي. ڇا وسيم طارق ڪان وڏو آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t4_numeric_comparison-38",
+              "task": "t4_numeric_comparison",
+              "prompt": "ڪريم جو وزن ٽيهه ڪلو آهي. فاطمه جو وزن ڏهه ڪلو آهي. رشيد جو وزن پندرهن ڪلو آهي. سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "فاطمه",
+              "generated": "فاطمه",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_iid-t5_threeway_relation-39",
+              "task": "t5_threeway_relation",
+              "prompt": "زبيده جو وزن ڏهه ڪلو آهي. عائشه جو وزن پنجاهه ڪلو آهي. زبيده جو وزن عائشه جو وزن ڪان وڌيڪ آهي يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "گهٽ",
+              "parseable": true,
+              "correct": true
+            }
+          ]
+        }
+      },
+      "test_ood": {
+        "constrained_rank": {
+          "metric": "constrained_rank_accuracy",
+          "n": 3000,
+          "accuracy": 0.383,
+          "by_task": {
+            "t1_pair_comparison": 0.466,
+            "t2_chain3_superlative": 0.28,
+            "t3_transitive_verify": 0.524,
+            "t4_numeric_comparison": 0.44,
+            "t5_threeway_relation": 0.37,
+            "t6_chain4_superlative": 0.218
+          }
+        },
+        "free_generation": {
+          "metric": "free_generation_exact_match",
+          "n": 500,
+          "accuracy": 0.122,
+          "parseable_rate": 0.85,
+          "by_task": {
+            "t1_pair_comparison": 0.0,
+            "t2_chain3_superlative": 0.0119,
+            "t3_transitive_verify": 0.3133,
+            "t4_numeric_comparison": 0.0843,
+            "t5_threeway_relation": 0.3253,
+            "t6_chain4_superlative": 0.0
+          },
+          "samples": [
+            {
+              "uid": "test_ood-t1_pair_comparison-0",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان سلطان ڳرو آهي. نواز يا سلطان، ڳرو ڪير آهي؟",
+              "gold": "سلطان",
+              "generated": "ذوالفقار",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-1",
+              "task": "t2_chain3_superlative",
+              "prompt": "سلطان ڪان رابعه غريب آهي. شاهده ڪان سلطان غريب آهي. ٻڌايو ته سڀ ڪان غريب ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "راء",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-2",
+              "task": "t3_transitive_verify",
+              "prompt": "اڪبر ڪان الطاف طاقتور آهي. الطاف ڪان رخسانه طاقتور آهي. ڇا اهو صحيح آهي ته رخسانه اڪبر ڪان طاقتور آهي؟",
+              "gold": "ها",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-3",
+              "task": "t4_numeric_comparison",
+              "prompt": "اڪبر چاليهه ڪلو جو آهي. نواز پندرهن ڪلو جو آهي. محمد ٽيهه ڪلو جو آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "اڪبر",
+              "generated": "ذوالفقار",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-4",
+              "task": "t5_threeway_relation",
+              "prompt": "رخسانه ويهه ڪلو جو آهي. نواز چاليهه ڪلو جو آهي. رخسانه ۽ نواز جو وزن ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-5",
+              "task": "t6_chain4_superlative",
+              "prompt": "شاهده ڪان اڪبر ڳرو آهي. بينظير ڪان شاهده ڳري آهي. اڪبر ڪان منظور ڳرو آهي. ٻڌايو ته سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "نه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-6",
+              "task": "t1_pair_comparison",
+              "prompt": "ثمينه ڪان نواز طاقتور آهي. ثمينه يا نواز، ڪمزور ڪير آهي؟",
+              "gold": "ثمينه",
+              "generated": "ه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-7",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان ثمينه هلڪي آهي. نواز ڪان ثمينه ڳري آهي. ٻڌايو ته سڀ ڪان هلڪو ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "فقير",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-8",
+              "task": "t3_transitive_verify",
+              "prompt": "الطاف ڪان سلطان هلڪو آهي. الطاف ڪان شاهده ڳري آهي. ڇا اهو صحيح آهي ته شاهده سلطان ڪان هلڪي آهي؟",
+              "gold": "نه",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-9",
+              "task": "t4_numeric_comparison",
+              "prompt": "محمد ڏهه ڪلو جو آهي. رخسانه پنجاهه ڪلو جو آهي. منظور ويهه ڪلو جو آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "رخسانه",
+              "generated": "پنجاهه ڪلو",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-10",
+              "task": "t5_threeway_relation",
+              "prompt": "اڪبر ٽيهه سال جو آهي. احمد ٽيهه سال جو آهي. احمد ۽ اڪبر جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-11",
+              "task": "t6_chain4_superlative",
+              "prompt": "انور ڪان احمد امير آهي. سلطان ڪان منظور امير آهي. سلطان ڪان احمد غريب آهي. ٻڌايو ته سڀ ڪان غريب ڪير آهي؟",
+              "gold": "انور",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-12",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان محمد طاقتور آهي. نواز يا محمد، ڪمزور ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "ذوالفقار",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-13",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان رخسانه طاقتور آهي. رابعه ڪان نواز امير آهي. اڪبر ڪان رخسانه ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "اڪبر",
+              "generated": "نه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-14",
+              "task": "t3_transitive_verify",
+              "prompt": "نواز ڪان محمد غريب آهي. رخسانه ڪان نواز غريب آهي. ڇا اهو صحيح آهي ته رخسانه محمد ڪان غريب آهي؟",
+              "gold": "نه",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-15",
+              "task": "t4_numeric_comparison",
+              "prompt": "رابعه پنجاهه ڪلو جو آهي. انور ويهه ڪلو جو آهي. انور يا رابعه، هلڪو ڪير آهي؟",
+              "gold": "انور",
+              "generated": "انور",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-16",
+              "task": "t5_threeway_relation",
+              "prompt": "انور ويهه سال جو آهي. زرينه چاليهه سال جو آهي. زرينه ۽ انور جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "گهٽ",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-17",
+              "task": "t6_chain4_superlative",
+              "prompt": "محمد ڪان بينظير طاقتور آهي. منظور ڪان محمد طاقتور آهي. منظور ڪان شاهده ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "عبدالله",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-18",
+              "task": "t1_pair_comparison",
+              "prompt": "نواز ڪان شاهده وڏي آهي. شاهده يا نواز، ننڍو ڪير آهي؟",
+              "gold": "نواز",
+              "generated": "رشيد",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-19",
+              "task": "t2_chain3_superlative",
+              "prompt": "منظور ڪان انور ڪمزور آهي. الطاف ڪان محمد امير آهي. منظور ڪان رابعه طاقتور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "طارق",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-20",
+              "task": "t3_transitive_verify",
+              "prompt": "ثمينه ڪان بينظير وڏي آهي. بينظير ڪان منظور وڏو آهي. ڇا اهو صحيح آهي ته ثمينه منظور ڪان وڏي آهي؟",
+              "gold": "نه",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-21",
+              "task": "t4_numeric_comparison",
+              "prompt": "شاهده ويهه سال جو آهي. اڪبر پنجاهه سال جو آهي. رخسانه ٽيهه سال جو آهي. ٻڌايو ته سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "شاهده",
+              "generated": "شبانه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-22",
+              "task": "t5_threeway_relation",
+              "prompt": "نواز چاليهه سال جو آهي. زرينه چاليهه سال جو آهي. زرينه ۽ نواز جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "برابر",
+              "generated": "برابر",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-23",
+              "task": "t6_chain4_superlative",
+              "prompt": "ثمينه ڪان بينظير طاقتور آهي. محمد ڪان انور ننڍو آهي. انور ڪان زرينه ننڍي آهي. محمد ڪان نواز وڏو آهي. ٻڌايو ته سڀ ڪان ننڍو ڪير آهي؟",
+              "gold": "زرينه",
+              "generated": "غلام",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-24",
+              "task": "t1_pair_comparison",
+              "prompt": "احمد ڪان منظور غريب آهي. منظور يا احمد، امير ڪير آهي؟",
+              "gold": "احمد",
+              "generated": "امير",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-25",
+              "task": "t2_chain3_superlative",
+              "prompt": "نواز ڪان سلطان ڪمزور آهي. انور ڪان نواز ڪمزور آهي. ٻڌايو ته سڀ ڪان ڪمزور ڪير آهي؟",
+              "gold": "سلطان",
+              "generated": "نه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-26",
+              "task": "t3_transitive_verify",
+              "prompt": "رابعه ڪان انور امير آهي. منظور ڪان رابعه امير آهي. ڇا اهو صحيح آهي ته انور منظور ڪان امير آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-27",
+              "task": "t4_numeric_comparison",
+              "prompt": "محمد چاليهه سال جو آهي. منظور ٽيهه سال جو آهي. الطاف پندرهن سال جو آهي. ٻڌايو ته سڀ ڪان وڏو ڪير آهي؟",
+              "gold": "محمد",
+              "generated": "غلام",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-28",
+              "task": "t5_threeway_relation",
+              "prompt": "اڪبر چاليهه سال جو آهي. نواز ڏهه سال جو آهي. نواز ۽ اڪبر جي عمر ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "گهٽ",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-29",
+              "task": "t6_chain4_superlative",
+              "prompt": "رابعه ڪان زرينه امير آهي. زرينه ڪان شاهده امير آهي. شاهده ڪان بينظير امير آهي. منظور ڪان ثمينه هلڪي آهي. ٻڌايو ته سڀ ڪان امير ڪير آهي؟",
+              "gold": "بينظير",
+              "generated": "نه",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-30",
+              "task": "t1_pair_comparison",
+              "prompt": "رابعه ڪان احمد ڳرو آهي. احمد يا رابعه، ڳرو ڪير آهي؟",
+              "gold": "احمد",
+              "generated": "ڪريم",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-31",
+              "task": "t2_chain3_superlative",
+              "prompt": "انور ڪان رخسانه ڳري آهي. ثمينه ڪان رخسانه هلڪي آهي. ٻڌايو ته سڀ ڪان ڳرو ڪير آهي؟",
+              "gold": "ثمينه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-32",
+              "task": "t3_transitive_verify",
+              "prompt": "رابعه ڪان رخسانه امير آهي. الطاف ڪان رابعه امير آهي. ڇا اهو صحيح آهي ته رخسانه الطاف ڪان امير آهي؟",
+              "gold": "ها",
+              "generated": "ها",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-33",
+              "task": "t4_numeric_comparison",
+              "prompt": "الطاف چاليهه سال جو آهي. انور ويهه سال جو آهي. الطاف يا انور، ننڍو ڪير آهي؟",
+              "gold": "انور",
+              "generated": "نيو ويهه سال آهي.<ans> نيو ويهه سال",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t5_threeway_relation-34",
+              "task": "t5_threeway_relation",
+              "prompt": "ثمينه پنجاهه ڪلو جو آهي. محمد ويهه ڪلو جو آهي. ثمينه ۽ محمد جو وزن ۾ ڇا فرق آهي، وڌيڪ يا گهٽ يا برابر؟",
+              "gold": "وڌيڪ",
+              "generated": "وڌيڪ",
+              "parseable": true,
+              "correct": true
+            },
+            {
+              "uid": "test_ood-t6_chain4_superlative-35",
+              "task": "t6_chain4_superlative",
+              "prompt": "ثمينه ڪان نواز امير آهي. ثمينه ڪان الطاف غريب آهي. شاهده ڪان نواز غريب آهي. ٻڌايو ته سڀ ڪان امير ڪير آهي؟",
+              "gold": "شاهده",
+              "generated": "امير",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t1_pair_comparison-36",
+              "task": "t1_pair_comparison",
+              "prompt": "انور ڪان بينظير طاقتور آهي. بينظير يا انور، ڪمزور ڪير آهي؟",
+              "gold": "انور",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t2_chain3_superlative-37",
+              "task": "t2_chain3_superlative",
+              "prompt": "رابعه ڪان شاهده ڪمزور آهي. شاهده ڪان الطاف ڪمزور آهي. ٻڌايو ته سڀ ڪان طاقتور ڪير آهي؟",
+              "gold": "رابعه",
+              "generated": "",
+              "parseable": false,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t3_transitive_verify-38",
+              "task": "t3_transitive_verify",
+              "prompt": "سلطان ڪان احمد غريب آهي. احمد ڪان ثمينه غريب آهي. ڇا اهو صحيح آهي ته سلطان ثمينه ڪان غريب آهي؟",
+              "gold": "نه",
+              "generated": "ها",
+              "parseable": true,
+              "correct": false
+            },
+            {
+              "uid": "test_ood-t4_numeric_comparison-39",
+              "task": "t4_numeric_comparison",
+              "prompt": "ثمينه ڏهه ڪلو جو آهي. منظور چاليهه ڪلو جو آهي. منظور يا ثمينه، ڳرو ڪير آهي؟",
+              "gold": "منظور",
+              "generated": "منظور",
+              "parseable": true,
+              "correct": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "shortcut_baselines": {
+    "test_iid": {
+      "t1_pair_comparison": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.0517,
+        "first_mention_rate": 0.4967,
+        "n_distinct_answers": 31
+      },
+      "t2_chain3_superlative": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.045,
+        "first_mention_rate": 0.2233,
+        "n_distinct_answers": 31
+      },
+      "t3_transitive_verify": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.5217,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 600,
+        "random_baseline": 0.4175,
+        "majority_baseline": 0.0467,
+        "first_mention_rate": 0.4267,
+        "n_distinct_answers": 31
+      },
+      "t5_threeway_relation": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.37,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      }
+    },
+    "test_ood": {
+      "t1_pair_comparison": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.088,
+        "first_mention_rate": 0.544,
+        "n_distinct_answers": 14
+      },
+      "t2_chain3_superlative": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.1,
+        "first_mention_rate": 0.252,
+        "n_distinct_answers": 14
+      },
+      "t3_transitive_verify": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.502,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 500,
+        "random_baseline": 0.4117,
+        "majority_baseline": 0.088,
+        "first_mention_rate": 0.41,
+        "n_distinct_answers": 14
+      },
+      "t5_threeway_relation": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.364,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      },
+      "t6_chain4_superlative": {
+        "n": 500,
+        "random_baseline": 0.25,
+        "majority_baseline": 0.082,
+        "first_mention_rate": 0.128,
+        "n_distinct_answers": 14
+      }
+    }
+  }
+}

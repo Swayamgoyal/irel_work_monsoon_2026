@@ -1,0 +1,17 @@
+# local archive of everything removed from the showcase (never pushed)
+old_files/
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+
+# the RAG notebook downloads the IFAB rulebook here on first run (23 MB, copyrighted)
+rag-with-cross-encoder-reranking/data/
+
+# LaTeX build files of the learnings document
+what-i-learned/*.aux
+what-i-learned/*.log
+what-i-learned/*.out

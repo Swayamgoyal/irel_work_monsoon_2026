@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-08-18T21:31:38.666177",
+  "language": "punjabi",
+  "model_type": "unigram",
+  "character_coverage": 0.9995,
+  "training_sentences": 1500000,
+  "trained_models": {
+    "48000": "punjabi/tokenizer/vocab\\punjabi_sp_48000.model"
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "language": "sindhi",
+  "model_designation": "L",
+  "seed": 42,
+  "spec_path": "sindhi/reasoning/language_spec.yaml",
+  "sp_model": "sindhi/tokenizer/vocab/sindhi_sp_32000.model",
+  "splits": {
+    "train": {
+      "n": 30000,
+      "by_task": {
+        "t1_pair_comparison": 6000,
+        "t2_chain3_superlative": 6000,
+        "t3_transitive_verify": 6000,
+        "t4_numeric_comparison": 6000,
+        "t5_threeway_relation": 6000
+      },
+      "by_attribute": {
+        "age": 11973,
+        "wealth": 6036,
+        "weight": 11991
+      },
+      "sequence_tokens": {
+        "min": 25,
+        "median": 45,
+        "p95": 55,
+        "max": 69,
+        "mean": 42.2
+      }
+    },
+    "val": {
+      "n": 3000,
+      "by_task": {
+        "t1_pair_comparison": 600,
+        "t2_chain3_superlative": 600,
+        "t3_transitive_verify": 600,
+        "t4_numeric_comparison": 600,
+        "t5_threeway_relation": 600
+      },
+      "by_attribute": {
+        "age": 1194,
+        "wealth": 591,
+        "weight": 1215
+      },
+      "sequence_tokens": {
+        "min": 25,
+        "median": 45,
+        "p95": 53,
+        "max": 69,
+        "mean": 42.3
+      }
+    },
+    "test_iid": {
+      "n": 3000,
+      "by_task": {
+        "t1_pair_comparison": 600,
+        "t2_chain3_superlative": 600,
+        "t3_transitive_verify": 600,
+        "t4_numeric_comparison": 600,
+        "t5_threeway_relation": 600
+      },
+      "by_attribute": {
+        "age": 1209,
+        "wealth": 601,
+        "weight": 1190
+      },
+      "sequence_tokens": {
+        "min": 25,
+        "median": 45,
+        "p95": 55,
+        "max": 67,
+        "mean": 42.3
+      }
+    },
+    "test_ood": {
+      "n": 3000,
+      "by_task": {
+        "t1_pair_comparison": 500,
+        "t2_chain3_superlative": 500,
+        "t3_transitive_verify": 500,
+        "t4_numeric_comparison": 500,
+        "t5_threeway_relation": 500,
+        "t6_chain4_superlative": 500
+      },
+      "by_attribute": {
+        "age": 994,
+        "strength": 486,
+        "wealth": 541,
+        "weight": 979
+      },
+      "sequence_tokens": {
+        "min": 25,
+        "median": 46,
+        "p95": 65,
+        "max": 75,
+        "mean": 45.4
+      }
+    }
+  },
+  "leakage_controls": {
+    "train_pool_size": 31,
+    "ood_pool_size": 14,
+    "name_pools_disjoint": true,
+    "no_ood_name_in_training_splits": true,
+    "all_prompts_globally_unique": true,
+    "iid_template_ids_used": [
+      "pc_kaan",
+      "pc_wadheek",
+      "pn_ji_umar",
+      "qp_among",
+      "qs_among",
+      "qs_plain",
+      "qt_plain",
+      "qv_chha",
+      "rc_plain",
+      "rn_plain",
+      "rp_plain"
+    ],
+    "no_ood_template_in_training_splits": true,
+    "held_out_attribute": [
+      "strength"
+    ],
+    "held_out_template_ids": [
+      "pc_reordered",
+      "pn_jo_ahay",
+      "qp_ood",
+      "qs_ood",
+      "qt_ood",
+      "qv_ood"
+    ],
+    "held_out_entity_names": [
+      "احمد",
+      "الطاف",
+      "انور",
+      "اڪبر",
+      "بينظير",
+      "ثمينه",
+      "رابعه",
+      "رخسانه",
+      "زرينه",
+      "سلطان",
+      "شاهده",
+      "محمد",
+      "منظور",
+      "نواز"
+    ],
+    "ood_only_task": "t6_chain4_superlative",
+    "description": "test_ood holds out four axes simultaneously: entity names, surface templates, one attribute dimension, and chain depth 4. test_iid shares train's pools but is deduplicated against it by exact prompt hash, so it measures unseen combinations only."
+  },
+  "shortcut_baselines": {
+    "train": {
+      "t1_pair_comparison": {
+        "n": 6000,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.0355,
+        "first_mention_rate": 0.4985,
+        "n_distinct_answers": 31
+      },
+      "t2_chain3_superlative": {
+        "n": 6000,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.0378,
+        "first_mention_rate": 0.2488,
+        "n_distinct_answers": 31
+      },
+      "t3_transitive_verify": {
+        "n": 6000,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.5038,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 6000,
+        "random_baseline": 0.4152,
+        "majority_baseline": 0.0363,
+        "first_mention_rate": 0.4212,
+        "n_distinct_answers": 31
+      },
+      "t5_threeway_relation": {
+        "n": 6000,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.3405,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      }
+    },
+    "val": {
+      "t1_pair_comparison": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.0517,
+        "first_mention_rate": 0.4983,
+        "n_distinct_answers": 31
+      },
+      "t2_chain3_superlative": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.045,
+        "first_mention_rate": 0.2817,
+        "n_distinct_answers": 31
+      },
+      "t3_transitive_verify": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.5067,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 600,
+        "random_baseline": 0.4108,
+        "majority_baseline": 0.0483,
+        "first_mention_rate": 0.425,
+        "n_distinct_answers": 31
+      },
+      "t5_threeway_relation": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.3533,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      }
+    },
+    "test_iid": {
+      "t1_pair_comparison": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.0517,
+        "first_mention_rate": 0.4967,
+        "n_distinct_answers": 31
+      },
+      "t2_chain3_superlative": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.045,
+        "first_mention_rate": 0.2233,
+        "n_distinct_answers": 31
+      },
+      "t3_transitive_verify": {
+        "n": 600,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.5217,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 600,
+        "random_baseline": 0.4175,
+        "majority_baseline": 0.0467,
+        "first_mention_rate": 0.4267,
+        "n_distinct_answers": 31
+      },
+      "t5_threeway_relation": {
+        "n": 600,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.37,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      }
+    },
+    "test_ood": {
+      "t1_pair_comparison": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.088,
+        "first_mention_rate": 0.544,
+        "n_distinct_answers": 14
+      },
+      "t2_chain3_superlative": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.1,
+        "first_mention_rate": 0.252,
+        "n_distinct_answers": 14
+      },
+      "t3_transitive_verify": {
+        "n": 500,
+        "random_baseline": 0.5,
+        "majority_baseline": 0.502,
+        "first_mention_rate": null,
+        "n_distinct_answers": 2
+      },
+      "t4_numeric_comparison": {
+        "n": 500,
+        "random_baseline": 0.4117,
+        "majority_baseline": 0.088,
+        "first_mention_rate": 0.41,
+        "n_distinct_answers": 14
+      },
+      "t5_threeway_relation": {
+        "n": 500,
+        "random_baseline": 0.3333,
+        "majority_baseline": 0.364,
+        "first_mention_rate": null,
+        "n_distinct_answers": 3
+      },
+      "t6_chain4_superlative": {
+        "n": 500,
+        "random_baseline": 0.25,
+        "majority_baseline": 0.082,
+        "first_mention_rate": 0.128,
+        "n_distinct_answers": 14
+      }
+    }
+  }
+}

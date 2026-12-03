@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,hyperref,enumitem,float}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+\begin{document}
+\noindent\textbf{Variant: 2}\\
+\textbf{CL3410 Language Models and Agents --- Make-up Mid-Semester Assignment}\\
+Swayam Goyal \quad Roll 2024111012 \quad (last digit 2, $2 \bmod 5 = 2$)\\[2pt]
+\small Variant 2 values. Part A: Model L (Sindhi), LoRA on every feed-forward projection, DPO $\beta=1.0$ (and $\beta=0.1$).
+Part B: LSH $b=50, r=2$; $C=6\times10^{20}$; LoRA $3072\times8192$, $r=16$; 1B model; $\alpha=0.7$. Part C language: Punjabi (Model H).\normalsize
+
+\section*{Part A --- Adapting Model L (Sindhi) with LoRA and DPO}
+\textbf{Model.} My project's Sindhi decoder-only GPT: $d_{model}=320$, 12 pre-norm blocks, 8 heads, GELU FFN ($320\to1280\to320$), learned positions, context 256, tied embeddings, 25{,}118{,}080 parameters, 32k SentencePiece vocabulary. Phase 3 format: \texttt{<bos> prompt <sep> rationale <ans> answer <eos>}, loss only on the reply. \textbf{Metric:} free-generation exact match (greedy decode, text after \texttt{<ans>} vs gold), as in Phase 3.
+
+\textbf{Three test sets (3{,}000 each).} The project's \texttt{test\_ood} holds out four axes at once (names, templates, an attribute, chain depth), so I built single-axis sets with the project's own generator (same seed-42 name pools):
+\emph{seen entities} = project \texttt{test\_iid};
+\emph{unseen entities} = the 14 held-out names, training templates;
+\emph{unseen wording} = training names, held-out prompt templates.
+Both new sets use only training attributes and tasks T1--T5. Asserts check that no name or template crosses over, and that no prompt equals any prompt in any project split. Re-scoring the Phase 3 model on the first 500 examples reproduces the report (\texttt{test\_ood} 0.124 vs 0.122).
+
+\subsection*{A1. LoRA from scratch}
+\texttt{LoRALinear} wraps a frozen \texttt{nn.Linear} ($W_0$ and bias frozen): $h = W_0x + b + \tfrac{\alpha}{r}BAx$, with $A\in\mathbb{R}^{r\times in}$ (Kaiming-uniform) and $B\in\mathbb{R}^{out\times r}$ (zeros), $\alpha=16$ for all ranks. Targets: \texttt{fc\_in} (up) and \texttt{fc\_out} (down) in all 12 blocks, 24 layers (GELU, so no gate). Each layer adds $r(in+out)$, so $12\times(1600r+1600r)=38{,}400\,r$.
+
+\emph{The \texttt{<ans>} problem.} FFN-only LoRA learned the reasoning but not the format. After 3 epochs at $r=16$, val accuracy was 0.06 and \texttt{<ans>} was emitted in only 6.4\% of generations. \texttt{<sep>}/\texttt{<ans>} never occur in pretraining, so with tied embeddings their rows were only ever pushed down. On ordinary text the pretrained model ranks \texttt{<ans>} $\approx$31{,}933rd of 32{,}000 (mean logit $-10.7$ vs $-6.5$). Full finetuning retrains those rows; frozen embeddings cannot. I therefore add a zero-initialised trainable delta for just these two rows, applied on the input lookup and on their two output logits (tied head): $2\times320=640$ parameters, reported separately. The FFN-only run is kept as an ablation.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+$r$ & LoRA $A,B$ & token rows & total trainable & share of 25.12M model\\\midrule
+1 & 38{,}400 & 640 & 39{,}040 & 0.155\%\\
+4 & 153{,}600 & 640 & 154{,}240 & 0.614\%\\
+16 & 614{,}400 & 640 & 615{,}040 & 2.449\%\\\bottomrule
+\end{tabular}\end{table}
+\textbf{Step 0.} With the pretrained checkpoint loaded twice, one copy wrapped, eval mode and fp32, the logits on a random batch (with \texttt{<sep>}/\texttt{<ans>} inserted) are \emph{bitwise identical} (\texttt{torch.equal}, max $|\Delta|=0$) for every rank. Since $B=0$ and the token delta is 0, the added term is an exact floating-point zero. Finetuning therefore starts exactly at the pretrained function.
+
+\subsection*{A2. Rank sweep (Phase 3 recipe: batch 32, 3 epochs = 2{,}811 steps, warmup + cosine, AdamW)}
+Peak LR $3\times10^{-3}$ was chosen on validation only ($r=4$, 1 epoch: $3\!\times\!10^{-4}$: 0.38, $10^{-3}$: 0.57, $3\!\times\!10^{-3}$: 0.70, $10^{-2}$: 0.48). That is 100$\times$ the full-FT LR: $B$ starts at 0 and the update is low-rank. The best epoch is kept on val accuracy.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Model & seen ent. & unseen ent. & unseen wording & val acc & peak GPU mem & Adam state\\\midrule
+Phase 3 full finetune & \textbf{0.876} & 0.249 & \textbf{0.508} & -- & 3{,}037 MB & 191.6 MB\\
+LoRA $r=1$ & 0.623 & \textbf{0.445} & 0.406 & 0.592 & 2{,}718 MB & 0.30 MB\\
+LoRA $r=4$ & 0.810 & 0.420 & 0.386 & 0.786 & 2{,}825 MB & 1.18 MB\\
+LoRA $r=16$ (best on val) & 0.852 & 0.269 & 0.395 & \textbf{0.834} & 2{,}834 MB & 4.69 MB\\\bottomrule
+\end{tabular}\end{table}
+Higher rank fits seen entities better but generalises worse to \emph{unseen entities} (0.45$\to$0.27, approaching full FT's 0.25). Low rank cannot memorise name-specific associations; with more capacity the model memorises the 31 training names (at $r=16$, T1 on unseen names is 0.07). Unseen wording stays at about 0.40 for every rank, below full FT. Full FT can retune embeddings and attention for the new templates; FFN-only adapters cannot, and T5 drops to 0 on the reworded question. The T3 yes/no task is at chance ($\approx$0.52) in every model.
+\emph{Memory.} Adam state is $2\times$params$\times$4\,B: 191.6\,MB for full FT vs 4.7\,MB at $r=16$ (41$\times$ less). Gradients: 95.8\,MB vs 2.3\,MB. Peak memory falls only 7--10\%, because at 25M parameters activations dominate: the logits alone are $32\times127\times32000\times4$\,B $\approx$ 520\,MB. LoRA does not save activations, since we still backpropagate through every frozen layer. The saving matters at 1B+ scale (B4).
+
+\subsection*{A3. Preference pairs}
+I built 2{,}000 pairs (400 per task) from \texttt{train.jsonl} only. Chosen = gold reply (\texttt{rationale <ans> answer}). Rejected = a \emph{consistent} wrong derivation, as a model that misread the premises would write it. T1: swap the two entities (the other entity). T2: swap the chain ends (the opposite extreme). T3: swap the chain ends (the yes/no flips). T4: swap the entities in the value sentence. T5: swap the two numbers (more$\leftrightarrow$less; ``equal'' skipped). After a swap, adjectives are re-inflected to agree with the new subject's gender. Otherwise a wrong-gender adjective would be a surface shortcut; the function provably leaves all 2{,}000 gold rationales unchanged. 191 examples are skipped because a name is also an adjective (\emph{Amir} = ``rich'').
+\textbf{Leakage control (asserted):} source = train only; all names are in the training pool, so none of the 14 unseen-entity names appear; all template ids are training templates, so no held-out wording appears; no pair prompt matches any val/test prompt hash.
+
+\subsection*{A4. DPO from scratch}
+$\mathcal{L}=-\log\sigma\big(\beta[(\log\pi(y_w|x)-\log\pi_{ref}(y_w|x))-(\log\pi(y_l|x)-\log\pi_{ref}(y_l|x))]\big)$, with log-probs summed over reply tokens only. Policy and frozen reference both start as the best LoRA model ($r=16$). Only the policy's adapters train: 124 steps, batch 32, LR $3\times10^{-4}$, dropout off in both.
+\textbf{Step-0 loss = 0.693147 = $\ln 2$ for both $\beta$}: the policy equals the reference, so the margin is 0 and $\mathcal{L}=-\log\sigma(0)=\ln2$, independent of $\beta$. The gradient is not zero: $\partial\mathcal{L}/\partial m=-\beta/2$.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Model & seen ent. & unseen ent. & unseen wording & final margin & chosen log-ratio\\\midrule
+best LoRA $r=16$ (start) & 0.852 & 0.269 & 0.395 & 0 & 0\\
+DPO $\beta=0.1$ & 0.200 & 0.022 & 0.080 & $\approx$51 & $-14$\\
+DPO $\beta=1.0$ (variant) & 0.769 & 0.164 & 0.334 & $\approx$14 & $-1.5$\\\bottomrule
+\end{tabular}\end{table}
+DPO reached 100\% training preference accuracy yet \emph{lowered} test accuracy. The loss rewards only the gap, so the chosen likelihood also fell (``likelihood displacement''). My chosen and rejected replies share almost all tokens, so pushing down the rejected reply also pushes down tokens the chosen reply needs, including \texttt{<ans>}: at $\beta=0.1$, \texttt{<ans>} is produced for only 36\% of prompts. $\beta$ is the strength of the implicit KL leash. The loss depends on $\beta m$, so at $\beta=1$ it saturates once $m\approx10$ and the margin plateaus near 15 (Fig.~\ref{fig:dpo}). At $\beta=0.1$ the optimiser needs a 10$\times$ larger margin and drags the policy far from the reference. Adding an SFT term on chosen replies, or using on-policy negatives, would be the first fixes.
+
+\subsection*{A5. Drift (pretraining-val perplexity, same first 2M tokens of Sindhi \texttt{val.bin}, 256-token windows)}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr|rrr}\toprule
+& base & best LoRA $r{=}16$ & DPO $\beta{=}0.1$ & DPO $\beta{=}1.0$ & full FT & LoRA $r{=}1$ & LoRA $r{=}4$\\\midrule
+perplexity & 150.9 & 19{,}920 & 2{,}709{,}402 & 38{,}864 & 1{,}605 & 1{,}949 & 5{,}829\\
+CE (nats) & 5.02 & 9.90 & 14.81 & 10.57 & 7.38 & 7.58 & 8.67\\\bottomrule
+\end{tabular}\end{table}
+General Sindhi language modelling collapsed after every adaptation (uniform over 32k tokens = 10.37 nats). The reply-only loss on $\sim$60 templated words never asks the model to keep predicting ordinary text, and nothing anchors it: no replay, no KL. On ordinary text the $r=16$ model now predicts \texttt{<eos>} and the words for ``than'' and ``age'' at most positions; the base model predicts function words. Drift grows with rank ($r$=1: 1.9k, 4: 5.8k, 16: 19.9k), as overfitting to names did in A2. $r=16$ drifts more than full FT because its LR is 100$\times$ higher and all change is concentrated in the FFNs, which hold much of the model's lexical knowledge. It is not caused by the new token rows: they take only 3.6\% of the probability mass, and zeroing them leaves perplexity unchanged. DPO drifts further, much more at small $\beta$ (14.8 nats CE, confidently wrong). The practical upside of LoRA is that $W_0$ is untouched, so the base model is recovered by removing the adapter.
+
+\section*{Part B --- Calculations and design}
+\textbf{B1. LSH ($b{=}50,r{=}2$).} $P=1-(1-s^r)^b$. $s{=}0.8$: $s^2{=}0.64$, $0.36^{50}{=}6.5\times10^{-23}$, so $P\approx1.000$. $s{=}0.3$: $s^2{=}0.09$, $0.91^{50}{=}0.00896$, so $P{=}0.991$. Threshold $\approx(1/b)^{1/r}=(1/50)^{1/2}=0.141$, with a shallow curve ($P(0.1){=}0.40$, $P(0.2){=}0.87$). I would not use it for a low-resource corpus. Nearly every topically similar pair becomes a candidate: either distinct, scarce text is deleted, or verifying all candidates approaches all-pairs cost. The same 100 hashes as $b{=}14,r{=}7$ give threshold 0.69 ($P(0.8){=}0.96$, $P(0.3){=}0.003$). The cost on that side is that some near-duplicates survive (more effective repetition and memorisation), which I prefer to losing data.
+
+\textbf{B2. Mixing ($\alpha{=}0.7$).} Phase 1 train tokens: Punjabi $n_H{=}375{,}594{,}024$, Sindhi $n_L{=}532{,}508{,}949$. By size: $p_H{=}0.414$, $p_L{=}0.586$. With $q_i\propto n_i^{0.7}$: $n_H^{0.7}{=}1.005\times10^6$, $n_L^{0.7}{=}1.284\times10^6$, so $q_H{=}0.439$, $q_L{=}0.561$. My ``low-resource'' Sindhi corpus is the \emph{larger} one, so $\alpha<1$ shifts share toward Punjabi. Out of 500M tokens Sindhi gets $0.561\times500\text{M}=280.4$M, i.e.\ $280.4/532.5=\mathbf{0.53}$ epochs (by size: 0.55). Repetition is harmless up to about 4 epochs (Muennighoff et al.\ 2023), so there is no repetition problem. The cost is that each language gets about half of the 500M tokens it had alone (Sindhi 0.94 epochs, Punjabi 1.33). With disjoint scripts (Gurmukhi vs Perso-Arabic), little transfers, and a 25M model plus one 32k vocabulary would be split two ways, while the project's aim was an H-vs-L comparison. Keeping them separate was the better call.
+
+\textbf{B3. Compute-optimal ($C{=}6\times10^{20}$).} $C=6ND$ and $D=20N$ give $C=120N^2$, so $N=\sqrt{5\times10^{18}}=\mathbf{2.24\times10^9}$ and $D=\mathbf{4.47\times10^{10}}$ tokens. The colleague's $4N=8.94\times10^9$ leaves $D'=D/4=1.12\times10^{10}$ (1.25 tokens/param). $A/N^\alpha$ improves by $4^{-\alpha}$; $B/D^\beta$ worsens by $4^{\beta}$. With Chinchilla's fit ($E{=}1.69$, $A{=}406.4$, $B{=}410.7$, $\alpha{=}0.34$, $\beta{=}0.28$) the terms are 0.269/0.428 ($L{=}2.387$) vs 0.168/0.631 ($L{=}2.489$). The model term gains 0.10 and the data term loses 0.20. Under fixed $C$ the optimum balances the two, so the 4$\times$ model is under-trained and the colleague is probably wrong (unless inference cost is irrelevant and more compute is coming).
+
+\textbf{B4. LoRA and memory.} $r(d+k)=16(3072+8192)=\mathbf{180{,}224}$ vs $dk=25{,}165{,}824$, i.e.\ \textbf{0.716\%}. With $B{=}0$, $BA{=}0$, so the start equals the pretrained model, and $\partial L/\partial B=(\partial L/\partial h)(Ax)^\top\neq0$ because $A$ is random, so $B$ learns at once. If both are zero, $\partial L/\partial B\propto Ax=0$ and $\partial L/\partial A\propto B^\top(\cdot)=0$: the adapter is stuck forever. If both are random, the model starts perturbed. 1B in fp32: $10^9\times4$\,B $=$ \textbf{4\,GB} to run; full FT with Adam needs weights + gradients + $m$ + $v$ $=16$\,B/param $=$ \textbf{16\,GB} before activations.
+
+\textbf{B5. Loss masking.} Loss goes on every token of all three assistant turns (with their end-of-turn tokens), \emph{including} the middle one that asks for the order number. There is no loss on the system or user turns: they are context, and we do not want the model imitating users. If only the final turn is scored, the model never gets credit for asking clarifying questions. It loses the behaviour of requesting missing information (here the order number) and tends to answer immediately with invented details; it also gets a third of the supervision.
+
+\textbf{B6. Alignment method.}
+(i) Warmer Hindi replies, 5k preference pairs: \textbf{DPO}. The data is offline pairwise preferences with no programmatic checker, and DPO trains directly on them without a reward model or sampling loop, stable at this scale. Reward: implicit, $\beta\log\frac{\pi(y|x)}{\pi_{ref}(y|x)}$, fit to the human preferences.
+(ii) Python functions passing a test file: \textbf{GRPO} (PPO possible). Correctness is verifiable by running the tests, and on-policy RL learns from the model's own attempts. GRPO's group baseline removes the value network. Reward: the test runner (all tests pass = 1, or the fraction passed; 0 if it fails to run).
+(iii) Marathi grade-school problems: \textbf{GRPO}. The outcome is verifiable and binary, and group-relative advantages handle sparse 0/1 rewards (DeepSeekMath). Reward: a numeric answer checker against the gold answer (as in C1).
+
+\section*{Part C --- Reasoning and judging}
+Solver: Qwen2.5-1.5B-Instruct. Judge: Gemma-2-2B-it (a different model family).
+
+\textbf{C1.} I wrote 20 Punjabi problems: 15 standard and 5 modified, where one word changes the answer. Examples: engine \emph{off}, so the boat only drifts (6, not 26); a ladder on a \emph{boat} rises with the tide (0, not 2); ``all \emph{but} 9 died'' (9, not 6); shirts dried \emph{together} (2, not 10); ``\emph{when} he was 6 she was half his age'' (7, not 5). Conditions: direct (greedy, ``number only'', $\le$64 tokens); zero-shot CoT (greedy, ``let's think step by step \ldots\ end with \emph{uttar}: $\langle$number$\rangle$'', $\le$768); self-consistency with 5 samples ($T{=}0.7$, top-$p$ 0.95) and a majority vote over checker-normalised values. The checker maps every number to an exact fraction, so 0.05 $=$ 1/20 $=$ 5E-02 (also Gurmukhi digits, \verb|\frac|, \verb|\boxed|), and takes the last number on the answer line. A first version took the first number on that line (``90 + 60 = 150'' read as 90); I fixed it and re-scored the saved generations.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Condition & standard (15) & modified (5) & mean generated tokens & template answer on modified\\\midrule
+Direct & 0.067 & 0.00 & 44.0 & 1/5\\
+Zero-shot CoT & 0.200 & 0.00 & 449.4 & 2/5\\
+Self-consistency@5 & 0.200 & 0.20 & 1{,}901.8 (380.4/sample) & 1/5\\\bottomrule
+\end{tabular}\end{table}
+Qwen-1.5B is weak in Punjabi, and I report this as a finding. Direct answers are often garbled Gurmukhi with no number (12/20 hit the token limit), and CoT often falls into repetition loops. Thinking longer helps a little at large cost: CoT triples standard accuracy for $\sim$10$\times$ the tokens, and SC adds one modified problem for another 4$\times$. On modified problems the model mostly re-derives the familiar template (``all but 9'' gives $15-9=6$). With 15 and 5 problems, one problem is 6.7 and 20 points, so the differences are indicative only.
+
+\textbf{C2.} 30 pairs, each a direct and a CoT answer to the same problem, with ground truth from the checker. Greedy direct was right only once, so I also sampled 5 direct answers per problem for pair building (used for C2 only). Result: 8 shorter-correct/longer-wrong, 15 longer-correct/shorter-wrong, 7 both-wrong pairs. The judge answers a forced A/B choice (higher logit of token ``A'' vs ``B''), and every pair is run in both orders (60 verdicts).
+\begin{table}[H]\centering\small
+\begin{tabular}{lr}\toprule
+Position-bias rate (verdict flips with order, of 30 pairs) & 8/30 = \textbf{0.267}\\
+Agreement with checker (order-consistent, decisive pairs) & 15/19 = \textbf{0.789}\\
+Cohen's $\kappa$ ($p_o=0.789$, $p_e=0.590$) & \textbf{0.486}\\
+Longer answer wins (all 60 verdicts) & 46/60 = \textbf{0.767}\\\bottomrule
+\end{tabular}\end{table}
+The judge agrees 12/12 when the longer answer is correct but only 3/7 when the shorter one is, and 6 of its 8 flips are ``A'' in both orders (primacy). Always choosing the longer answer would already score 12/19 = 0.63 agreement, which is why $\kappa$ is only moderate.
+\textbf{Verdict:} I would not use this judge to score C1: it changes its verdict in 27\% of pairs just from answer order and prefers the longer answer 77\% of the time, so it would systematically reward the costly CoT/SC conditions even when the short answer is right. The first change is to score C1 with the numeric checker; if a judge is still needed, only verdicts consistent across both orders should count, and the judge should see the reference answer.
+
+\clearpage
+\appendix
+\section*{Figures}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{../figures/a4_dpo_margin.png}
+\caption{A4: mean chosen-minus-rejected log-ratio margin (left) and DPO loss (right) for $\beta=0.1$ and $\beta=1.0$; both start at margin 0 and loss $\ln2$.}\label{fig:dpo}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{../figures/a2_rank_sweep.png}
+\caption{A2/A5: test accuracy (left; dashed = Phase 3 full finetune) and pretraining-val perplexity (right, log scale) against LoRA rank.}
+\end{figure}
+
+\section*{Appendix: reproduction and files}
+Commands for every part are in \texttt{README.md}. Submitted data:
+\begin{itemize}
+\item \texttt{data/pref\_pairs.jsonl} (A3)
+\item \texttt{data/c1\_problems.jsonl} (C1)
+\item \texttt{data/c2\_pairs\_with\_verdicts.jsonl} (C2)
+\end{itemize}
+Raw results: \texttt{outputs/}.
+\end{document}

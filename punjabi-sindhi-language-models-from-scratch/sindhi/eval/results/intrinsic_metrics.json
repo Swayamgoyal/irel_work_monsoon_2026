@@ -1,0 +1,11 @@
+{
+  "avg_ce_nats": 4.655803571428572,
+  "ppl": 105.19371670999482,
+  "bpb": 1.0623092356498962,
+  "total_tokens_evaluated": 8028160,
+  "total_bytes_evaluated": 50761476.99578176,
+  "full_split_token_count": 66706645,
+  "language": "sindhi",
+  "checkpoint_step": 60000,
+  "tokens_seen_at_checkpoint": 491528192
+}

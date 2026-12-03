@@ -1,0 +1,33 @@
+2026-11-12 16:21:41,058 [INFO] encoded 30,000 examples -> (30000, 127); 13.3% of target positions supervised
+full FT memory: {'trainable': 25118080, 'peak_gpu_mem_MB': 3036.7, 'optimizer_state_MB': 191.636, 'grad_MB': 95.818}
+2026-11-12 16:23:14,935 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=1] epoch 1: loss 0.4155  val acc 0.4500
+2026-11-12 16:24:54,243 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=1] epoch 2: loss 0.4972  val acc 0.5140
+2026-11-12 16:26:34,660 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=1] epoch 3: loss 0.2947  val acc 0.5920
+2026-11-12 16:26:49,304 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:27:51,684 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:28:50,041 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+r=1: {'seen_entities': 0.623, 'unseen_entities': 0.4447, 'unseen_wording': 0.406} peak mem 2718.0 MB, 294.8 s
+2026-11-12 16:31:05,384 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=4] epoch 1: loss 0.2138  val acc 0.5540
+2026-11-12 16:32:41,316 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=4] epoch 2: loss 0.2001  val acc 0.6600
+2026-11-12 16:34:17,738 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=4] epoch 3: loss 0.1256  val acc 0.7860
+2026-11-12 16:34:37,237 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:35:41,219 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:36:45,761 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+r=4: {'seen_entities': 0.8097, 'unseen_entities': 0.42, 'unseen_wording': 0.3863} peak mem 2824.8 MB, 290.6 s
+2026-11-12 16:39:01,972 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=16] epoch 1: loss 0.1189  val acc 0.6900
+2026-11-12 16:40:39,019 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=16] epoch 2: loss 0.1567  val acc 0.7320
+2026-11-12 16:42:16,132 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+  [r=16] epoch 3: loss 0.0951  val acc 0.8340
+2026-11-12 16:42:32,516 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:43:39,174 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+2026-11-12 16:44:40,637 [INFO] NVIDIA GeForce RTX 4060 Laptop GPU: compute capability 8.x >= 8.0 (Ampere+) -> using bf16 autocast.
+r=16: {'seen_entities': 0.852, 'unseen_entities': 0.2693, 'unseen_wording': 0.3953} peak mem 2833.8 MB, 289.9 s
+best rank on val: 16

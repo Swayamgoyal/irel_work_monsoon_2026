@@ -1,0 +1,21 @@
+{
+  "n_pairs": 2000,
+  "per_task": {
+    "t4_numeric_comparison": 400,
+    "t5_threeway_relation": 400,
+    "t3_transitive_verify": 400,
+    "t1_pair_comparison": 400,
+    "t2_chain3_superlative": 400
+  },
+  "skipped": {
+    "name_is_also_adjective": 191,
+    "t5_threeway_relation": 185
+  },
+  "source": "Phase 3 train.jsonl only",
+  "seed": 0,
+  "leakage_checks": [
+    "names subset of training pool",
+    "template ids subset of training templates",
+    "no prompt hash shared with val/test sets"
+  ]
+}

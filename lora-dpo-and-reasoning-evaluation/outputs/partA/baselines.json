@@ -1,0 +1,104 @@
+{
+  "pretrained": {
+    "seen_entities": {
+      "accuracy": 0.0,
+      "parseable_rate": 0.0,
+      "by_task": {
+        "t1_pair_comparison": 0.0,
+        "t2_chain3_superlative": 0.0,
+        "t3_transitive_verify": 0.0,
+        "t4_numeric_comparison": 0.0,
+        "t5_threeway_relation": 0.0
+      },
+      "n": 3000
+    },
+    "unseen_entities": {
+      "accuracy": 0.0,
+      "parseable_rate": 0.0,
+      "by_task": {
+        "t1_pair_comparison": 0.0,
+        "t2_chain3_superlative": 0.0,
+        "t3_transitive_verify": 0.0,
+        "t4_numeric_comparison": 0.0,
+        "t5_threeway_relation": 0.0
+      },
+      "n": 3000
+    },
+    "unseen_wording": {
+      "accuracy": 0.0,
+      "parseable_rate": 0.0,
+      "by_task": {
+        "t1_pair_comparison": 0.0,
+        "t2_chain3_superlative": 0.0,
+        "t3_transitive_verify": 0.0,
+        "t4_numeric_comparison": 0.0,
+        "t5_threeway_relation": 0.0
+      },
+      "n": 3000
+    },
+    "project_test_ood": {
+      "accuracy": 0.0,
+      "parseable_rate": 0.0,
+      "by_task": {
+        "t1_pair_comparison": 0.0,
+        "t2_chain3_superlative": 0.0,
+        "t3_transitive_verify": 0.0,
+        "t4_numeric_comparison": 0.0,
+        "t5_threeway_relation": 0.0,
+        "t6_chain4_superlative": 0.0
+      },
+      "n": 3000
+    }
+  },
+  "full_finetune": {
+    "seen_entities": {
+      "accuracy": 0.8763,
+      "parseable_rate": 1.0,
+      "by_task": {
+        "t1_pair_comparison": 1.0,
+        "t2_chain3_superlative": 0.865,
+        "t3_transitive_verify": 0.5183,
+        "t4_numeric_comparison": 0.9983,
+        "t5_threeway_relation": 1.0
+      },
+      "n": 3000
+    },
+    "unseen_entities": {
+      "accuracy": 0.249,
+      "parseable_rate": 0.8303,
+      "by_task": {
+        "t1_pair_comparison": 0.16,
+        "t2_chain3_superlative": 0.0383,
+        "t3_transitive_verify": 0.2933,
+        "t4_numeric_comparison": 0.1483,
+        "t5_threeway_relation": 0.605
+      },
+      "n": 3000
+    },
+    "unseen_wording": {
+      "accuracy": 0.508,
+      "parseable_rate": 0.993,
+      "by_task": {
+        "t1_pair_comparison": 0.0967,
+        "t2_chain3_superlative": 0.1833,
+        "t3_transitive_verify": 0.52,
+        "t4_numeric_comparison": 0.9533,
+        "t5_threeway_relation": 0.7867
+      },
+      "n": 3000
+    },
+    "project_test_ood": {
+      "accuracy": 0.1463,
+      "parseable_rate": 0.8293,
+      "by_task": {
+        "t1_pair_comparison": 0.036,
+        "t2_chain3_superlative": 0.006,
+        "t3_transitive_verify": 0.36,
+        "t4_numeric_comparison": 0.116,
+        "t5_threeway_relation": 0.36,
+        "t6_chain4_superlative": 0.0
+      },
+      "n": 3000
+    }
+  }
+}

@@ -1,0 +1,227 @@
+# =============================================================================
+# Phase 3 — Sindhi (Model L) synthetic reasoning language specification
+# =============================================================================
+# Mirrors punjabi/reasoning/language_spec.yaml in structure; every string
+# differs. The two datasets share generation LOGIC (common/synth/engine.py)
+# and share no text whatsoever, exactly as the Phase 2 models share class
+# definitions but no weights.
+#
+# EVIDENCE BASE. Every item was validated against the Phase 1 artifacts:
+#   1. Zero byte-fallback pieces under sindhi_sp_32000.
+#   2. Attested in sindhi/data/final/val.txt. Counts below are from a
+#      377,495-line sample of that split.
+#
+# CRITICAL ORTHOGRAPHIC CONSTRAINT — 'than' must be spelled ڪان, not کان.
+# Phase 1's SINDHI_NORM_MAP folds Persian keheh ک (U+06A9) and Arabic kaf ك
+# (U+0643) into Sindhi swash kaf ڪ (U+06AA), so the tokenizer never saw the
+# ordinary spelling. Measured:
+#     'کان' -> ['_', '<0xDA>', '<0xA9>', 'ان']   4 byte-fallback tokens
+#     'ڪان' -> ['_ڪان']                          1 clean token
+# Since 'than' appears in almost every example, the un-normalized spelling
+# would have built the entire finetuning set on byte-fallback garbage.
+# common/synth/normalize.normalize_sindhi() applies this fold automatically
+# and assert_tokenizer_clean() makes any residual violation a hard error.
+# Harakat/diacritics are likewise stripped, matching Phase 1.
+#
+# Attribute set is deliberately IDENTICAL to Punjabi's (age, weight, wealth,
+# strength) so that any Model H vs Model L difference reflects the language
+# and its corpus, not a difference in task difficulty.
+
+language: sindhi
+model_designation: L
+script: perso_arabic
+sp_model: sindhi/tokenizer/vocab/sindhi_sp_32000.model
+
+# Unlike Punjabi, Sindhi's native question mark ؟ IS in the Phase 1 vocabulary
+# (id 375), so questions can be terminated naturally here. This asymmetry is a
+# tokenizer fact, not a stylistic choice.
+punctuation:
+  sentence_end: "."
+  question_end: "؟"
+
+# Possessive particle, agreeing with the gender of the ATTRIBUTE NOUN it
+# governs: سلطان جو وزن (وزن masculine) but سلطان جي عمر (عمر feminine).
+possessive:
+  m: جو
+  f: جي
+
+names:
+  male:
+    - سلطان
+    - غلام
+    - عبدالله
+    - محمد
+    - احمد
+    - رحيم
+    - ڪريم
+    - اڪبر
+    - انور
+    - اسلم
+    - رشيد
+    - مجيد
+    - حامد
+    - ناصر
+    - طارق
+    - فياض
+    - نديم
+    - وسيم
+    - ارشد
+    - امير
+    - الطاف
+    - اياز
+    - ذوالفقار
+    - منظور
+    - نواز
+  female:
+    - زرينه
+    - فاطمه
+    - عائشه
+    - خديجه
+    - مريم
+    - ثمينه
+    - نسرين
+    - شبانه
+    - رخسانه
+    - ياسمين
+    - نازيه
+    - سميره
+    - حميده
+    - رابعه
+    - زبيده
+    - فرزانه
+    - شاهده
+    - نصرت
+    - بينظير
+    - شميم
+
+attributes:
+  age:
+    noun: عمر             # 21,978 lines
+    noun_gender: f        # سلطان جي عمر
+    unit: سال
+    numeric: true
+    high: {m: وڏو, f: وڏي}        # 24,563
+    low:  {m: ننڍو, f: ننڍي}      # 3,079
+  weight:
+    noun: وزن             # 5,979
+    noun_gender: m        # سلطان جو وزن
+    unit: ڪلو             # 9,264
+    numeric: true
+    high: {m: ڳرو, f: ڳري}        # 456
+    low:  {m: هلڪو, f: هلڪي}      # 1,136
+  wealth:
+    noun: دولت            # 2,579
+    noun_gender: f        # سلطان جي دولت
+    unit: رپيا            # 4,966
+    numeric: false
+    high: {m: امير, f: امير}      # 5,564 (invariant)
+    low:  {m: غريب, f: غريب}      # 6,780 (invariant)
+  strength:
+    noun: طاقت
+    noun_gender: f        # سلطان جي طاقت
+    unit: null
+    numeric: false
+    held_out: true
+    high: {m: طاقتور, f: طاقتور}  # 4,272 (invariant)
+    low:  {m: ڪمزور, f: ڪمزور}    # 5,052 (invariant)
+
+# Same six VALUES as the Punjabi spec, so the numeric task is equally hard in
+# both languages. Sindhi's vocabulary does contain all ten ASCII digits (its
+# Phase 1 pipeline had no number-removal stage, unlike Punjabi's), but words
+# are used here anyway to keep the two languages' task identical.
+numbers:
+  10: ڏهه
+  15: پندرهن
+  20: ويهه
+  30: ٽيهه
+  40: چاليهه
+  50: پنجاهه
+
+labels:
+  yes: ها                # 165,245
+  no: نه                 # 212,004
+  more: وڌيڪ             # 65,795
+  less: گهٽ              # 29,772
+  equal: برابر           # 6,765
+
+# Slots and the {adj_m} gender-leakage rule are documented in the Punjabi
+# spec; the same conventions apply here.
+templates:
+  premise_comparative:
+    - id: pc_kaan
+      split: train
+      text: "{a} {b} ڪان {adj} آهي."             # 'ڪان وڏو' 3,563
+    - id: pc_wadheek
+      split: train
+      text: "{a} {of} {noun} {b} ڪان وڌيڪ آهي."     # 'وڌيڪ' 65,795
+    - id: pc_reordered
+      split: ood
+      text: "{b} ڪان {a} {adj} آهي."
+
+  premise_numeric:
+    - id: pn_ji_umar
+      split: train
+      text: "{a} {of} {noun} {num} {unit} آهي."
+    - id: pn_jo_ahay
+      split: ood
+      text: "{a} {num} {unit} جو آهي."
+
+  question_superlative:
+    - id: qs_plain
+      split: train
+      text: "سڀ ڪان {adj_m} ڪير آهي؟"            # 'سڀ ڪان وڏو' 2,889
+    - id: qs_among
+      split: train
+      text: "انهن مان سڀ ڪان {adj_m} ڪير آهي؟"
+    - id: qs_ood
+      split: ood
+      text: "ٻڌايو ته سڀ ڪان {adj_m} ڪير آهي؟"
+
+  question_pair:
+    - id: qp_among
+      split: train
+      text: "{a} ۽ {b} مان {adj_m} ڪير آهي؟"      # 'مان' 138,676
+    - id: qp_ood
+      split: ood
+      text: "{a} يا {b}، {adj_m} ڪير آهي؟"
+
+  # Subject {a} is stated and the answer is yes/no, so agreement leaks
+  # nothing — see the equivalent note in the Punjabi spec.
+  question_verify:
+    - id: qv_chha
+      split: train
+      text: "ڇا {a} {b} ڪان {adj} آهي؟"           # 'ڇا' 61,308
+    - id: qv_ood
+      split: ood
+      text: "ڇا اهو صحيح آهي ته {a} {b} ڪان {adj} آهي؟"
+
+  question_threeway:
+    - id: qt_plain
+      split: train
+      text: "{a} {of} {noun} {b} {of} {noun} ڪان {more} آهي يا {less} يا {equal}؟"
+    - id: qt_ood
+      split: ood
+      text: "{a} ۽ {b} {of} {noun} ۾ ڇا فرق آهي، {more} يا {less} يا {equal}؟"
+
+  # {adj_a}/{adj_b}/{adj_c} agree with each clause's own subject — see the
+  # equivalent note in the Punjabi spec.
+  rationale_chain:
+    - id: rc_plain
+      split: train
+      text: "{a} {b} ڪان {adj_a} آهي ۽ {b} {c} ڪان {adj_b} آهي."
+  rationale_chain4:
+    - id: rc4_plain
+      split: train
+      text: "{a} {b} ڪان {adj_a} آهي، {b} {c} ڪان {adj_b} آهي ۽ {c} {d} ڪان {adj_c} آهي."
+  rationale_conclusion:
+    - id: rcon_plain
+      split: train
+      text: "ان ڪري {x} سڀ ڪان {adj} آهي."        # 'ان ڪري' 23,468
+  rationale_pair:
+    - id: rp_plain
+      split: train
+      text: "{a} {b} ڪان {adj_a} آهي."
+  rationale_numeric:
+    - id: rn_plain
+      split: train
+      text: "{a} {of} {noun} {num_a} {unit} آهي ۽ {b} {of} {noun} {num_b} {unit} آهي."

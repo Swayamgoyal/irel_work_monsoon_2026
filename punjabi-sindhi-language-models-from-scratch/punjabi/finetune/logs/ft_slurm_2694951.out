@@ -1,0 +1,118 @@
+==========================================
+SLURM_JOB_ID = 2694951
+SLURM_NODELIST = gnode075
+SLURM_JOB_GPUS = 3
+==========================================
+PREFLIGHT OK: NVIDIA GeForce RTX 2080 Ti
+2026-09-12 15:10:24,934 [INFO] Loaded config from punjabi/configs/phase3_config.yaml (fresh=False)
+2026-09-12 15:10:26,751 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:10:26,752 [INFO] [punjabi] device=cuda, precision=fp16+GradScaler (Turing/Volta)
+2026-09-12 15:10:29,544 [INFO] encoded 30,000 examples -> (30000, 127); 14.9% of target positions supervised
+2026-09-12 15:10:29,733 [INFO] encoded 3,000 examples -> (3000, 127); 14.9% of target positions supervised
+2026-09-12 15:10:29,736 [INFO] [punjabi] starting from pretrained checkpoint /home2/swayam.goyal/lma_data/punjabi/checkpoints/best.pt
+2026-09-12 15:10:36,089 [INFO] [punjabi] loaded 25,118,080 parameters (pretraining step 61000, tokens_seen 499,720,192)
+2026-09-12 15:10:43,538 [INFO] [punjabi] 30,000 train examples, 3 epochs, 937 steps/epoch, 2,811 total steps
+2026-09-12 15:10:45,867 [INFO] [punjabi] step 0/2,811 (epoch 0) | loss=3.9447 | lr=3.57e-07
+2026-09-12 15:10:49,435 [INFO] [punjabi] step 50/2,811 (epoch 0) | loss=1.7815 | lr=1.82e-05
+2026-09-12 15:10:52,569 [INFO] [punjabi] step 100/2,811 (epoch 0) | loss=0.6791 | lr=3.00e-05
+2026-09-12 15:10:55,712 [INFO] [punjabi] step 150/2,811 (epoch 0) | loss=0.3705 | lr=3.00e-05
+2026-09-12 15:10:58,852 [INFO] [punjabi] step 200/2,811 (epoch 0) | loss=0.3123 | lr=2.99e-05
+2026-09-12 15:11:02,958 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:11:06,416 [INFO] [punjabi] step 250: new best val accuracy 0.3700 -> saved best.pt
+2026-09-12 15:11:06,418 [INFO] [punjabi] step 250/2,811 (epoch 0) | loss=0.2408 | lr=2.98e-05 | val_acc=0.3700
+2026-09-12 15:11:09,611 [INFO] [punjabi] step 300/2,811 (epoch 0) | loss=0.1839 | lr=2.96e-05
+2026-09-12 15:11:12,758 [INFO] [punjabi] step 350/2,811 (epoch 0) | loss=0.1224 | lr=2.94e-05
+2026-09-12 15:11:15,891 [INFO] [punjabi] step 400/2,811 (epoch 0) | loss=0.1875 | lr=2.91e-05
+2026-09-12 15:11:18,997 [INFO] [punjabi] step 450/2,811 (epoch 0) | loss=0.1005 | lr=2.88e-05
+2026-09-12 15:11:23,130 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:11:26,672 [INFO] [punjabi] step 500: new best val accuracy 0.4140 -> saved best.pt
+2026-09-12 15:11:26,674 [INFO] [punjabi] step 500/2,811 (epoch 0) | loss=0.0793 | lr=2.85e-05 | val_acc=0.4140
+2026-09-12 15:11:32,967 [INFO] [punjabi] step 550/2,811 (epoch 0) | loss=0.0813 | lr=2.81e-05
+2026-09-12 15:11:36,138 [INFO] [punjabi] step 600/2,811 (epoch 0) | loss=0.0891 | lr=2.77e-05
+2026-09-12 15:11:39,239 [INFO] [punjabi] step 650/2,811 (epoch 0) | loss=0.0711 | lr=2.72e-05
+2026-09-12 15:11:42,402 [INFO] [punjabi] step 700/2,811 (epoch 0) | loss=0.0640 | lr=2.67e-05
+2026-09-12 15:11:46,566 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:11:50,098 [INFO] [punjabi] step 750: new best val accuracy 0.4480 -> saved best.pt
+2026-09-12 15:11:50,100 [INFO] [punjabi] step 750/2,811 (epoch 0) | loss=0.0761 | lr=2.62e-05 | val_acc=0.4480
+2026-09-12 15:11:53,257 [INFO] [punjabi] step 800/2,811 (epoch 0) | loss=0.0564 | lr=2.57e-05
+2026-09-12 15:11:56,407 [INFO] [punjabi] step 850/2,811 (epoch 0) | loss=0.0907 | lr=2.51e-05
+2026-09-12 15:11:59,558 [INFO] [punjabi] step 900/2,811 (epoch 0) | loss=0.0535 | lr=2.45e-05
+2026-09-12 15:12:02,690 [INFO] [punjabi] step 950/2,811 (epoch 1) | loss=0.0415 | lr=2.38e-05
+2026-09-12 15:12:06,850 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:12:07,238 [INFO] [punjabi] step 1,000/2,811 (epoch 1) | loss=0.0398 | lr=2.32e-05 | val_acc=0.4440
+2026-09-12 15:12:13,592 [INFO] [punjabi] step 1,050/2,811 (epoch 1) | loss=0.0433 | lr=2.25e-05
+2026-09-12 15:12:16,778 [INFO] [punjabi] step 1,100/2,811 (epoch 1) | loss=0.0471 | lr=2.18e-05
+2026-09-12 15:12:19,930 [INFO] [punjabi] step 1,150/2,811 (epoch 1) | loss=0.0559 | lr=2.10e-05
+2026-09-12 15:12:23,085 [INFO] [punjabi] step 1,200/2,811 (epoch 1) | loss=0.0444 | lr=2.03e-05
+2026-09-12 15:12:27,208 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:12:30,735 [INFO] [punjabi] step 1,250: new best val accuracy 0.4620 -> saved best.pt
+2026-09-12 15:12:30,737 [INFO] [punjabi] step 1,250/2,811 (epoch 1) | loss=0.0337 | lr=1.95e-05 | val_acc=0.4620
+2026-09-12 15:12:33,934 [INFO] [punjabi] step 1,300/2,811 (epoch 1) | loss=0.0336 | lr=1.88e-05
+2026-09-12 15:12:37,074 [INFO] [punjabi] step 1,350/2,811 (epoch 1) | loss=0.0394 | lr=1.80e-05
+2026-09-12 15:12:40,210 [INFO] [punjabi] step 1,400/2,811 (epoch 1) | loss=0.0484 | lr=1.72e-05
+2026-09-12 15:12:43,328 [INFO] [punjabi] step 1,450/2,811 (epoch 1) | loss=0.0163 | lr=1.65e-05
+2026-09-12 15:12:47,483 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:12:51,012 [INFO] [punjabi] step 1,500: new best val accuracy 0.4680 -> saved best.pt
+2026-09-12 15:12:51,014 [INFO] [punjabi] step 1,500/2,811 (epoch 1) | loss=0.0503 | lr=1.57e-05 | val_acc=0.4680
+2026-09-12 15:12:57,422 [INFO] [punjabi] step 1,550/2,811 (epoch 1) | loss=0.0333 | lr=1.49e-05
+2026-09-12 15:13:00,563 [INFO] [punjabi] step 1,600/2,811 (epoch 1) | loss=0.0383 | lr=1.41e-05
+2026-09-12 15:13:03,697 [INFO] [punjabi] step 1,650/2,811 (epoch 1) | loss=0.0338 | lr=1.34e-05
+2026-09-12 15:13:06,866 [INFO] [punjabi] step 1,700/2,811 (epoch 1) | loss=0.0211 | lr=1.26e-05
+2026-09-12 15:13:10,992 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:13:11,381 [INFO] [punjabi] step 1,750/2,811 (epoch 1) | loss=0.0153 | lr=1.19e-05 | val_acc=0.4600
+2026-09-12 15:13:14,082 [INFO] [punjabi] step 1,800/2,811 (epoch 1) | loss=0.0313 | lr=1.12e-05
+2026-09-12 15:13:16,777 [INFO] [punjabi] step 1,850/2,811 (epoch 1) | loss=0.0204 | lr=1.05e-05
+2026-09-12 15:13:19,470 [INFO] [punjabi] step 1,900/2,811 (epoch 2) | loss=0.0257 | lr=9.78e-06
+2026-09-12 15:13:22,164 [INFO] [punjabi] step 1,950/2,811 (epoch 2) | loss=0.0142 | lr=9.11e-06
+2026-09-12 15:13:25,685 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:13:26,073 [INFO] [punjabi] step 2,000/2,811 (epoch 2) | loss=0.0132 | lr=8.48e-06 | val_acc=0.4660
+2026-09-12 15:13:32,350 [INFO] [punjabi] step 2,050/2,811 (epoch 2) | loss=0.0204 | lr=7.86e-06
+2026-09-12 15:13:35,485 [INFO] [punjabi] step 2,100/2,811 (epoch 2) | loss=0.0238 | lr=7.28e-06
+2026-09-12 15:13:38,645 [INFO] [punjabi] step 2,150/2,811 (epoch 2) | loss=0.0171 | lr=6.73e-06
+2026-09-12 15:13:41,792 [INFO] [punjabi] step 2,200/2,811 (epoch 2) | loss=0.0264 | lr=6.21e-06
+2026-09-12 15:13:45,923 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:13:46,311 [INFO] [punjabi] step 2,250/2,811 (epoch 2) | loss=0.0181 | lr=5.72e-06 | val_acc=0.4620
+2026-09-12 15:13:49,011 [INFO] [punjabi] step 2,300/2,811 (epoch 2) | loss=0.0424 | lr=5.27e-06
+2026-09-12 15:13:51,702 [INFO] [punjabi] step 2,350/2,811 (epoch 2) | loss=0.0173 | lr=4.86e-06
+2026-09-12 15:13:54,394 [INFO] [punjabi] step 2,400/2,811 (epoch 2) | loss=0.0254 | lr=4.49e-06
+2026-09-12 15:13:57,087 [INFO] [punjabi] step 2,450/2,811 (epoch 2) | loss=0.0262 | lr=4.15e-06
+2026-09-12 15:14:00,608 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:14:00,994 [INFO] [punjabi] step 2,500/2,811 (epoch 2) | loss=0.0231 | lr=3.86e-06 | val_acc=0.4580
+2026-09-12 15:14:07,296 [INFO] [punjabi] step 2,550/2,811 (epoch 2) | loss=0.0358 | lr=3.61e-06
+2026-09-12 15:14:10,440 [INFO] [punjabi] step 2,600/2,811 (epoch 2) | loss=0.0194 | lr=3.40e-06
+2026-09-12 15:14:13,577 [INFO] [punjabi] step 2,650/2,811 (epoch 2) | loss=0.0200 | lr=3.23e-06
+2026-09-12 15:14:16,708 [INFO] [punjabi] step 2,700/2,811 (epoch 2) | loss=0.0230 | lr=3.11e-06
+2026-09-12 15:14:20,825 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:14:21,212 [INFO] [punjabi] step 2,750/2,811 (epoch 2) | loss=0.0253 | lr=3.03e-06 | val_acc=0.4600
+2026-09-12 15:14:23,912 [INFO] [punjabi] step 2,800/2,811 (epoch 2) | loss=0.0155 | lr=3.00e-06
+2026-09-12 15:14:25,277 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:14:28,800 [INFO] [punjabi] finetuning complete. final val loss=0.0144, val accuracy=0.4600 (best 0.4680)
+2026-09-12 15:14:31,641 [INFO] Finetuning curve saved to /home2/swayam.goyal/lma_data/punjabi/finetune_logs/finetune_curve.png
+=== finetuning done, running Phase 3 evaluation ===
+2026-09-12 15:14:38,861 [INFO] [punjabi] loaded pretrained from /home2/swayam.goyal/lma_data/punjabi/checkpoints/best.pt (step 61000)
+2026-09-12 15:14:38,861 [INFO] [punjabi] pretrained / test_iid: ranking...
+2026-09-12 15:14:38,861 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:14:41,309 [INFO] [punjabi] pretrained / test_iid: rank acc = 0.4113
+2026-09-12 15:14:41,309 [INFO] [punjabi] pretrained / test_iid: generating...
+2026-09-12 15:14:41,310 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:03,253 [INFO] [punjabi] pretrained / test_iid: gen EM = 0.0 (parseable 0.0)
+2026-09-12 15:15:03,254 [INFO] [punjabi] pretrained / test_ood: ranking...
+2026-09-12 15:15:03,254 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:05,910 [INFO] [punjabi] pretrained / test_ood: rank acc = 0.357
+2026-09-12 15:15:05,910 [INFO] [punjabi] pretrained / test_ood: generating...
+2026-09-12 15:15:05,910 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:28,341 [INFO] [punjabi] pretrained / test_ood: gen EM = 0.0 (parseable 0.0)
+2026-09-12 15:15:29,319 [INFO] [punjabi] loaded finetuned from /home2/swayam.goyal/lma_data/punjabi/finetuned/best.pt (step 1500)
+2026-09-12 15:15:29,320 [INFO] [punjabi] finetuned / test_iid: ranking...
+2026-09-12 15:15:29,320 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:31,559 [INFO] [punjabi] finetuned / test_iid: rank acc = 0.4507
+2026-09-12 15:15:31,559 [INFO] [punjabi] finetuned / test_iid: generating...
+2026-09-12 15:15:31,559 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:40,643 [INFO] [punjabi] finetuned / test_iid: gen EM = 0.85 (parseable 1.0)
+2026-09-12 15:15:40,643 [INFO] [punjabi] finetuned / test_ood: ranking...
+2026-09-12 15:15:40,643 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:15:43,224 [INFO] [punjabi] finetuned / test_ood: rank acc = 0.3697
+2026-09-12 15:15:43,224 [INFO] [punjabi] finetuned / test_ood: generating...
+2026-09-12 15:15:43,224 [INFO] NVIDIA GeForce RTX 2080 Ti: compute capability 7.x (Volta/Turing) -> using fp16 autocast + GradScaler.
+2026-09-12 15:16:03,980 [INFO] [punjabi] finetuned / test_ood: gen EM = 0.188 (parseable 0.722)
+2026-09-12 15:16:04,080 [INFO] [punjabi] wrote punjabi/eval/results/reasoning_metrics.json

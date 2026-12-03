@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-08-19T18:14:16.845702",
+  "language": "sindhi",
+  "script": "arabic (perso-arabic)",
+  "model_designation": "L (Lower-resource)",
+  "raw_data": {
+    "manual": {
+      "total_files": 18,
+      "total_size_mb": 730.73,
+      "total_size_gb": 0.714,
+      "files": [
+        {
+          "name": "awami_awaz.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "awamiawaz_news_full.txt",
+          "size_mb": 143.39
+        },
+        {
+          "name": "awamiawaz_news_part2.txt",
+          "size_mb": 61.36
+        },
+        {
+          "name": "awamiawaz_news_part3.txt",
+          "size_mb": 61.36
+        },
+        {
+          "name": "kawish.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "pahenjiakhbar_news_full.txt",
+          "size_mb": 35.8
+        },
+        {
+          "name": "pahenjiakhbar_part2.txt",
+          "size_mb": 35.8
+        },
+        {
+          "name": "sindh_express_news_full.txt",
+          "size_mb": 62.28
+        },
+        {
+          "name": "sindh_express_part2.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "sindhi_adabi.txt",
+          "size_mb": 1.18
+        },
+        {
+          "name": "sindhi_adabi_full.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "sindhsalamat_literature_full.txt",
+          "size_mb": 44.16
+        },
+        {
+          "name": "sindhsalamat_literature_part2.txt",
+          "size_mb": 46.94
+        },
+        {
+          "name": "wikimedia_full_articles.txt",
+          "size_mb": 108.39
+        },
+        {
+          "name": "wikimedia_meta_current_full.txt",
+          "size_mb": 115.21
+        },
+        {
+          "name": "wikipedia_manual.txt",
+          "size_mb": 3.76
+        },
+        {
+          "name": "wikipedia_manual_large.txt",
+          "size_mb": 8.28
+        },
+        {
+          "name": "wiktionary_sindhi_dictionary.txt",
+          "size_mb": 2.8
+        }
+      ]
+    },
+    "downloaded": {
+      "total_files": 5,
+      "total_size_mb": 6142.11,
+      "total_size_gb": 5.998,
+      "files": [
+        {
+          "name": "sindhi_cc100.txt",
+          "size_mb": 17.48
+        },
+        {
+          "name": "sindhi_corpus_505m.txt",
+          "size_mb": 1938.52
+        },
+        {
+          "name": "sindhi_fineweb2.txt",
+          "size_mb": 1229.31
+        },
+        {
+          "name": "sindhi_llm_corpus.txt",
+          "size_mb": 301.55
+        },
+        {
+          "name": "sindhi_sangraha.txt",
+          "size_mb": 2655.25
+        }
+      ]
+    }
+  },
+  "cleaned_corpus": {
+    "file": "sindhi/data/processed\\corpus_cleaned.txt",
+    "documents": 3769528,
+    "characters": 2415587233,
+    "words": 516001729,
+    "avg_doc_length_chars": 640.8,
+    "median_doc_length_chars": 324,
+    "min_doc_length_chars": 8,
+    "max_doc_length_chars": 171047,
+    "percentiles": {
+      "p10": 41,
+      "p25": 90,
+      "p50": 324,
+      "p75": 1230,
+      "p90": 1461,
+      "p99": 2785
+    },
+    "size_mb": 4035.17,
+    "estimated_tokens": 582349863
+  },
+  "script_purity": {
+    "sampled_lines": 50000,
+    "avg_arabic_script_ratio": 1.0179,
+    "overall_arabic_script_ratio": 1.0163,
+    "lines_above_95pct": 47898,
+    "lines_above_90pct": 48656,
+    "lines_above_80pct": 49449,
+    "lines_above_70pct": 49777
+  },
+  "sample_texts": [
+    "مون ساڄو گوڏو مٿي ڪيو، چيومانس اچ ھوء آئي گوڏي ڪي ڀت سمجهي ان تي پٺ رڪيائين مون ساڄي ٻانھن وڌائي ھٿ بيڊ جي لڪڙيء ڏانھن ڪپايو ھن منھنجي سخت ٻانھن تي ٻئي ٽنگون رڪيون ٻنهي ويٺي ڪليو چرچا مستي پئي ڪياسين",
+    "اي ڏورانهان ڏسڪي تو ڏي ڪيسين پنھنجا نيڻ ڪڻان؟ سنڌڙي تنھنجو ساھ اياز ، مري نہ ٿيڻو آھي ماٺ",
+    "فرهنگ جعفري ٽن جلدن ۾، اٽڪل ساڍن سترهن سون صفحن جو ھڪ ضخيم ڪتاب آھي، جنھن ڪي ادبي بورڊ، پنھنجي روايتي اندز سان نھايت سھڻي ٽائيپ ۽ ديدہ زيب ڪور سان شايع ڪيو آھي سنڌي ٻوليء ۾ جديد يا قديم سائنسي علمن مت...",
+    "ٽانڪ ضلعو (اردو: ضلع ٹانڪ، انگريزي: Tank District) پاڪستان جي صوبي خيبر پختونخوا جو هڪ ضلعو آهي. خيبر پختونخوا جا ضلعا پاڪستان جا ضلعا",
+    "سو ڏسو ته اسان جو ٺهرايل بدلو (جو ڪين ڏنو ويو سو) ڪهڙو هو، (۽ ڪهڙيء طرح ظهور ۾ آيو).(علامه علي خان ابڙو) ۽ تحقيق توهان ڪان اڳ ۾ آيل رسولن سان به مذاق ڪئي وئي پوء اسان ڪجھه وقت ڪافرن ڪي مهلت ڏني ان ڪان...",
+    "اسلام آباد (اين اين آء) پاڪستان تحريڪ انصاف جي سربراهه عمران خان چيو آهي ته پيٽروليم شين جي قيمتن ۾ اضافي سان گڏ قوم امپورٽيڊ سرڪار جي بيروني آقائن جي غلامي جي قيمت ادا ڪرڻ شروع ڪري ڏني آهي ٽيوٽر تي ب...",
+    "اسلام آباد - پهرين فيبروري (اي پي پي) وزيراعظم عمران خان سان پنجاب اسيمبلي جي اسپيڪر چوڌري پرويز الاهي، هائوسنگ واري وفاقي وزير طارق بشير چيما ۽ ايم اين اي چوڌري مونس الاهي ملاقات ڪئي ۽ ملڪي سياسي صور...",
+    "ڪراچي(اسٽاف رپورٽر) صوبائي وزير اسماعيل راهو چيو آهي سنڌ حڪومت افغان مهاجرن لاء فاٽا، ڪي پي، بلوچستان ۽ پنجاب ۾ ڪئمپس لڳائي. هن چيو ته افغانستان ۾ طالبان ۽ افغان فورسز ۾ لڙائي جاري آهي ۽ وڏي پئماني تي...",
+    "ڪراچي(ويب ڊيسڪ) ايم ڪيو ايم جي ٽارگيٽ ڪلر يوسف ٺيلهي واري جو وڏي وزير بابت بيان سامهون اچڻ ڪان پوء پوليس آفيسرن ڪي پريس ڪانفرنس ڪرڻ ڪان روڪيو ويو. تفصيل موجب گرفتار ٽارگيٽ ڪلر جي ويڊيو بيان ڪان پوء سن...",
+    "ڇا ڪنڊوم توہان ڪي تعمير ڪرڻ جا مسئلا ڏئي ٿو ؟|سجيل مرد\\n منہنجا ڪيترائي دوست آہن ، جيڪي اسان سان ملي ڪري ، ہميشہ مون ڪي نوان شين بابت تمام گہڻا خيال ڏيندا آہن سجيل مرد .ا we اسين ہڪ ڪيس جي باري ۾ ڳالہ...",
+    "خواجا آصف وڌيڪ چيو ته ڀارتي پنجاب مان لڪين ماڻهو هتي آيا ۽ قربانيون ڏنيون، جيڪي مهاجر هتي آيا انهن جو استحقاق وڌيڪ آهي. هن چيو ته مان سمجهان ٿو ته 1947ع ڪانپوء والاريل ڪشمير ۾ جيتريون قربانيون ڏنيون و...",
+    "گوجرانوالا (ويب ڊيسڪ) قومي ريسلر انعام بٽ ڪرڪيٽر اعظم خان ڪي 3 مهينن ۾ فٽ ڪري ڏيڪارڻ جي دعوي ڪري ڇڏي.",
+    "پي ٽي آء باني هلندڙ مهيني جي آخر تائين جيل ڪان ٻاهر اچي ويندو: اسد قيصر",
+    "منشيات فروشن جا ڏينهن ڳڻجي چڪا آهن: شرجيل ميمڻ",
+    "يوزر بحث: اسد علي جوڳي--اسد علي جوڳي 09:21, 17 ڊسمبر 2015 (UTC)"
+  ],
+  "splits": {
+    "train": {
+      "file": "sindhi/data/final\\train.txt",
+      "documents": 3015520,
+      "characters": 1931426148,
+      "words": 412569616,
+      "avg_doc_length_chars": 640.5,
+      "median_doc_length_chars": 324,
+      "min_doc_length_chars": 8,
+      "max_doc_length_chars": 171047,
+      "percentiles": {
+        "p10": 41,
+        "p25": 90,
+        "p50": 324,
+        "p75": 1230,
+        "p90": 1461,
+        "p99": 2776
+      },
+      "size_mb": 3226.39,
+      "estimated_tokens": 465628290
+    },
+    "val": {
+      "file": "sindhi/data/final\\val.txt",
+      "documents": 377496,
+      "characters": 242902561,
+      "words": 51904150,
+      "avg_doc_length_chars": 643.5,
+      "median_doc_length_chars": 324,
+      "min_doc_length_chars": 8,
+      "max_doc_length_chars": 99435,
+      "percentiles": {
+        "p10": 41,
+        "p25": 90,
+        "p50": 324,
+        "p75": 1230,
+        "p90": 1461,
+        "p99": 2811
+      },
+      "size_mb": 405.82,
+      "estimated_tokens": 58558958
+    },
+    "test": {
+      "file": "sindhi/data/final\\test.txt",
+      "documents": 376512,
+      "characters": 241258524,
+      "words": 51527963,
+      "avg_doc_length_chars": 640.8,
+      "median_doc_length_chars": 323,
+      "min_doc_length_chars": 8,
+      "max_doc_length_chars": 149673,
+      "percentiles": {
+        "p10": 41,
+        "p25": 89,
+        "p50": 323,
+        "p75": 1227,
+        "p90": 1462,
+        "p99": 2825
+      },
+      "size_mb": 402.96,
+      "estimated_tokens": 58162614
+    }
+  },
+  "source_breakdown": {
+    "downloaded": 2404637,
+    "manual": 977564
+  },
+  "manual_fraction": 0.289,
+  "preprocessing_summary": {
+    "total_raw_lines": 5081085,
+    "removed_empty": 475535,
+    "removed_too_short": 577436,
+    "removed_too_long": 983,
+    "removed_low_script": 543256,
+    "removed_duplicates": 824267,
+    "total_unique_lines": 3382201,
+    "total_characters": 1654416180,
+    "estimated_tokens": 398846716
+  },
+  "cleaning_stages": []
+}

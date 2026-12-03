@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-09-03T18:47:34.700453",
+  "language": "punjabi",
+  "sp_model_path": "punjabi/tokenizer/vocab/punjabi_sp_32000.model",
+  "vocab_size": 32000,
+  "eos_id": 3,
+  "dtype": "uint16",
+  "splits": {
+    "train": {
+      "total_tokens": 375594024,
+      "total_docs": 5514458,
+      "total_utf8_bytes": 4037480189,
+      "bin_path": "punjabi/data/final\\train.bin"
+    },
+    "val": {
+      "total_tokens": 46915318,
+      "total_docs": 689629,
+      "total_utf8_bytes": 504190617,
+      "bin_path": "punjabi/data/final\\val.bin"
+    },
+    "test": {
+      "total_tokens": 47056415,
+      "total_docs": 690477,
+      "total_utf8_bytes": 505472484,
+      "bin_path": "punjabi/data/final\\test.bin"
+    }
+  }
+}

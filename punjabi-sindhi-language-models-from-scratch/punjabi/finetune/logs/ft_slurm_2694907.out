@@ -1,0 +1,114 @@
+==========================================
+SLURM_JOB_ID = 2694907
+SLURM_NODELIST = gnode068
+SLURM_JOB_GPUS = 1
+==========================================
+train.jsonl not present - regenerating from language_spec.yaml
+2026-09-12 14:47:13,107 [INFO] [punjabi] name pools: 37 train / 17 held-out; attributes: ['age', 'weight', 'wealth'] train, ['strength'] held out
+2026-09-12 14:47:15,980 [INFO] [punjabi] train: 30,000 examples
+2026-09-12 14:47:16,260 [INFO] [punjabi] val: 3,000 examples
+2026-09-12 14:47:16,540 [INFO] [punjabi] test_iid: 3,000 examples
+2026-09-12 14:47:16,839 [INFO] [punjabi] test_ood: 3,000 examples
+2026-09-12 14:47:19,476 [INFO] [punjabi] wrote punjabi/reasoning/data/ and dataset_metadata.json
+{
+  "train": {
+    "n": 30000,
+    "by_task": {
+      "t1_pair_comparison": 6000,
+      "t2_chain3_superlative": 6000,
+      "t3_transitive_verify": 6000,
+      "t4_numeric_comparison": 6000,
+      "t5_threeway_relation": 6000
+    },
+    "by_attribute": {
+      "age": 12074,
+      "wealth": 5949,
+      "weight": 11977
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 49,
+      "p95": 60,
+      "max": 74,
+      "mean": 46.7
+    }
+  },
+  "val": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 600,
+      "t2_chain3_superlative": 600,
+      "t3_transitive_verify": 600,
+      "t4_numeric_comparison": 600,
+      "t5_threeway_relation": 600
+    },
+    "by_attribute": {
+      "age": 1188,
+      "wealth": 591,
+      "weight": 1221
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 49,
+      "p95": 60,
+      "max": 73,
+      "mean": 46.7
+    }
+  },
+  "test_iid": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 600,
+      "t2_chain3_superlative": 600,
+      "t3_transitive_verify": 600,
+      "t4_numeric_comparison": 600,
+      "t5_threeway_relation": 600
+    },
+    "by_attribute": {
+      "age": 1171,
+      "wealth": 603,
+      "weight": 1226
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 49,
+      "p95": 60,
+      "max": 74,
+      "mean": 46.8
+    }
+  },
+  "test_ood": {
+    "n": 3000,
+    "by_task": {
+      "t1_pair_comparison": 500,
+      "t2_chain3_superlative": 500,
+      "t3_transitive_verify": 500,
+      "t4_numeric_comparison": 500,
+      "t5_threeway_relation": 500,
+      "t6_chain4_superlative": 500
+    },
+    "by_attribute": {
+      "age": 996,
+      "strength": 500,
+      "wealth": 491,
+      "weight": 1013
+    },
+    "sequence_tokens": {
+      "min": 25,
+      "median": 53,
+      "p95": 77,
+      "max": 91,
+      "mean": 53.2
+    }
+  }
+}
+2026-09-12 14:47:33,896 [INFO] Loaded config from punjabi/configs/phase3_config.yaml (fresh=False)
+2026-09-12 14:47:36,424 [WARNING] No CUDA device found — training in fp32 on CPU. This will be very slow.
+2026-09-12 14:47:36,424 [INFO] [punjabi] device=cpu, precision=fp32 (CPU)
+2026-09-12 14:47:39,004 [INFO] encoded 30,000 examples -> (30000, 127); 14.9% of target positions supervised
+2026-09-12 14:47:39,243 [INFO] encoded 3,000 examples -> (3000, 127); 14.9% of target positions supervised
+2026-09-12 14:47:39,254 [INFO] [punjabi] starting from pretrained checkpoint /home2/swayam.goyal/lma_data/punjabi/checkpoints/best.pt
+2026-09-12 14:47:46,936 [INFO] [punjabi] loaded 25,118,080 parameters (pretraining step 61000, tokens_seen 499,720,192)
+2026-09-12 14:47:54,607 [INFO] [punjabi] 30,000 train examples, 3 epochs, 937 steps/epoch, 2,811 total steps
+2026-09-12 14:47:58,721 [INFO] [punjabi] step 0/2,811 (epoch 0) | loss=3.9665 | lr=3.57e-07
+2026-09-12 14:50:27,651 [INFO] [punjabi] step 50/2,811 (epoch 0) | loss=1.7745 | lr=1.82e-05

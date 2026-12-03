@@ -1,0 +1,147 @@
+{
+  "timestamp": "2026-08-18T18:41:55.083207",
+  "language": "sindhi",
+  "script": "perso-arabic",
+  "collection_type": "manual",
+  "total_documents": 2468851,
+  "total_characters": 460820698,
+  "total_words": 87422013,
+  "total_estimated_tokens": 111094665,
+  "sources": [
+    {
+      "source": "awamiawaz_news_full",
+      "file": "sindhi/data/raw/manual\\awamiawaz_news_full.txt",
+      "size_mb": 143.39,
+      "documents": 311867,
+      "characters": 83852978,
+      "words": 17506141,
+      "estimated_tokens": 20215279
+    },
+    {
+      "source": "awamiawaz_news_part2",
+      "file": "sindhi/data/raw/manual\\awamiawaz_news_part2.txt",
+      "size_mb": 61.36,
+      "documents": 118213,
+      "characters": 35899623,
+      "words": 7482174,
+      "estimated_tokens": 8654682
+    },
+    {
+      "source": "awamiawaz_news_part3",
+      "file": "sindhi/data/raw/manual\\awamiawaz_news_part3.txt",
+      "size_mb": 61.36,
+      "documents": 162873,
+      "characters": 35885885,
+      "words": 7523380,
+      "estimated_tokens": 8651370
+    },
+    {
+      "source": "pahenjiakhbar_news_full",
+      "file": "sindhi/data/raw/manual\\pahenjiakhbar_news_full.txt",
+      "size_mb": 35.8,
+      "documents": 58948,
+      "characters": 21102919,
+      "words": 4347932,
+      "estimated_tokens": 5087492
+    },
+    {
+      "source": "pahenjiakhbar_part2",
+      "file": "sindhi/data/raw/manual\\pahenjiakhbar_part2.txt",
+      "size_mb": 35.8,
+      "documents": 58948,
+      "characters": 21102919,
+      "words": 4347932,
+      "estimated_tokens": 5087492
+    },
+    {
+      "source": "sindh_express_news_full",
+      "file": "sindhi/data/raw/manual\\sindh_express_news_full.txt",
+      "size_mb": 62.28,
+      "documents": 61127,
+      "characters": 36655341,
+      "words": 7758298,
+      "estimated_tokens": 8836871
+    },
+    {
+      "source": "sindhi_adabi",
+      "file": "sindhi/data/raw/manual\\sindhi_adabi.txt",
+      "size_mb": 1.18,
+      "documents": 45,
+      "characters": 708906,
+      "words": 141607,
+      "estimated_tokens": 170903
+    },
+    {
+      "source": "sindhi_adabi_full",
+      "file": "sindhi/data/raw/manual\\sindhi_adabi_full.txt",
+      "size_mb": 0.0,
+      "documents": 16,
+      "characters": 2686,
+      "words": 430,
+      "estimated_tokens": 647
+    },
+    {
+      "source": "sindhsalamat_literature_full",
+      "file": "sindhi/data/raw/manual\\sindhsalamat_literature_full.txt",
+      "size_mb": 44.16,
+      "documents": 143248,
+      "characters": 25887778,
+      "words": 5474063,
+      "estimated_tokens": 6241026
+    },
+    {
+      "source": "sindhsalamat_literature_part2",
+      "file": "sindhi/data/raw/manual\\sindhsalamat_literature_part2.txt",
+      "size_mb": 46.94,
+      "documents": 173452,
+      "characters": 27452794,
+      "words": 5831565,
+      "estimated_tokens": 6618320
+    },
+    {
+      "source": "wikimedia_full_articles",
+      "file": "sindhi/data/raw/manual\\wikimedia_full_articles.txt",
+      "size_mb": 108.39,
+      "documents": 625541,
+      "characters": 78110430,
+      "words": 12278054,
+      "estimated_tokens": 18830865
+    },
+    {
+      "source": "wikimedia_meta_current_full",
+      "file": "sindhi/data/raw/manual\\wikimedia_meta_current_full.txt",
+      "size_mb": 115.21,
+      "documents": 671330,
+      "characters": 83576145,
+      "words": 12966416,
+      "estimated_tokens": 20148540
+    },
+    {
+      "source": "wikipedia_manual",
+      "file": "sindhi/data/raw/manual\\wikipedia_manual.txt",
+      "size_mb": 3.76,
+      "documents": 470,
+      "characters": 2282197,
+      "words": 468487,
+      "estimated_tokens": 550192
+    },
+    {
+      "source": "wikipedia_manual_large",
+      "file": "sindhi/data/raw/manual\\wikipedia_manual_large.txt",
+      "size_mb": 8.28,
+      "documents": 27735,
+      "characters": 5629624,
+      "words": 1029676,
+      "estimated_tokens": 1357189
+    },
+    {
+      "source": "wiktionary_sindhi_dictionary",
+      "file": "sindhi/data/raw/manual\\wiktionary_sindhi_dictionary.txt",
+      "size_mb": 2.8,
+      "documents": 55038,
+      "characters": 2670473,
+      "words": 265858,
+      "estimated_tokens": 643797
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-08-18T14:12:14.169292",
+  "language": "sindhi",
+  "script": "arabic",
+  "collection_type": "downloaded",
+  "total_documents": 1920697,
+  "total_characters": 1888097849,
+  "total_estimated_tokens": 455182702,
+  "sources": [
+    {
+      "source": "sindhi_corpus_505m",
+      "file": "sindhi/data/raw/downloaded\\sindhi_corpus_505m.txt",
+      "size_mb": 1938.52,
+      "documents": 742379,
+      "characters": 1704377977,
+      "estimated_tokens": 410891508
+    },
+    {
+      "source": "sindhi_llm_corpus",
+      "file": "sindhi/data/raw/downloaded\\sindhi_llm_corpus.txt",
+      "size_mb": 301.55,
+      "documents": 1178318,
+      "characters": 183719872,
+      "estimated_tokens": 44291193
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-09-03T18:47:42.322455",
+  "language": "sindhi",
+  "sp_model_path": "sindhi/tokenizer/vocab/sindhi_sp_32000.model",
+  "vocab_size": 32000,
+  "eos_id": 3,
+  "dtype": "uint16",
+  "splits": {
+    "train": {
+      "total_tokens": 532508949,
+      "total_docs": 3015520,
+      "total_utf8_bytes": 3377088099,
+      "bin_path": "sindhi/data/final\\train.bin"
+    },
+    "val": {
+      "total_tokens": 67131027,
+      "total_docs": 377496,
+      "total_utf8_bytes": 424773555,
+      "bin_path": "sindhi/data/final\\val.bin"
+    },
+    "test": {
+      "total_tokens": 66706645,
+      "total_docs": 376512,
+      "total_utf8_bytes": 421781308,
+      "bin_path": "sindhi/data/final\\test.bin"
+    }
+  }
+}

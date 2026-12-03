@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-09-03T17:22:01.281739",
+  "seq_len": 64,
+  "split_point": 32,
+  "seed": 0,
+  "max_abs_diff_before_split": 0.0,
+  "max_abs_diff_at_or_after_split": 1.9718506336212158,
+  "causal_mask_holds": true,
+  "negative_control_holds": true,
+  "overall_pass": true,
+  "model_state": "random_init",
+  "param_count": 25118080
+}

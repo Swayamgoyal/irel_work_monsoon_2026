@@ -1,0 +1,168 @@
+{
+  "description": "Punjabi (Model H) with learned absolute positional embeddings vs the same model with that table removed. Identical data, tokenizer, optimizer, schedule, seed and ~500M-token budget; the ablated model has 25,036,160 parameters against the standard model's 25,118,080 (a difference of exactly context_length x d_model = 81,920).",
+  "parameters": {
+    "standard": 25118080,
+    "ablated": 25036160,
+    "delta": -81920
+  },
+  "intrinsic": {
+    "standard": {
+      "ce_nats": 3.9410076530612246,
+      "ppl": 51.47043952461765,
+      "bpb": 0.5293015128085926
+    },
+    "ablated": {
+      "ce_nats": 3.959566326530612,
+      "ppl": 52.43458153074177,
+      "bpb": 0.5317940565455826
+    },
+    "delta": {
+      "ce_nats": 0.0186,
+      "ppl": 0.9641,
+      "bpb": 0.0025,
+      "ppl_ratio": 1.0187
+    }
+  },
+  "generation": {
+    "greedy": {
+      "standard": {
+        "temperature": null,
+        "bleu4": 3.6667131832377247,
+        "chrf_plus_plus": 15.072032470066837,
+        "rouge_l": 0.2575585158304673,
+        "distinct_1": 0.0740625,
+        "distinct_2": 0.21206349206349207,
+        "repetition_rate": 0.5725409836065574
+      },
+      "ablated": {
+        "temperature": null,
+        "bleu4": 3.1973911639519024,
+        "chrf_plus_plus": 14.300474403966865,
+        "rouge_l": 0.2452501618951574,
+        "distinct_1": 0.069921875,
+        "distinct_2": 0.19587301587301587,
+        "repetition_rate": 0.6031967213114754
+      },
+      "delta": {
+        "bleu4": -0.4693,
+        "chrf_plus_plus": -0.7716,
+        "rouge_l": -0.0123,
+        "distinct_1": -0.0041,
+        "distinct_2": -0.0162,
+        "repetition_rate": 0.0307
+      }
+    },
+    "temp_0.5": {
+      "standard": {
+        "temperature": 0.5,
+        "bleu4": 3.836570649561669,
+        "chrf_plus_plus": 18.062931692680277,
+        "rouge_l": 0.2665761184469059,
+        "distinct_1": 0.12671875,
+        "distinct_2": 0.406031746031746,
+        "repetition_rate": 0.22155737704918033
+      },
+      "ablated": {
+        "temperature": 0.5,
+        "bleu4": 3.6332852831888447,
+        "chrf_plus_plus": 18.080683558778585,
+        "rouge_l": 0.27142424644835095,
+        "distinct_1": 0.118984375,
+        "distinct_2": 0.39285714285714285,
+        "repetition_rate": 0.23549180327868857
+      },
+      "delta": {
+        "temperature": 0.0,
+        "bleu4": -0.2033,
+        "chrf_plus_plus": 0.0178,
+        "rouge_l": 0.0048,
+        "distinct_1": -0.0077,
+        "distinct_2": -0.0132,
+        "repetition_rate": 0.0139
+      }
+    },
+    "temp_1.0": {
+      "standard": {
+        "temperature": 1.0,
+        "bleu4": 1.989885586237513,
+        "chrf_plus_plus": 18.42150277398687,
+        "rouge_l": 0.2561683885396038,
+        "distinct_1": 0.298671875,
+        "distinct_2": 0.7783333333333333,
+        "repetition_rate": 0.015409836065573779
+      },
+      "ablated": {
+        "temperature": 1.0,
+        "bleu4": 1.8767943637130071,
+        "chrf_plus_plus": 18.111155899091653,
+        "rouge_l": 0.25608321478782886,
+        "distinct_1": 0.30296875,
+        "distinct_2": 0.7773015873015873,
+        "repetition_rate": 0.01622950819672131
+      },
+      "delta": {
+        "temperature": 0.0,
+        "bleu4": -0.1131,
+        "chrf_plus_plus": -0.3103,
+        "rouge_l": -0.0001,
+        "distinct_1": 0.0043,
+        "distinct_2": -0.001,
+        "repetition_rate": 0.0008
+      }
+    },
+    "temp_1.5": {
+      "standard": {
+        "temperature": 1.5,
+        "bleu4": 0.29200722927283473,
+        "chrf_plus_plus": 15.228872708543376,
+        "rouge_l": 0.22942753898357668,
+        "distinct_1": 0.574453125,
+        "distinct_2": 0.9836507936507937,
+        "repetition_rate": 0.0
+      },
+      "ablated": {
+        "temperature": 1.5,
+        "bleu4": 0.11180186593044282,
+        "chrf_plus_plus": 15.242323973323757,
+        "rouge_l": 0.2239846708688943,
+        "distinct_1": 0.57765625,
+        "distinct_2": 0.9840476190476191,
+        "repetition_rate": 8.196721311470867e-05
+      },
+      "delta": {
+        "temperature": 0.0,
+        "bleu4": -0.1802,
+        "chrf_plus_plus": 0.0135,
+        "rouge_l": -0.0054,
+        "distinct_1": 0.0032,
+        "distinct_2": 0.0004,
+        "repetition_rate": 0.0001
+      }
+    }
+  },
+  "attention": {
+    "standard": {
+      "mean_entropy": 1.734,
+      "mean_distance": 5.0393
+    },
+    "ablated": {
+      "mean_entropy": 1.714,
+      "mean_distance": 4.6497
+    },
+    "delta": {
+      "mean_entropy": -0.02,
+      "mean_distance": -0.3896
+    },
+    "causal_mask_verification_ablated": {
+      "timestamp": "2026-09-14T12:33:18.267949",
+      "seq_len": 64,
+      "split_point": 32,
+      "seed": 0,
+      "max_abs_diff_before_split": 0.0,
+      "max_abs_diff_at_or_after_split": 15.256576538085938,
+      "causal_mask_holds": true,
+      "negative_control_holds": true,
+      "overall_pass": true
+    }
+  }
+}
