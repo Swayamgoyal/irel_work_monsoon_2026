@@ -15,8 +15,7 @@ written report.
 | Adapting my Sindhi model with LoRA and DPO, and testing reasoning and LLM judges | [report](lora-dpo-and-reasoning-evaluation/report/report.pdf) · [README](lora-dpo-and-reasoning-evaluation/README.md) |
 | Retrieval-augmented generation: does a re-ranker help? | [notebook](rag-with-cross-encoder-reranking/RAG_Baseline_vs_ReRanking.ipynb) · [README](rag-with-cross-encoder-reranking/README.md) |
 | Stay on Task: can a small classifier keep an agent on track? (team project) | [report](stay-on-task-correcting-agent-drift/final_report/Stay_On_Task_final_report.pdf) · [README](stay-on-task-correcting-agent-drift/README.md) |
-| What I learned: short notes on each topic, linked to these projects | [Markdown](learnings-and-reading/learnings.md) · [PDF](learnings-and-reading/learnings.pdf) |
-| Reading and discussions | [notes](learnings-and-reading/reading-and-discussions.md) |
+| What I learned: short notes on each topic, linked to these projects, plus my reading and discussions | [Markdown](learnings-and-reading/learnings.md) · [PDF](learnings-and-reading/learnings.pdf) |
 
 ---
 
@@ -98,4 +97,4 @@ agents, and for each topic where I ran into it in my own work.
 - I have been discussing ideas with **Inesh Dheer**, **Kallind Soni** and **Priyanshu Patel** on unconsciousness in AI,
   retrieval-augmented generation, the transformer architecture and other areas.
 
-More in [reading-and-discussions.md](learnings-and-reading/reading-and-discussions.md).
+More in the last part of [learnings.md](learnings-and-reading/learnings.md#reading-and-discussions) (also in the [PDF](learnings-and-reading/learnings.pdf)).
