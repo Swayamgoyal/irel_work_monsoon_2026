@@ -1,7 +1,7 @@
 # Reading and discussions
 
-Some of what I learned this semester came from outside my own projects: from papers, and from discussions with Inesh Dheer
-and Kallind Soni.
+Some of what I learned this semester came from outside my own projects: from papers, and from discussions with Inesh Dheer,
+Kallind Soni and Priyanshu Patel.
 
 ## Inesh Dheer's paper
 
@@ -40,7 +40,7 @@ The paper is under review, so I have only described it here and not included the
 
 ## Discussions with Inesh Dheer, Kallind Soni and Priyanshu Patel (MS)
 
-Over the semester I have been discussing ideas with Inesh Dheer and Kallind Soni, mainly:
+Over the semester I have been discussing ideas with Inesh Dheer, Kallind Soni and Priyanshu Patel, mainly:
 
 - unconsciousness in AI
 - retrieval-augmented generation
