@@ -11,11 +11,11 @@ written report.
 
 | What | Where to start |
 |---|---|
-| Building small Punjabi and Sindhi language models from scratch | [report](punjabi-sindhi-language-models-from-scratch/report/final_project_report.pdf) · [README](punjabi-sindhi-language-models-from-scratch/README.md) |
-| Adapting my Sindhi model with LoRA and DPO, and testing reasoning and LLM judges | [report](lora-dpo-and-reasoning-evaluation/report/report.pdf) · [README](lora-dpo-and-reasoning-evaluation/README.md) |
-| Retrieval-augmented generation: does a re-ranker help? | [notebook](rag-with-cross-encoder-reranking/RAG_Baseline_vs_ReRanking.ipynb) · [README](rag-with-cross-encoder-reranking/README.md) |
-| Stay on Task: can a small classifier keep an agent on track? (team project) | [report](stay-on-task-correcting-agent-drift/final_report/Stay_On_Task_final_report.pdf) · [README](stay-on-task-correcting-agent-drift/README.md) |
-| What I learned: short notes on each topic, linked to these projects, plus my reading and discussions | [Markdown](learnings-and-reading/learnings.md) · [PDF](learnings-and-reading/learnings.pdf) |
+| Building small Punjabi and Sindhi language models from scratch | [report](punjabi%20sindhi%20language%20models%20from%20scratch/report/final_project_report.pdf) · [README](punjabi%20sindhi%20language%20models%20from%20scratch/README.md) |
+| Adapting my Sindhi model with LoRA and DPO, and testing reasoning and LLM judges | [report](lora%20dpo%20and%20reasoning%20evaluation/report/report.pdf) · [README](lora%20dpo%20and%20reasoning%20evaluation/README.md) |
+| Retrieval-augmented generation: does a re-ranker help? | [notebook](rag%20with%20cross%20encoder%20reranking/RAG_Baseline_vs_ReRanking.ipynb) · [README](rag%20with%20cross%20encoder%20reranking/README.md) |
+| Stay on Task: can a small classifier keep an agent on track? (team project) | [report](stay%20on%20task%20correcting%20agent%20drift/final_report/Stay_On_Task_final_report.pdf) · [README](stay%20on%20task%20correcting%20agent%20drift/README.md) |
+| What I learned: short notes on each topic, linked to these projects, plus my reading and discussions | [Markdown](learnings%20and%20reading/learnings.md) · [PDF](learnings%20and%20readings.pdf) |
 
 ---
 
@@ -78,12 +78,12 @@ that job instead of a 9B reasoning judge, on 1,200 multi-turn tool-use tasks.
 The small classifier matched the big judge at about a third of the time. My part: the human check of the model
 annotations with Aaditya (labelling guides, blind samples, agreement scores); running the GPU experiments on the Ada
 cluster, including the 1,200-task test runs with rollback and the done check; tuning the done-check threshold; and
-rebuilding and fact-checking the report. The [phase plan](stay-on-task-correcting-agent-drift/docs/phase_plan.md)
+rebuilding and fact-checking the report. The [phase plan](stay%20on%20task%20correcting%20agent%20drift/docs/phase_plan.md)
 lists who did what.
 
 ## What I learned
 
-[learnings.md](learnings-and-reading/learnings.md) ([PDF](learnings-and-reading/learnings.pdf)) is a short write-up of the
+[learnings.md](learnings%20and%20reading/learnings.md) ([PDF](learnings%20and%20readings.pdf)) is a short write-up of the
 ideas that stuck with me. It covers what a language model really optimises, why data matters more than architecture,
 tokenization, attention and the rest of the transformer block, linear attention, finetuning and alignment, Indian languages, evaluation, retrieval, reasoning and
 agents, and for each topic where I ran into it in my own work.
@@ -97,4 +97,4 @@ agents, and for each topic where I ran into it in my own work.
 - I have been discussing ideas with **Inesh Dheer**, **Kallind Soni** and **Priyanshu Patel** on unconsciousness in AI,
   retrieval-augmented generation, the transformer architecture and other areas.
 
-More in the last part of [learnings.md](learnings-and-reading/learnings.md#reading-and-discussions) (also in the [PDF](learnings-and-reading/learnings.pdf)).
+More in the last part of [learnings.md](learnings%20and%20reading/learnings.md#reading-and-discussions) (also in the [PDF](learnings%20and%20readings.pdf)).
