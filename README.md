@@ -95,7 +95,7 @@ agents, and for each topic where I ran into it in my own work.
   Reasoning in Supervised Fine-Tuning* and tried to help him with his topic.
 - I also read *All Prompts Are Created Equal?* (robustness of LLM judges, Findings of ACL 2026) and *MS-GLA:
   Multi-Scale Gated Linear Attention* (COLM 2026).
-- I have been discussing ideas with **Inesh Dheer** and **Kallind Soni** on unconsciousness in AI,
+- I have been discussing ideas with **Inesh Dheer**, **Kallind Soni** and **Priyanshu Patel** on unconsciousness in AI,
   retrieval-augmented generation, the transformer architecture and other areas.
 
 More in [reading-and-discussions.md](learnings-and-reading/reading-and-discussions.md).
