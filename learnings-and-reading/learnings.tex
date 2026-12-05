@@ -12,6 +12,8 @@
 \setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.2em}
 \titleformat*{\section}{\large\bfseries}
 \titlespacing*{\section}{0pt}{9pt}{3pt}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \definecolor{note}{RGB}{40,80,140}
@@ -20,7 +22,7 @@
 \begin{document}
 {\LARGE\bfseries What I learned about language models this semester\par}\vspace{2pt}
 \textbf{Swayam Goyal (2024111012), Monsoon 2026}\par
-These are my notes on the ideas that stuck with me this semester. Most of them come from Prof.\ Vasudeva Varma's lectures, a few guest lectures and tutorials, and the papers we read. Just as much came from building the projects in this repo, so under each topic I've noted where I ran into the idea myself.\par
+These are my notes on the ideas that stuck with me this semester. Most of them come from Prof.\ Vasudeva Varma's lectures, a few guest lectures and tutorials, and the papers we read. Just as much came from building the projects in this repo, so under each topic I've noted where I ran into the idea myself. The last part covers the papers I read and the people I discussed ideas with.\par
 \section*{1. A language model only predicts the next token}
 \begin{itemize}
   \item Everything rests on one task: given some text, put a probability on every possible next token. The chain rule turns scoring a whole sentence into that same guess repeated.
@@ -116,6 +118,27 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
   \item Each pass of an act-observe loop can add a small mistake, so a long task fails unless something checks each step.
 \end{itemize}
 \where{in our team's agent project, a 0.4B classifier, used as the step checker with rollback, matched a 9B reasoning judge (49.2\% pass rate each) while using no judge tokens and running about three times faster.}
+\section*{Reading and discussions}
+Some of what I learned this semester came from outside my own projects: from papers, and from discussions with Inesh Dheer, Kallind Soni and Priyanshu Patel.\par
+\subsection*{Inesh Dheer's paper}
+\textbf{Reference or Model-Written Targets? Solution Hints and Independent Reasoning in Supervised Fine-Tuning}\par
+I read this paper and tried to help Inesh with his topic.\par
+The paper looks at \emph{scaffolds}. When a model is trained on reasoning problems it can't solve yet, a common trick is to show it the first part of the reference solution in the prompt. The hope is that what it learns with this help still works once the help is removed. The paper tests that hope carefully, with supervised fine-tuning where the problems, examples and training steps stay fixed and only the scaffold changes. It tries this on Qwen3, Gemma-3 and OLMo 3 base models.\par
+For Qwen3 and OLMo 3, what the model is trained to imitate decides whether it gets better or worse without the scaffold. Training on the dataset's reference solutions made unguided accuracy drop, while training on model-written solutions that were checked to reach the right answer made it rise. With reference solutions, how long the scaffold stays during training decides how big the drop is. The lesson I took from it is to judge any ``training with hints'' method by how the model does without the hints.\par
+The paper is under review, so I have only described it here and not included the PDF.\par
+\subsection*{Other papers I read}
+\begin{itemize}
+  \item \textbf{All Prompts Are Created Equal? Evaluating Robustness of LLM Judges Against Non-Adversarial Prompt Variations} (Savita Bhat and Vasudeva Varma, Findings of ACL 2026). The authors rephrase each judging prompt ten ways without changing its meaning and see whether eight LLM judges still agree with themselves, over about 115,000 evaluations. What decides robustness is mostly whether the thing being judged can be checked: 0.71 accuracy on factual attributes against 0.19 on subjective ones. Bigger models were not more robust. This matched what I saw when my own small judge flipped its verdict just because I swapped the order of two answers (section 9).
+  \item \textbf{MS-GLA: Multi-Scale Gated Linear Attention for Addressing Representational Bottlenecks via Multi-Temporal Resolution} (Prasoon Dev, Anirudh Sankar and Vasudeva Varma, COLM 2026). What it does is in section 6. It was a good follow-up to the transformer architecture questions I had been discussing with Inesh and Kallind.
+\end{itemize}
+\subsection*{Discussions with Inesh Dheer, Kallind Soni and Priyanshu Patel (MS)}
+Over the semester I have been discussing ideas with Inesh Dheer, Kallind Soni and Priyanshu Patel, mainly:\par
+\begin{itemize}
+  \item unconsciousness in AI
+  \item retrieval-augmented generation
+  \item the transformer architecture
+  \item other areas of language models
+\end{itemize}
 \section*{Sources}
-Lectures by Prof.\ Vasudeva Varma; guest lectures by Dr Vandan Mujadia (tokenization) and Dr Hrishikesh Terdalkar (multilingual and Indian language models); Kallind Soni's transformer tutorial; the MS-GLA paper (linear attention); Ananth's RAG tutorial; Jurafsky and Martin, Chapter 3; Holtzman et al., \emph{The Curious Case of Neural Text Degeneration}. Reading and discussions outside these are in \texttt{reading-and-discussions.md}, next to this file.\par
+Lectures by Prof.\ Vasudeva Varma; guest lectures by Dr Vandan Mujadia (tokenization) and Dr Hrishikesh Terdalkar (multilingual and Indian language models); Kallind Soni's transformer tutorial; Ananth's RAG tutorial; Jurafsky and Martin, Chapter 3; Holtzman et al., \emph{The Curious Case of Neural Text Degeneration}; and the papers listed under Reading and discussions.\par
 \end{document}
