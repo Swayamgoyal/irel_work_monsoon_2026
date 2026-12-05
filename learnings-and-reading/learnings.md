@@ -32,15 +32,37 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 *Where I ran into it:* training 16k, 32k and 48k SentencePiece tokenizers for both languages and comparing their fertility. I also found that one unnormalised Sindhi letter turned a common word into byte-fallback tokens.
 
-## 4. Inside the transformer
+## 4. Attention, piece by piece
 
-- RNNs squeeze a whole sentence into one vector and must run one step at a time. Attention removes both limits.
-- Each token forms a query, a key and a value; attention is $\mathrm{softmax}(QK^\top/\sqrt{d})\,V$. Several heads learn different relations, residual connections keep the signal alive through depth, pre-norm trains more stably, and the feed-forward layer is where each token works on what it gathered.
-- Attention has no sense of order, so position has to be added: sinusoidal, learned, or relative like RoPE and ALiBi. The decoder hides future tokens with a causal mask.
+- RNNs squeeze a whole sentence into one hidden vector, need one step per word (100 words means 100 steps, however many GPU cores you have), and lose distant words as gradients vanish. Attention removes all three limits.
+- Each token makes a query (what am I looking for), a key (what do I offer) and a value (what actually gets passed on). Query-key dot products give scores, softmax turns them into weights, and the output is a weighted sum of values: $\mathrm{softmax}(QK^\top/\sqrt{d_k})\,V$. Dividing by $\sqrt{d_k}$ stops large dot products from pushing softmax into regions with tiny gradients.
+- Query and key are separate projections because a single vector scored against itself would always match itself best. With two, a word can ask for one thing and advertise another.
+- Stacking all tokens into matrices computes every pair at once as one $n \times n$ grid. That is why attention suits GPUs, and also why its cost grows with the square of the length (section 6).
+- Masks decide who sees whom: everything (encoders like BERT), only the past (GPT-style decoders), or a prefix-LM mix that is bidirectional over the prompt and causal after it. The causal mask adds $-\infty$ before the softmax so future tokens get zero weight. It is only a training trick: at inference the future does not exist yet.
+- Multi-head attention runs several smaller attentions side by side, each free to track something different such as syntax or what "it" refers to, then concatenates them and mixes them with $W_O$. In cross-attention the decoder asks the questions (Q) and the encoder holds the answers (K and V).
 
-*Where I ran into it:* I wrote all of this from plain PyTorch layers (25.1M parameters). The surprise was my ablation: removing positional embeddings entirely cost only 1.9% perplexity, because the causal mask already leaks order.
+*Where I ran into it:* my model splits attention into 8 heads of 40 dimensions, and I tested the causal mask directly instead of trusting it. I also plotted attention heatmaps and measured each head's entropy and average attention distance, which is how I saw the model without positions shift its attention 7.7% closer to each token.
 
-## 5. Finetuning changes behaviour, not knowledge
+## 5. The rest of the transformer block
+
+- Residual connections add each sub-layer's input back to its output, so the signal and the gradients survive through dozens of layers.
+- Layer norm rescales each token's features to zero mean and unit variance, then learns its own scale and shift ($\gamma$, $\beta$). The 2017 model normalised after the residual (post-norm), which needs careful warmup. Modern models normalise before the sub-layer (pre-norm), which is stable from the start.
+- The feed-forward layer projects each token to about 4 times the width, applies a nonlinearity and projects back. If attention is how tokens talk to each other, this is where each token thinks about what it heard.
+- Attention has no sense of order: "the dog bit the man" and "the man bit the dog" look the same to it. Sinusoidal or learned positions are added to the embeddings, but they have nothing to offer past the trained length. Relative schemes like RoPE and ALiBi encode the distance between tokens instead.
+- Training uses teacher forcing, feeding the true previous token so one early mistake does not snowball, and label smoothing keeps the model from becoming overconfident. During generation the KV cache keeps past keys and values so each new token only computes its own. Prompt caching does the same for a prompt shared across many requests.
+
+*Where I ran into it:* my blocks are pre-norm with a GELU feed-forward exactly 4 times wider (320 to 1280), and the input and output embeddings share weights. Because my positions are learned only up to 256, generation has to drop everything older than the last 256 tokens. The surprise was my ablation: removing positional embeddings entirely cost only 1.9% perplexity, because the causal mask already leaks order.
+
+## 6. Linear attention: back to a recurrence
+
+- Softmax attention compares every token with every other, so compute grows with the square of the length, and the KV cache grows with every token generated.
+- Linear attention replaces the softmax with a kernel, and then the whole computation can be rewritten as an RNN with a matrix-shaped state: $S_t = S_{t-1} + k_t^\top v_t$ and $o_t = q_t S_t$. Inference needs constant memory per step, and a chunkwise form still trains in parallel. RetNet and state-space models like Mamba belong to the same family.
+- Plain linear attention never forgets anything. Gated Linear Attention (GLA) adds a forget gate that depends on the input, $S_t = \mathrm{Diag}(\alpha_t)\,S_{t-1} + k_t^\top v_t$, so the model chooses what to keep.
+- What I found interesting is that this brings back the RNN's old problem: one fixed-size memory has to summarise the whole history, local syntax and long-range meaning together. MS-GLA splits the heads into groups that read the sequence at different time resolutions. Coarse groups see pooled spans of tokens and specialise in long-range structure, fine groups see single tokens, and a learned layer fuses them at each step. It reports up to 18.9% better results on recall-heavy tasks and 9.5% lower average perplexity than GLA at the same parameter count.
+
+*Where I ran into it:* I have not implemented this myself; it comes from reading the MS-GLA paper (COLM 2026, co-authored by Prof. Varma). It ties back to my own model, whose fixed 256-token window and quadratic attention are exactly the limits this line of work is trying to remove.
+
+## 7. Finetuning changes behaviour, not knowledge
 
 - SFT is the same next-token loss counted only on the answer tokens. It reliably changes format, style and behaviour, but it does not add facts the base model lacks.
 - Full finetuning with Adam needs about 16 bytes per parameter. LoRA freezes the weights and learns a small low-rank update $BA$, with $B$ starting at zero so training begins from the exact base model.
@@ -49,13 +71,13 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 *Where I ran into it:* I wrote LoRA and DPO from scratch on my Sindhi model. Higher LoRA rank fit seen names better but generalised worse. DPO reached 100% preference accuracy on training data while test accuracy dropped, and every adaptation wrecked general perplexity because nothing anchored it.
 
-## 6. Indian languages are not "one more language"
+## 8. Indian languages are not "one more language"
 
 - One script can carry many languages, and one language can be written in many scripts, including romanised and code-mixed text. A single "Hindi score" hides all of this.
 - Multilingual models share a fixed capacity, so one language's gain can be another's loss. Translated benchmarks and English-trained judges can make results look better than they are.
 - Judge a model on its worst language and script, not on the average.
 
-## 7. Evaluation is the hardest part to get right
+## 9. Evaluation is the hardest part to get right
 
 - A model has no specification, so first say exactly what you measured: the model alone, or with the prompt, retrieval, tools and the agent loop.
 - A benchmark score depends on the items, the prompt format, how answers are read, the scoring rule and how scores are averaged. The same models swapped ranks on MMLU depending only on how the answer was read.
@@ -64,7 +86,7 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 *Where I ran into it:* when I tested a small judge model on my Punjabi problems, it changed its verdict in 27% of pairs just from answer order and preferred the longer answer 77% of the time. In the agent project we fixed every threshold before touching the test set.
 
-## 8. Retrieve for knowledge, finetune for behaviour
+## 10. Retrieve for knowledge, finetune for behaviour
 
 - Models don't know private data, recent changes or rare facts, and they can't cite. RAG turns a closed-book exam into an open-book one.
 - Keyword search (BM25) catches exact names and codes, embeddings catch paraphrases, and hybrid search plus a cross-encoder re-ranker gets both recall and precision.
@@ -73,7 +95,7 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 *Where I ran into it:* in my RAG pipeline over the football rulebook, the re-ranker moved the right chunk from rank 10 to 1 when the question said "protect" and the rulebook said "shield". It cost about 64 ms per query.
 
-## 9. Reasoning means spending more tokens
+## 11. Reasoning means spending more tokens
 
 - A transformer does a fixed amount of work per token, so writing out intermediate steps is the only way to give it more computation at answer time.
 - Chain of thought, self-consistency, tree of thought and self-refine all spend more tokens. Self-refine only works when something reliable can check the answer.
@@ -82,7 +104,7 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 *Where I ran into it:* my Punjabi word problems with one changed word got the template answer from Qwen, and chain of thought tripled accuracy for ten times the tokens.
 
-## 10. Agents: small errors add up
+## 12. Agents: small errors add up
 
 - Each pass of an act-observe loop can add a small mistake, so a long task fails unless something checks each step.
 
@@ -90,4 +112,4 @@ These are my notes on the ideas that stuck with me this semester. Most of them c
 
 ## Sources
 
-Lectures by Prof. Vasudeva Varma; guest lectures by Dr Vandan Mujadia (tokenization) and Dr Hrishikesh Terdalkar (multilingual and Indian language models); Kallind Soni's transformer tutorial; Ananth's RAG tutorial; Jurafsky and Martin, Chapter 3; Holtzman et al., *The Curious Case of Neural Text Degeneration*. Reading and discussions outside these are in `../reading-and-discussions/`.
+Lectures by Prof. Vasudeva Varma; guest lectures by Dr Vandan Mujadia (tokenization) and Dr Hrishikesh Terdalkar (multilingual and Indian language models); Kallind Soni's transformer tutorial; the MS-GLA paper (linear attention); Ananth's RAG tutorial; Jurafsky and Martin, Chapter 3; Holtzman et al., *The Curious Case of Neural Text Degeneration*. Reading and discussions outside these are in `reading-and-discussions.md`, next to this file.
