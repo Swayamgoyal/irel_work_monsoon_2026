@@ -15,8 +15,8 @@ written report.
 | Adapting my Sindhi model with LoRA and DPO, and testing reasoning and LLM judges | [report](lora-dpo-and-reasoning-evaluation/report/report.pdf) · [README](lora-dpo-and-reasoning-evaluation/README.md) |
 | Retrieval-augmented generation: does a re-ranker help? | [notebook](rag-with-cross-encoder-reranking/RAG_Baseline_vs_ReRanking.ipynb) · [README](rag-with-cross-encoder-reranking/README.md) |
 | Stay on Task: can a small classifier keep an agent on track? (team project) | [report](stay-on-task-correcting-agent-drift/final_report/Stay_On_Task_final_report.pdf) · [README](stay-on-task-correcting-agent-drift/README.md) |
-| What I learned: short notes on each topic, linked to these projects | [Markdown](what-i-learned/learnings.md) · [PDF](what-i-learned/learnings.pdf) |
-| Reading and discussions | [notes](reading-and-discussions/README.md) |
+| What I learned: short notes on each topic, linked to these projects | [Markdown](learnings-and-reading/learnings.md) · [PDF](learnings-and-reading/learnings.pdf) |
+| Reading and discussions | [notes](learnings-and-reading/reading-and-discussions.md) |
 
 ---
 
@@ -84,9 +84,9 @@ lists who did what.
 
 ## What I learned
 
-[learnings.md](what-i-learned/learnings.md) ([PDF](what-i-learned/learnings.pdf)) is a short write-up of the
+[learnings.md](learnings-and-reading/learnings.md) ([PDF](learnings-and-reading/learnings.pdf)) is a short write-up of the
 ideas that stuck with me. It covers what a language model really optimises, why data matters more than architecture,
-tokenization, the transformer, finetuning and alignment, Indian languages, evaluation, retrieval, reasoning and
+tokenization, attention and the rest of the transformer block, linear attention, finetuning and alignment, Indian languages, evaluation, retrieval, reasoning and
 agents, and for each topic where I ran into it in my own work.
 
 ## Reading and discussions
@@ -98,4 +98,4 @@ agents, and for each topic where I ran into it in my own work.
 - I have been discussing ideas with **Inesh Dheer** and **Kallind Soni** on unconsciousness in AI,
   retrieval-augmented generation, the transformer architecture and other areas.
 
-More in [reading-and-discussions](reading-and-discussions/README.md).
+More in [reading-and-discussions.md](learnings-and-reading/reading-and-discussions.md).

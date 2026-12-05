@@ -12,6 +12,6 @@ __pycache__/
 rag-with-cross-encoder-reranking/data/
 
 # LaTeX build files of the learnings document
-what-i-learned/*.aux
-what-i-learned/*.log
-what-i-learned/*.out
+learnings-and-reading/*.aux
+learnings-and-reading/*.log
+learnings-and-reading/*.out
