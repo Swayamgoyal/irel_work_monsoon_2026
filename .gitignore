@@ -9,9 +9,9 @@ __pycache__/
 .claude/
 
 # the RAG notebook downloads the IFAB rulebook here on first run (23 MB, copyrighted)
-rag-with-cross-encoder-reranking/data/
+rag with cross encoder reranking/data/
 
 # LaTeX build files of the learnings document
-learnings-and-reading/*.aux
-learnings-and-reading/*.log
-learnings-and-reading/*.out
+learnings and reading/*.aux
+learnings and reading/*.log
+learnings and reading/*.out
